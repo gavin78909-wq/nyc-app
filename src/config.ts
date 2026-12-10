@@ -23,3 +23,11 @@ export const NYC_REGION = {
   latitudeDelta: 0.42,
   longitudeDelta: 0.42,
 };
+
+/** Where the deals map starts: Greenpoint, Williamsburg and the Upper East Side in view. */
+export const DEALS_REGION = {
+  latitude: 40.743,
+  longitude: -73.955,
+  latitudeDelta: 0.085,
+  longitudeDelta: 0.06,
+};

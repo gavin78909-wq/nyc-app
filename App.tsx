@@ -1,23 +1,49 @@
 import { StatusBar } from 'expo-status-bar';
-import { memo, useCallback, useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import MapView, { Marker, Polygon, PROVIDER_GOOGLE } from 'react-native-maps';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Location from 'expo-location';
+import type { Session } from '@supabase/supabase-js';
 
-import { CHECK_IN_RADIUS_M, NYC_REGION, USE_GOOGLE_MAPS_ON_IOS } from './src/config';
-import { SPOTS, Spot, isFresh } from './src/data/spots';
+import { CHECK_IN_RADIUS_M, DEALS_REGION, USE_GOOGLE_MAPS_ON_IOS } from './src/config';
+import { AREA_LABEL, PLACES, Place } from './src/data/deals';
+import { SPOTS, isFresh } from './src/data/spots';
 import { CheckIn, loadCheckIns, saveCheckIns } from './src/lib/checkins';
-import { distanceMeters } from './src/lib/geo';
+import { LatLng, distanceMeters } from './src/lib/geo';
 import { Level, fillColor, levelFor, strokeColor, strokeWidth } from './src/lib/levels';
+import { Neighborhood, findNeighborhood, loadNeighborhoods } from './src/lib/neighborhoods';
 import {
-  Neighborhood,
-  clearNeighborhoodCache,
-  findNeighborhood,
-  loadNeighborhoods,
-} from './src/lib/neighborhoods';
+  ActiveDeal,
+  Filter,
+  TIER_COLOR,
+  TIER_LABEL,
+  activeDeal,
+  describeWindows,
+  formatPrice,
+  formatTime,
+  itemScore,
+  pinLabel,
+  travelMinutes,
+} from './src/lib/deals';
+import {
+  PlaceStats,
+  WrongReason,
+  getBalance,
+  loadPlaceStats,
+  submitVerification,
+  verifiedToday,
+} from './src/lib/credits';
+import { accountsEnabled, supabase } from './src/lib/supabase';
+import { AskContextDeal, askDeals } from './src/lib/ask';
+import { TopBar } from './src/components/TopBar';
+import { TimePicker } from './src/components/TimePicker';
+import { BottomSheet } from './src/components/BottomSheet';
+import { DealList, Row } from './src/components/DealList';
+import { PlaceDetails } from './src/components/PlaceDetails';
+import { AccountSheet } from './src/components/AccountSheet';
+import { AskAI } from './src/components/AskAI';
 import { ProgressHeader } from './src/components/ProgressHeader';
-import { NeighborhoodCard, SpotCard } from './src/components/BottomCard';
 
 export default function App() {
   return (
@@ -27,227 +53,406 @@ export default function App() {
   );
 }
 
-function MapScreen() {
-  const [neighborhoods, setNeighborhoods] = useState<Neighborhood[]>([]);
-  const [loadError, setLoadError] = useState<string>();
-  const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
-  const [selectedHood, setSelectedHood] = useState<Neighborhood>();
-  const [selectedSpot, setSelectedSpot] = useState<Spot>();
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState<string>();
+const TIER_RANK = { steal: 0, great: 1, good: 2, deal: 3 } as const;
 
-  const load = useCallback(async () => {
-    setLoadError(undefined);
+/** Is this point roughly in NYC? (Otherwise we don't center on you.) */
+const inNYC = (p: LatLng) => distanceMeters(p, { latitude: 40.73, longitude: -73.95 }) < 40000;
+
+function MapScreen() {
+  const insets = useSafeAreaInsets();
+  const mapRef = useRef<MapView>(null);
+
+  // ── Where you are (read while the app is open; never in the background) ──
+  const [me, setMe] = useState<LatLng>();
+  const [locNote, setLocNote] = useState<string>();
+
+  const locate = useCallback(async (recenter: boolean) => {
     try {
-      const [hoods, saved] = await Promise.all([loadNeighborhoods(), loadCheckIns()]);
-      setNeighborhoods(hoods);
-      setCheckIns(saved);
-    } catch (e) {
-      setLoadError(e instanceof Error ? e.message : String(e));
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== 'granted') {
+        setLocNote('Turn on location to sort deals by distance.');
+        return;
+      }
+      const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+      const p = { latitude: pos.coords.latitude, longitude: pos.coords.longitude };
+      setMe(p);
+      setLocNote(inNYC(p) ? undefined : "You're outside NYC, so travel times are from far away.");
+      if (recenter && inNYC(p)) {
+        mapRef.current?.animateToRegion({ ...p, latitudeDelta: 0.03, longitudeDelta: 0.03 }, 600);
+      }
+    } catch {
+      setLocNote("Couldn't get your location.");
     }
   }, []);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    locate(true);
+  }, [locate]);
 
-  // Only show deals that were re-checked in the last 60 days.
-  const spots = useMemo(() => SPOTS.filter((s) => isFresh(s)), []);
+  // ── Time: "now" ticks every minute; or a time you picked ──
+  const [now, setNow] = useState(new Date());
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 60000);
+    return () => clearInterval(t);
+  }, []);
+  const [when, setWhen] = useState<Date | null>(null);
+  const at = when ?? now;
+  const [showTime, setShowTime] = useState(false);
 
-  // Which neighborhood each spot sits in, worked out from the shapes.
-  const spotHood = useMemo(() => {
-    const m = new Map<string, Neighborhood>();
-    for (const s of spots) {
-      const n = findNeighborhood(s, neighborhoods);
-      if (n) m.set(s.id, n);
+  // ── Filters ──
+  const [filter, setFilter] = useState<Filter>('best');
+  const [query, setQuery] = useState('');
+
+  // ── Account and credits ──
+  const [session, setSession] = useState<Session | null>(null);
+  const [credits, setCredits] = useState<number>();
+  const [verified, setVerified] = useState<Set<string>>(new Set());
+  const [stats, setStats] = useState<Map<string, PlaceStats>>(new Map());
+  const [showAccount, setShowAccount] = useState(false);
+  const [showAsk, setShowAsk] = useState(false);
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    return () => data.subscription.unsubscribe();
+  }, []);
+
+  const refreshCredits = useCallback(async () => {
+    try {
+      const [b, v, s] = await Promise.all([getBalance(), verifiedToday(), loadPlaceStats()]);
+      setCredits(b);
+      setVerified(v);
+      setStats(s);
+    } catch {
+      // Offline or not set up yet; try again on the next action.
     }
-    return m;
-  }, [spots, neighborhoods]);
+  }, []);
+
+  useEffect(() => {
+    refreshCredits();
+  }, [refreshCredits, session?.user.id]);
+
+  const signedIn = !!session;
+  const needsSignIn = accountsEnabled && !signedIn;
+
+  // ── Neighborhood layer (from the starter app) ──
+  const [showHoods, setShowHoods] = useState(false);
+  const [neighborhoods, setNeighborhoods] = useState<Neighborhood[]>([]);
+  const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
+  const [checkInMsg, setCheckInMsg] = useState<string>();
+
+  useEffect(() => {
+    loadCheckIns().then(setCheckIns);
+    loadNeighborhoods().then(setNeighborhoods).catch(() => {});
+  }, []);
 
   const levels = useMemo(() => {
     const byHood = new Map<string, CheckIn[]>();
-    for (const c of checkIns) {
-      byHood.set(c.neighborhoodCode, [...(byHood.get(c.neighborhoodCode) ?? []), c]);
-    }
+    for (const c of checkIns) byHood.set(c.neighborhoodCode, [...(byHood.get(c.neighborhoodCode) ?? []), c]);
     const m = new Map<string, Level>();
     for (const [code, list] of byHood) m.set(code, levelFor(list));
     return m;
   }, [checkIns]);
 
-  const recordCheckIn = async (spot: Spot) => {
-    const hood = spotHood.get(spot.id);
-    if (!hood) {
-      setMessage("Couldn't match this spot to a neighborhood.");
-      return;
+  // ── Deals running at the chosen time ──
+  const actives = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const out: ActiveDeal[] = [];
+    for (const p of PLACES) {
+      if (q && !matchesQuery(p, q)) continue;
+      const a = activeDeal(p, at, filter);
+      if (a) out.push(a);
     }
-    const today = new Date().toDateString();
-    if (checkIns.some((c) => c.spotId === spot.id && new Date(c.at).toDateString() === today)) {
-      setMessage('Already checked in here today. Come back another day!');
-      return;
-    }
-    const next: CheckIn[] = [
-      ...checkIns,
-      {
-        spotId: spot.id,
-        neighborhoodCode: hood.code,
-        category: spot.category,
-        pricePaid: spot.price,
-        at: new Date().toISOString(),
-      },
-    ];
-    setCheckIns(next);
-    await saveCheckIns(next);
-    setMessage(`Checked in! ${hood.name} is now ${levelFor(next.filter((c) => c.neighborhoodCode === hood.code))}.`);
+    return out;
+  }, [at, filter, query]);
+
+  const rows: Row[] = useMemo(() => {
+    const list = actives.map((a) => {
+      const t = me ? travelMinutes(me, a.place) : undefined;
+      return { ...a, transitMin: t?.transit, walkMin: t?.walk };
+    });
+    list.sort(
+      (a, b) =>
+        TIER_RANK[a.tier] - TIER_RANK[b.tier] ||
+        (a.transitMin ?? 0) - (b.transitMin ?? 0) ||
+        itemScore(a.best) - itemScore(b.best),
+    );
+    return list;
+  }, [actives, me]);
+
+  // ── Selected spot ──
+  const [selectedId, setSelectedId] = useState<string>();
+  const selected = PLACES.find((p) => p.id === selectedId);
+  const selectedActive = selected ? activeDeal(selected, at, 'best') : undefined;
+
+  const select = (place: Place) => {
+    setCheckInMsg(undefined);
+    setSelectedId(place.id);
+    mapRef.current?.animateToRegion(
+      { latitude: place.latitude - 0.004, longitude: place.longitude, latitudeDelta: 0.015, longitudeDelta: 0.015 },
+      400,
+    );
   };
 
-  // One-time location check: we read your position once, right now, and
-  // never track you in the background.
-  const checkIn = async (spot: Spot) => {
-    setBusy(true);
-    setMessage(undefined);
+  // Custom pins need to redraw once after the list changes, then freeze
+  // (keeps the map smooth).
+  const [pinsLive, setPinsLive] = useState(true);
+  useEffect(() => {
+    setPinsLive(true);
+    const t = setTimeout(() => setPinsLive(false), 800);
+    return () => clearTimeout(t);
+  }, [actives, selectedId]);
+
+  // ── Actions ──
+  const verify = async (place: Place, answer: 'yes' | 'no', reason?: WrongReason, details?: string) => {
+    const res = await submitVerification({ placeId: place.id, answer, reason, details, at: new Date().toISOString() });
+    setCredits(res.balance);
+    setVerified((v) => new Set(v).add(place.id));
+    loadPlaceStats().then(setStats).catch(() => {});
+    return res;
+  };
+
+  const checkIn = async (place: Place) => {
+    setCheckInMsg(undefined);
     try {
       const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') {
-        setMessage('Location permission is needed to confirm you are at the spot.');
-        return;
+      if (status !== 'granted') return setCheckInMsg('Location permission is needed to check in.');
+      const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+      const meters = distanceMeters(pos.coords, place);
+      // Dev builds skip the distance check so you can test from home.
+      if (meters > CHECK_IN_RADIUS_M && !__DEV__) {
+        return setCheckInMsg(`You're about ${Math.round(meters)} m away. Get within ${CHECK_IN_RADIUS_M} m to check in.`);
       }
-      const pos = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.Balanced,
-      });
-      const meters = distanceMeters(pos.coords, spot);
-      if (meters > CHECK_IN_RADIUS_M) {
-        setMessage(
-          `You're about ${formatDistance(meters)} away. Get within ${CHECK_IN_RADIUS_M} m to check in.`,
-        );
-        return;
+      const hood = findNeighborhood(place, neighborhoods);
+      if (!hood) return setCheckInMsg('Still loading neighborhoods. Try again in a moment.');
+      const today = new Date().toDateString();
+      if (checkIns.some((c) => c.spotId === place.id && new Date(c.at).toDateString() === today)) {
+        return setCheckInMsg('Already checked in here today.');
       }
-      await recordCheckIn(spot);
+      const best = activeDeal(place, new Date(), 'best')?.best;
+      const next: CheckIn[] = [
+        ...checkIns,
+        { spotId: place.id, neighborhoodCode: hood.code, category: 'happy-hour', pricePaid: best?.price ?? 0, at: new Date().toISOString() },
+      ];
+      setCheckIns(next);
+      await saveCheckIns(next);
+      const lvl = levelFor(next.filter((c) => c.neighborhoodCode === hood.code));
+      setCheckInMsg(
+        `Checked in! ${hood.name} is now ${lvl}.` + (meters > CHECK_IN_RADIUS_M ? ' (Test mode: distance skipped.)' : ''),
+      );
     } catch (e) {
-      setMessage(`Couldn't get your location: ${e instanceof Error ? e.message : e}`);
-    } finally {
-      setBusy(false);
+      setCheckInMsg(`Couldn't check in: ${e instanceof Error ? e.message : e}`);
     }
   };
 
-  const closeCards = () => {
-    setSelectedHood(undefined);
-    setSelectedSpot(undefined);
-    setMessage(undefined);
+  const ask = async (question: string) => {
+    const context: AskContextDeal[] = PLACES.map((p) => {
+      const a = activeDeal(p, at, 'best');
+      const t = me && inNYC(me) ? travelMinutes(me, p) : undefined;
+      return {
+        name: p.name,
+        area: AREA_LABEL[p.area],
+        address: p.address,
+        minutesAway: t ? Math.round(Math.min(t.transit, t.walk)) : undefined,
+        activeNow: !!a,
+        hours: describeWindows(p.windows) + (a ? ` (ends ${formatTime(a.endsAt)})` : ''),
+        items: p.items.map((i) => `${i.label}${i.price !== undefined ? ` ${formatPrice(i)}` : ''}`),
+        source: p.sourceUrl,
+      };
+    })
+      .sort((x, y) => Number(y.activeNow) - Number(x.activeNow) || (x.minutesAway ?? 0) - (y.minutesAway ?? 0))
+      .slice(0, 40);
+    const res = await askDeals(question, context, at);
+    setCredits(res.balance);
+    return res.answer;
   };
 
-  const outings = checkIns.length;
-  const spent = checkIns.reduce((sum, c) => sum + c.pricePaid, 0);
+  const askBlocked = !accountsEnabled
+    ? 'Ask AI turns on once accounts are set up (Supabase + your Claude key). Your credits are already counting on this phone.'
+    : needsSignIn
+      ? 'Sign in with Apple or Google to use your credits on Ask AI.'
+      : credits !== undefined && credits < 1
+        ? 'You are out of credits. Confirm a deal or two to earn more.'
+        : undefined;
+
+  const peek = selected ? 250 : 130;
+  const atLabel = when ? `at ${formatTime(at)}` : 'right now';
 
   return (
     <View style={styles.container}>
       <MapView
+        ref={mapRef}
         style={StyleSheet.absoluteFill}
-        initialRegion={NYC_REGION}
+        initialRegion={DEALS_REGION}
         provider={USE_GOOGLE_MAPS_ON_IOS ? PROVIDER_GOOGLE : undefined}
         showsUserLocation
+        showsPointsOfInterests={false}
         toolbarEnabled={false}
+        onPress={(e) => {
+          if (e.nativeEvent.action !== 'marker-press') setSelectedId(undefined);
+        }}
       >
-        {neighborhoods.map((n) => (
-          <NeighborhoodShape
-            key={n.code}
-            neighborhood={n}
-            level={levels.get(n.code) ?? 'unvisited'}
-            onPress={() => {
-              setSelectedSpot(undefined);
-              setMessage(undefined);
-              setSelectedHood(n);
-            }}
-          />
-        ))}
-        {spots.map((s) => (
+        {showHoods &&
+          neighborhoods.map((n) => (
+            <NeighborhoodShape key={n.code} neighborhood={n} level={levels.get(n.code) ?? 'unvisited'} />
+          ))}
+        {showHoods &&
+          SPOTS.filter((s) => isFresh(s)).map((s) => (
+            <Marker key={s.id} coordinate={s} title={s.name} description={`${s.deal} · ${s.when}`} pinColor="#9334E6" />
+          ))}
+
+        {actives.map((a) => (
           <Marker
-            key={s.id}
-            coordinate={s}
-            title={s.name}
-            tracksViewChanges={false}
-            onPress={() => {
-              setSelectedHood(undefined);
-              setMessage(undefined);
-              setSelectedSpot(s);
-            }}
-          />
+            key={a.place.id}
+            coordinate={a.place}
+            anchor={{ x: 0.5, y: 1 }}
+            tracksViewChanges={pinsLive}
+            zIndex={a.place.id === selectedId ? 1000 : 10 - TIER_RANK[a.tier]}
+            onPress={() => select(a.place)}
+          >
+            <DealPin label={pinLabel(a.best)} color={TIER_COLOR[a.tier]} selected={a.place.id === selectedId} />
+          </Marker>
         ))}
+        {selected && !actives.some((a) => a.place.id === selected.id) && (
+          <Marker key={`off-${selected.id}`} coordinate={selected} anchor={{ x: 0.5, y: 1 }} tracksViewChanges={pinsLive}>
+            <DealPin label="Not on now" color="#80868B" selected />
+          </Marker>
+        )}
       </MapView>
 
-      <SafeAreaView style={styles.overlay} pointerEvents="box-none" edges={['top', 'bottom']}>
-        {neighborhoods.length > 0 && (
+      <SafeAreaView style={styles.top} edges={['top']} pointerEvents="box-none">
+        <TopBar
+          query={query}
+          onQuery={setQuery}
+          when={when}
+          onPressWhen={() => setShowTime(true)}
+          filter={filter}
+          onFilter={setFilter}
+          credits={credits}
+          signedIn={signedIn}
+          onPressAccount={() => setShowAccount(true)}
+        />
+        {showHoods && neighborhoods.length > 0 && (
           <ProgressHeader
             neighborhoods={neighborhoods}
             levels={levels}
-            outings={outings}
-            spent={spent}
+            outings={checkIns.length}
+            spent={checkIns.reduce((s, c) => s + c.pricePaid, 0)}
           />
         )}
-
-        {neighborhoods.length === 0 && !loadError && (
-          <View style={styles.status}>
-            <ActivityIndicator />
-            <Text style={styles.statusText}>Loading NYC neighborhoods…</Text>
-          </View>
-        )}
-        {loadError && (
-          <View style={styles.status}>
-            <Text style={styles.statusText}>Couldn't load neighborhoods: {loadError}</Text>
-            <Pressable
-              onPress={async () => {
-                await clearNeighborhoodCache();
-                load();
-              }}
-            >
-              <Text style={styles.retry}>Try again</Text>
-            </Pressable>
-          </View>
-        )}
-
-        <View style={styles.spacer} pointerEvents="none" />
-
-        {selectedSpot && (
-          <SpotCard
-            spot={selectedSpot}
-            neighborhoodName={spotHood.get(selectedSpot.id)?.name}
-            busy={busy}
-            message={message}
-            onCheckIn={() => checkIn(selectedSpot)}
-            onTestCheckIn={__DEV__ ? () => recordCheckIn(selectedSpot) : undefined}
-            onClose={closeCards}
-          />
-        )}
-        {selectedHood && !selectedSpot && (
-          <NeighborhoodCard
-            neighborhood={selectedHood}
-            level={levels.get(selectedHood.code) ?? 'unvisited'}
-            checkInCount={checkIns.filter((c) => c.neighborhoodCode === selectedHood.code).length}
-            spots={spots.filter((s) => spotHood.get(s.id)?.code === selectedHood.code)}
-            onSelectSpot={(s) => {
-              setSelectedHood(undefined);
-              setSelectedSpot(s);
-            }}
-            onClose={closeCards}
-          />
-        )}
+        {locNote && <Text style={styles.locNote}>{locNote}</Text>}
       </SafeAreaView>
+
+      {/* Floating buttons above the sheet */}
+      <View style={[styles.fabs, { bottom: peek + insets.bottom + 12 }]} pointerEvents="box-none">
+        <Pressable style={styles.fabSmall} onPress={() => setShowHoods((v) => !v)}>
+          <Text style={styles.fabIcon}>{showHoods ? '🗺️' : '🧩'}</Text>
+        </Pressable>
+        <Pressable style={styles.fabSmall} onPress={() => locate(true)}>
+          <Text style={styles.fabIcon}>◎</Text>
+        </Pressable>
+        <Pressable style={styles.fabAsk} onPress={() => setShowAsk(true)}>
+          <Text style={styles.fabAskText}>✨ Ask AI</Text>
+        </Pressable>
+      </View>
+
+      <BottomSheet
+        peekHeight={peek}
+        bottomInset={insets.bottom}
+        openSignal={selectedId}
+        header={
+          selected ? null : (
+            <View style={styles.sheetHeader}>
+              <Text style={styles.sheetTitle}>
+                {rows.length} {rows.length === 1 ? 'deal' : 'deals'} {atLabel}
+              </Text>
+              <Text style={styles.sheetSub}>
+                {rows[0]
+                  ? `Best: ${rows[0].best.label} ${formatPrice(rows[0].best)} at ${rows[0].place.name} (${TIER_LABEL[rows[0].tier]})`
+                  : 'Try another time or filter'}
+              </Text>
+            </View>
+          )
+        }
+      >
+        {selected ? (
+          <PlaceDetails
+            place={selected}
+            active={selectedActive}
+            at={at}
+            travel={me ? travelMinutes(me, selected) : undefined}
+            stats={stats.get(selected.id)}
+            alreadyVerified={verified.has(selected.id)}
+            needsSignIn={needsSignIn}
+            onSignIn={() => setShowAccount(true)}
+            onVerify={(a, r, d) => verify(selected, a, r, d)}
+            onCheckIn={() => checkIn(selected)}
+            checkInMessage={checkInMsg}
+            onClose={() => setSelectedId(undefined)}
+          />
+        ) : (
+          <DealList
+            rows={rows}
+            onSelect={(r) => select(r.place)}
+            empty={
+              query
+                ? `No deals matching "${query}" ${atLabel}.`
+                : `No happy hours ${atLabel}. Tap the time chip to pick another time.`
+            }
+          />
+        )}
+      </BottomSheet>
+
+      {showTime && (
+        <TimePicker visible value={when} onChange={setWhen} onClose={() => setShowTime(false)} />
+      )}
+      <AccountSheet
+        visible={showAccount}
+        onClose={() => setShowAccount(false)}
+        accountsEnabled={accountsEnabled}
+        signedIn={signedIn}
+        email={session?.user.email}
+        credits={credits}
+      />
+      <AskAI
+        visible={showAsk}
+        onClose={() => setShowAsk(false)}
+        credits={credits}
+        blockedReason={askBlocked}
+        onSignIn={() => {
+          setShowAsk(false);
+          setShowAccount(true);
+        }}
+        onAsk={ask}
+      />
       <StatusBar style="dark" />
     </View>
   );
 }
 
-// memo: a neighborhood only redraws when its own level changes, which keeps
-// the map smooth with ~260 shapes on screen.
+function matchesQuery(p: Place, q: string) {
+  return (
+    p.name.toLowerCase().includes(q) ||
+    AREA_LABEL[p.area].toLowerCase().includes(q) ||
+    p.items.some((i) => i.label.toLowerCase().includes(q) || i.kind.includes(q))
+  );
+}
+
+/** Price bubble pin, like "$5 beer". */
+function DealPin({ label, color, selected }: { label: string; color: string; selected: boolean }) {
+  return (
+    <View style={{ alignItems: 'center' }}>
+      <View style={[styles.pin, { backgroundColor: color }, selected && styles.pinSelected]}>
+        <Text style={[styles.pinText, selected && styles.pinTextSelected]}>{label}</Text>
+      </View>
+      <View style={[styles.pinTail, { borderTopColor: color }]} />
+    </View>
+  );
+}
+
 const NeighborhoodShape = memo(
-  function NeighborhoodShape({
-    neighborhood,
-    level,
-    onPress,
-  }: {
-    neighborhood: Neighborhood;
-    level: Level;
-    onPress: () => void;
-  }) {
+  function NeighborhoodShape({ neighborhood, level }: { neighborhood: Neighborhood; level: Level }) {
     return (
       <>
         {neighborhood.shapes.map((shape, i) => (
@@ -258,8 +463,6 @@ const NeighborhoodShape = memo(
             fillColor={fillColor(neighborhood.borough, level)}
             strokeColor={strokeColor(neighborhood.borough, level)}
             strokeWidth={strokeWidth(level)}
-            tappable
-            onPress={onPress}
           />
         ))}
       </>
@@ -268,22 +471,68 @@ const NeighborhoodShape = memo(
   (a, b) => a.neighborhood === b.neighborhood && a.level === b.level,
 );
 
-function formatDistance(m: number) {
-  return m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1)} km`;
-}
-
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  overlay: { ...StyleSheet.absoluteFill, padding: 12 },
-  spacer: { flex: 1 },
-  status: {
-    marginTop: 12,
-    alignSelf: 'center',
+  top: { position: 'absolute', left: 0, right: 0, top: 0, paddingHorizontal: 12, paddingTop: 6 },
+  locNote: {
+    alignSelf: 'flex-start',
     backgroundColor: 'white',
-    padding: 12,
+    color: '#5F6368',
+    fontSize: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
     borderRadius: 12,
-    alignItems: 'center',
+    overflow: 'hidden',
   },
-  statusText: { marginTop: 6, color: '#333' },
-  retry: { marginTop: 8, color: '#2E86AB', fontWeight: '700' },
+  fabs: { position: 'absolute', right: 12, alignItems: 'flex-end', gap: 10 },
+  fabSmall: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    backgroundColor: 'white',
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 4,
+  },
+  fabIcon: { fontSize: 20, color: '#1A73E8' },
+  fabAsk: {
+    backgroundColor: '#1A73E8',
+    borderRadius: 24,
+    paddingHorizontal: 18,
+    height: 48,
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.25,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 5,
+  },
+  fabAskText: { color: 'white', fontWeight: '800', fontSize: 16 },
+  sheetHeader: { paddingHorizontal: 16, paddingBottom: 8 },
+  sheetTitle: { fontSize: 20, fontWeight: '700', color: '#202124' },
+  sheetSub: { fontSize: 13, color: '#5F6368', marginTop: 2 },
+  pin: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    borderColor: 'white',
+  },
+  pinSelected: { paddingHorizontal: 11, paddingVertical: 6, borderWidth: 2.5 },
+  pinText: { color: 'white', fontWeight: '800', fontSize: 12 },
+  pinTextSelected: { fontSize: 14 },
+  pinTail: {
+    width: 0,
+    height: 0,
+    borderLeftWidth: 6,
+    borderRightWidth: 6,
+    borderTopWidth: 7,
+    borderLeftColor: 'transparent',
+    borderRightColor: 'transparent',
+    marginTop: -1,
+  },
 });
