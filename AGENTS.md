@@ -31,8 +31,9 @@ Run lint and typecheck before declaring any task done.
 
 ## Project rules
 
-- Every deal in `src/data/spots.ts` must have a `sourceUrl` and `lastChecked` date. Keep spots free or under $15 per person.
-- No background location, route recording or street coverage. Location is read once, on check-in.
+- Every deal in `src/data/deals.ts` and `src/data/spots.ts` must have a `sourceUrl` and `lastChecked` date. Keep spots free or under $15 per person.
+- Never put secret keys (Claude, Places) in the app. Only `EXPO_PUBLIC_SUPABASE_*` goes in the app; the Claude key lives in Supabase secrets.
+- No background location, route recording or street coverage. Location is read only while the app is open (nearest deals, check-ins).
 
 ## Building with EAS
 

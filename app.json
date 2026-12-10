@@ -8,7 +8,8 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.gavin78909.nycapp"
+      "bundleIdentifier": "com.gavin78909.nycapp",
+      "usesAppleSignIn": true
     },
     "android": {
       "adaptiveIcon": {
@@ -27,11 +28,14 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "NYC App checks your location once, when you tap \"I'm here\", to confirm you're at the spot. It never tracks you in the background.",
+          "locationWhenInUsePermission": "NYC App uses your location while the app is open to show the happy hour deals closest to you and to confirm check-ins. It never tracks you in the background.",
           "isIosBackgroundLocationEnabled": false,
           "isAndroidBackgroundLocationEnabled": false
         }
-      ]
-    ]
+      ],
+      "expo-web-browser",
+      "expo-apple-authentication"
+    ],
+    "scheme": "nycapp"
   }
 }
