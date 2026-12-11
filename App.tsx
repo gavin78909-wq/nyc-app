@@ -7,8 +7,8 @@ import * as Location from 'expo-location';
 import type { Session } from '@supabase/supabase-js';
 
 import { CHECK_IN_RADIUS_M, DEALS_REGION, USE_GOOGLE_MAPS_ON_IOS } from './src/config';
-import { AREA_LABEL, PLACES, Place } from './src/data/deals';
-import { SPOTS, isFresh } from './src/data/spots';
+import { AREA_LABEL, Category, Place } from './src/data/deals';
+import { Category as SpotCategory, SPOTS, isFresh } from './src/data/spots';
 import { CheckIn, loadCheckIns, saveCheckIns } from './src/lib/checkins';
 import { LatLng, distanceMeters } from './src/lib/geo';
 import { Level, fillColor, levelFor, strokeColor, strokeWidth } from './src/lib/levels';
@@ -19,10 +19,13 @@ import {
   TIER_COLOR,
   TIER_LABEL,
   activeDeal,
+  CATEGORY_LABEL,
+  categoryOf,
   describeWindows,
   formatPrice,
   formatTime,
   itemScore,
+  nextStart,
   pinLabel,
   travelMinutes,
 } from './src/lib/deals';
@@ -36,6 +39,8 @@ import {
 } from './src/lib/credits';
 import { accountsEnabled, supabase } from './src/lib/supabase';
 import { AskContextDeal, askDeals } from './src/lib/ask';
+import { useDealsFeed } from './src/lib/useDealsFeed';
+import { formatUpdatedAgo } from './src/lib/feedCore';
 import { TopBar } from './src/components/TopBar';
 import { TimePicker } from './src/components/TimePicker';
 import { BottomSheet } from './src/components/BottomSheet';
@@ -99,6 +104,10 @@ function MapScreen() {
   const at = when ?? now;
   const [showTime, setShowTime] = useState(false);
 
+  // ── Deals: bundled copy first, then the live feed (only ever newer) ──
+  const feed = useDealsFeed();
+  const places = feed.places;
+
   // ── Filters ──
   const [filter, setFilter] = useState<Filter>('best');
   const [query, setQuery] = useState('');
@@ -159,13 +168,13 @@ function MapScreen() {
   const actives = useMemo(() => {
     const q = query.trim().toLowerCase();
     const out: ActiveDeal[] = [];
-    for (const p of PLACES) {
+    for (const p of places) {
       if (q && !matchesQuery(p, q)) continue;
       const a = activeDeal(p, at, filter);
       if (a) out.push(a);
     }
     return out;
-  }, [at, filter, query]);
+  }, [places, at, filter, query]);
 
   const rows: Row[] = useMemo(() => {
     const list = actives.map((a) => {
@@ -176,15 +185,20 @@ function MapScreen() {
       (a, b) =>
         TIER_RANK[a.tier] - TIER_RANK[b.tier] ||
         (a.transitMin ?? 0) - (b.transitMin ?? 0) ||
-        itemScore(a.best) - itemScore(b.best),
+        itemScore(a.best, categoryOf(a.place)) - itemScore(b.best, categoryOf(b.place)),
     );
     return list;
   }, [actives, me]);
 
   // ── Selected spot ──
   const [selectedId, setSelectedId] = useState<string>();
-  const selected = PLACES.find((p) => p.id === selectedId);
+  const selected = useMemo(() => places.find((p) => p.id === selectedId), [places, selectedId]);
   const selectedActive = selected ? activeDeal(selected, at, 'best') : undefined;
+
+  // A new feed dropped the place you had open (e.g. it's gone): close it.
+  useEffect(() => {
+    if (selectedId && !places.some((p) => p.id === selectedId)) setSelectedId(undefined);
+  }, [places, selectedId]);
 
   const select = (place: Place) => {
     setCheckInMsg(undefined);
@@ -233,7 +247,13 @@ function MapScreen() {
       const best = activeDeal(place, new Date(), 'best')?.best;
       const next: CheckIn[] = [
         ...checkIns,
-        { spotId: place.id, neighborhoodCode: hood.code, category: 'happy-hour', pricePaid: best?.price ?? 0, at: new Date().toISOString() },
+        {
+          spotId: place.id,
+          neighborhoodCode: hood.code,
+          category: CHECK_IN_CATEGORY[categoryOf(place)],
+          pricePaid: best?.price ?? 0,
+          at: new Date().toISOString(),
+        },
       ];
       setCheckIns(next);
       await saveCheckIns(next);
@@ -247,22 +267,30 @@ function MapScreen() {
   };
 
   const ask = async (question: string) => {
-    const context: AskContextDeal[] = PLACES.map((p) => {
+    const context: AskContextDeal[] = places.map((p) => {
       const a = activeDeal(p, at, 'best');
       const t = me && inNYC(me) ? travelMinutes(me, p) : undefined;
+      const next = a ? undefined : nextStart(p, at);
       return {
         name: p.name,
+        category: CATEGORY_LABEL[categoryOf(p)],
         area: AREA_LABEL[p.area],
         address: p.address,
         minutesAway: t ? Math.round(Math.min(t.transit, t.walk)) : undefined,
         activeNow: !!a,
         hours: describeWindows(p.windows) + (a ? ` (ends ${formatTime(a.endsAt)})` : ''),
-        items: p.items.map((i) => `${i.label}${i.price !== undefined ? ` ${formatPrice(i)}` : ''}`),
+        nextStarts: next
+          ? `${next.toLocaleDateString('en-US', { weekday: 'short' })} ${formatTime(next)}`
+          : undefined,
+        items: p.items.map((i) => {
+          const price = formatPrice(i);
+          return price ? `${i.label} ${price}` : i.label;
+        }),
         source: p.sourceUrl,
       };
     })
       .sort((x, y) => Number(y.activeNow) - Number(x.activeNow) || (x.minutesAway ?? 0) - (y.minutesAway ?? 0))
-      .slice(0, 40);
+      .slice(0, 60);
     const res = await askDeals(question, context, at);
     setCredits(res.balance);
     return res.answer;
@@ -311,7 +339,7 @@ function MapScreen() {
             zIndex={a.place.id === selectedId ? 1000 : 10 - TIER_RANK[a.tier]}
             onPress={() => select(a.place)}
           >
-            <DealPin label={pinLabel(a.best)} color={TIER_COLOR[a.tier]} selected={a.place.id === selectedId} />
+            <DealPin label={pinLabel(a.best, categoryOf(a.place))} color={TIER_COLOR[a.tier]} selected={a.place.id === selectedId} />
           </Marker>
         ))}
         {selected && !actives.some((a) => a.place.id === selected.id) && (
@@ -394,11 +422,15 @@ function MapScreen() {
         ) : (
           <DealList
             rows={rows}
+            now={now}
+            updatedLine={`Deals updated ${formatUpdatedAgo(feed.updatedAt, now)}`}
+            refreshing={feed.refreshing}
+            onRefresh={feed.canRefresh ? feed.refresh : undefined}
             onSelect={(r) => select(r.place)}
             empty={
               query
                 ? `No deals matching "${query}" ${atLabel}.`
-                : `No happy hours ${atLabel}. Tap the time chip to pick another time.`
+                : `Nothing on ${atLabel}. Tap the time chip to pick another time.`
             }
           />
         )}
@@ -431,10 +463,18 @@ function MapScreen() {
   );
 }
 
+/** Check-ins count toward neighborhood levels by kind of outing. */
+const CHECK_IN_CATEGORY: Record<Category, SpotCategory> = {
+  'happy-hour': 'happy-hour',
+  free: 'free-museum',
+  'cheap-eats': 'cheap-eats',
+};
+
 function matchesQuery(p: Place, q: string) {
   return (
     p.name.toLowerCase().includes(q) ||
     AREA_LABEL[p.area].toLowerCase().includes(q) ||
+    CATEGORY_LABEL[categoryOf(p)].toLowerCase().includes(q) ||
     p.items.some((i) => i.label.toLowerCase().includes(q) || i.kind.includes(q))
   );
 }

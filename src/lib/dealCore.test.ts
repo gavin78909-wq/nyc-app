@@ -1,0 +1,160 @@
+// Run with: npm run test:app
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import type { DealItem, Place } from '../data/deals';
+import {
+  activeDeal,
+  nextStart,
+  categoryOf,
+  formatPrice,
+  itemScore,
+  matchesFilter,
+  offText,
+  pinLabel,
+  tierFor,
+  untilText,
+} from './dealCore.ts';
+
+const admission = (price?: number): DealItem => ({ label: 'Admission', kind: 'admission', price });
+const food = (price: number): DealItem => ({ label: 'Dish', kind: 'food', price });
+
+function place(id: string, extra: Partial<Place> = {}): Place {
+  return {
+    id,
+    name: id,
+    area: 'ues',
+    address: '1 5th Ave',
+    latitude: 40.78,
+    longitude: -73.96,
+    windows: [{ days: [1, 2, 3, 4, 5], start: '16:00', end: '19:00' }],
+    items: [
+      { label: 'Draft beer', kind: 'beer', price: 5 },
+      { label: 'Wings', kind: 'food', price: 6 },
+    ],
+    sourceName: 'Source',
+    sourceUrl: 'https://example.com',
+    lastChecked: '2026-12-01',
+    ...extra,
+  };
+}
+
+const freeMuseum = place('museum', {
+  category: 'free',
+  windows: [{ days: [5], start: '17:00', end: '21:00' }],
+  items: [{ label: 'Free admission', kind: 'admission', price: 0 }],
+});
+const cheapEats = place('dumplings', {
+  category: 'cheap-eats',
+  windows: [{ days: [0, 1, 2, 3, 4, 5, 6], start: '11:00', end: '22:00' }],
+  items: [
+    { label: 'Dumplings', kind: 'food', price: 3 },
+    { label: 'Noodles', kind: 'food', price: 9 },
+  ],
+});
+const happyHour = place('bar');
+
+// Fri 11 Dec 2026, local time.
+const fri = (h: number, m = 0) => new Date(2026, 11, 11, h, m);
+
+test('admission tiers: free = steal, PWYW = great, ≤ $10 = good', () => {
+  assert.equal(tierFor(admission(0)), 'steal');
+  assert.equal(tierFor(admission(undefined)), 'great');
+  assert.equal(tierFor(admission(5)), 'good');
+  assert.equal(tierFor(admission(10)), 'good');
+  assert.equal(tierFor(admission(12)), 'deal');
+  assert.ok(itemScore(admission(0)) < itemScore(admission(undefined)));
+  assert.ok(itemScore(admission(undefined)) < itemScore(admission(5)));
+});
+
+test('cheap-eats food uses the meal scale; happy-hour food keeps the bar scale', () => {
+  assert.equal(tierFor(food(5), 'cheap-eats'), 'steal');
+  assert.equal(tierFor(food(6), 'cheap-eats'), 'great');
+  assert.equal(tierFor(food(8), 'cheap-eats'), 'great');
+  assert.equal(tierFor(food(10), 'cheap-eats'), 'good');
+  assert.equal(tierFor(food(11), 'cheap-eats'), 'deal');
+  // Bar food: $6 steal, $10 great, $15 good (unchanged).
+  assert.equal(tierFor(food(6)), 'steal');
+  assert.equal(tierFor(food(10)), 'great');
+  assert.equal(tierFor(food(10), 'happy-hour'), 'great');
+});
+
+test('existing drink tiers unchanged', () => {
+  assert.equal(tierFor({ label: 'Beer', kind: 'beer', price: 4 }), 'steal');
+  assert.equal(tierFor({ label: 'Beer', kind: 'beer', price: 5 }), 'great');
+  assert.equal(tierFor({ label: 'Cocktail', kind: 'cocktail', price: 7.5 }), 'steal');
+  assert.equal(tierFor({ label: '$2 off', kind: 'cocktail' }), 'deal');
+});
+
+test('labels: Free / PWYW', () => {
+  assert.equal(formatPrice(admission(0)), 'Free');
+  assert.equal(formatPrice(admission(undefined)), 'PWYW');
+  assert.equal(formatPrice({ label: '$2 off beer', kind: 'beer' }), '');
+  assert.equal(pinLabel(admission(0), 'free'), '🎟️ Free');
+  assert.equal(pinLabel(admission(undefined), 'free'), '🎟️ PWYW');
+  assert.equal(pinLabel(admission(8), 'free'), '$8 entry');
+  assert.equal(pinLabel(food(3), 'cheap-eats'), '🍜 $3');
+  assert.equal(pinLabel({ label: 'Beer', kind: 'beer', price: 5 }), '$5 beer');
+});
+
+test('category defaults to happy hour', () => {
+  assert.equal(categoryOf({}), 'happy-hour');
+  assert.equal(categoryOf({ category: 'free' }), 'free');
+});
+
+test('chips: drinks only at happy hours, food covers cheap eats, free/cheap-eats by category', () => {
+  const beer: DealItem = { label: 'Beer', kind: 'beer', price: 5 };
+  assert.equal(matchesFilter(beer, 'beer', 'happy-hour'), true);
+  assert.equal(matchesFilter(beer, 'beer', 'cheap-eats'), false);
+  assert.equal(matchesFilter(food(3), 'food', 'cheap-eats'), true);
+  assert.equal(matchesFilter(food(6), 'food', 'happy-hour'), true);
+  assert.equal(matchesFilter(admission(0), 'food', 'free'), false);
+  assert.equal(matchesFilter(admission(0), 'free', 'free'), true);
+  assert.equal(matchesFilter(food(6), 'free', 'happy-hour'), false);
+  assert.equal(matchesFilter(food(3), 'cheap-eats', 'cheap-eats'), true);
+  assert.equal(matchesFilter(food(6), 'cheap-eats', 'happy-hour'), false);
+  for (const c of ['happy-hour', 'free', 'cheap-eats'] as const) assert.equal(matchesFilter(food(1), 'best', c), true);
+});
+
+test('activeDeal: windows work for every category and chip', () => {
+  // 7 PM Friday: museum free night on, dumplings open, happy hour just ended.
+  const at = fri(19);
+  assert.equal(activeDeal(freeMuseum, at)?.tier, 'steal');
+  assert.equal(activeDeal(freeMuseum, at, 'free')?.best.label, 'Free admission');
+  assert.equal(activeDeal(freeMuseum, at, 'food'), undefined);
+  assert.equal(activeDeal(cheapEats, at, 'cheap-eats')?.best.label, 'Dumplings');
+  assert.equal(activeDeal(cheapEats, at, 'cheap-eats')?.tier, 'steal');
+  assert.equal(activeDeal(cheapEats, at, 'food')?.best.label, 'Dumplings');
+  assert.equal(activeDeal(cheapEats, at, 'beer'), undefined);
+  assert.equal(activeDeal(happyHour, at), undefined);
+  // 5 PM: happy hour on; its food matches Food, not Free.
+  assert.equal(activeDeal(happyHour, fri(17), 'food')?.best.label, 'Wings');
+  assert.equal(activeDeal(happyHour, fri(17), 'free'), undefined);
+  // 10:30 PM: dumplings closed, museum done.
+  assert.equal(activeDeal(cheapEats, fri(22, 30)), undefined);
+  assert.equal(activeDeal(freeMuseum, fri(22, 30)), undefined);
+  // Thursday: museum is only free on Fridays.
+  assert.equal(activeDeal(freeMuseum, new Date(2026, 11, 10, 18)), undefined);
+});
+
+test('wording per category', () => {
+  const end = fri(19);
+  assert.equal(untilText('happy-hour', end), 'Happy hour until 7 PM');
+  assert.equal(untilText('free', fri(21)), 'Free until 9 PM');
+  assert.equal(untilText('cheap-eats', fri(22)), 'Open until 10 PM');
+  assert.equal(offText('cheap-eats', fri(23)), 'Closed at 11 PM');
+  assert.equal(offText('happy-hour', fri(23)), 'Not on at 11 PM');
+});
+
+test('monthly windows: first Friday only', () => {
+  const neue: Place = {
+    id: 'neue', name: 'Neue', category: 'free', area: 'ues', address: 'x', latitude: 0, longitude: 0,
+    windows: [{ days: [5], start: '17:00', end: '20:00', weeks: [1] }],
+    items: [admission(0)], sourceName: 's', sourceUrl: 'https://x', lastChecked: '2026-12-11',
+  };
+  // Dec 2026: Fridays are the 4th (first), 11th, 18th.
+  assert.ok(activeDeal(neue, new Date(2026, 11, 4, 18, 0)));
+  assert.equal(activeDeal(neue, new Date(2026, 11, 11, 18, 0)), undefined);
+  // From Dec 5, the next one is Friday Jan 1, 2027 (first Friday of January).
+  const next = nextStart(neue, new Date(2026, 11, 5, 12, 0));
+  assert.equal(next?.toDateString(), new Date(2027, 0, 1).toDateString());
+});

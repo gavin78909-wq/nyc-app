@@ -15,7 +15,7 @@
 //
 // Nothing goes into the app automatically. Results land in
 // scripts/output/candidates-YYYY-MM-DD.json for a person to review, then get
-// copied into src/data/deals.ts with their source link.
+// copied into data/deals.json with their source link.
 //
 // Run (from the nyc-app folder):
 //   GOOGLE_PLACES_API_KEY=... ANTHROPIC_API_KEY=... node scripts/collect-deals.mjs
@@ -25,11 +25,10 @@
 // requests per full run). Claude is only called for pages that mention a
 // happy hour, about 1 to 3 cents each.
 
-import Anthropic from '@anthropic-ai/sdk';
-import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
-import { z } from 'zod';
 import fs from 'node:fs';
 import path from 'node:path';
+import { makeWeb, htmlToText } from './lib/web.mjs';
+import { makeExtractor, normalizeQuote as normalize } from './lib/claude.mjs';
 
 const AREAS = {
   williamsburg: {
@@ -100,57 +99,9 @@ async function searchPlaces(query, area) {
 }
 
 // ── 2. The place's own website ──
-const robotsCache = new Map();
-async function allowedByRobots(url) {
-  const u = new URL(url);
-  if (!robotsCache.has(u.host)) {
-    let disallow = [];
-    try {
-      const r = await fetchText(`${u.protocol}//${u.host}/robots.txt`, 5000);
-      let applies = false;
-      for (const line of r.split('\n')) {
-        const [k, ...rest] = line.split(':');
-        const v = rest.join(':').trim();
-        if (/^user-agent$/i.test(k.trim())) applies = v === '*';
-        else if (applies && /^disallow$/i.test(k.trim()) && v) disallow.push(v);
-      }
-    } catch {
-      // No robots.txt: allowed.
-    }
-    robotsCache.set(u.host, disallow);
-  }
-  return !robotsCache.get(u.host).some((rule) => u.pathname.startsWith(rule));
-}
-
-async function fetchText(url, timeout = 10000) {
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), timeout);
-  try {
-    const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, signal: ctrl.signal, redirect: 'follow' });
-    if (!res.ok) throw new Error(`${res.status}`);
-    const type = res.headers.get('content-type') ?? '';
-    if (!type.includes('html') && !type.includes('text')) throw new Error(`not html (${type})`);
-    return await res.text();
-  } finally {
-    clearTimeout(t);
-  }
-}
-
-function htmlToText(html) {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<(br|\/p|\/div|\/li|\/h\d|\/tr)>/gi, '\n')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&#36;|&dollar;/g, '$')
-    .replace(/&#8211;|&ndash;/g, '-')
-    .replace(/&#8217;|&rsquo;/g, "'")
-    .replace(/[ \t]+/g, ' ')
-    .replace(/\n\s*\n+/g, '\n')
-    .trim();
-}
+// robots.txt, fetching and HTML-to-text live in lib/web.mjs (shared with the
+// daily refresh job).
+const { fetchText, allowedByRobots } = makeWeb({ userAgent: USER_AGENT });
 
 function findLinks(html, base) {
   const links = new Set();
@@ -185,51 +136,9 @@ async function readSite(website) {
 }
 
 // ── 3. Claude reads the page ──
-const Deal = z.object({
-  has_happy_hour: z.boolean(),
-  windows: z.array(
-    z.object({
-      days: z.array(z.number().int().describe('0 = Sunday ... 6 = Saturday')),
-      start: z.string().describe('24h HH:MM'),
-      end: z.string().describe('24h HH:MM; earlier than start if it runs past midnight'),
-    }),
-  ),
-  items: z.array(
-    z.object({
-      label: z.string(),
-      kind: z.enum(['cocktail', 'well', 'beer', 'wine', 'combo', 'oysters', 'food']),
-      price: z.number().nullable().describe('Dollars. null if the page gives no final price (e.g. "$2 off")'),
-    }),
-  ),
-  evidence_quote: z
-    .string()
-    .describe('A short passage copied word for word from the page that shows the happy hour times and prices'),
-  source_url: z.string().describe('Which of the given page URLs the deal is on'),
-});
-
-const anthropic = DRY_RUN ? null : new Anthropic();
-
-async function extract(placeName, pages) {
-  const doc = pages
-    .map((p) => `=== PAGE: ${p.url} ===\n${p.text.slice(0, 15000)}`)
-    .join('\n\n');
-  const msg = await anthropic.beta.messages.parse({
-    model: 'claude-opus-5-5',
-    max_tokens: 16000,
-    output_config: { effort: 'low', format: betaZodOutputFormat(Deal) },
-    betas: ['server-side-fallback-2026-07-01'],
-    fallbacks: 'default',
-    system:
-      'You extract happy hour deals from restaurant and bar web pages. Use only what the pages say. ' +
-      'Never guess a price, day or time. If the pages do not describe a happy hour, set has_happy_hour to false ' +
-      'and leave the lists empty. Quote the evidence exactly as written on the page.',
-    messages: [{ role: 'user', content: `Place: ${placeName}\n\n${doc}` }],
-  });
-  if (msg.stop_reason === 'refusal') return undefined;
-  return msg.parsed_output ?? undefined;
-}
-
-const normalize = (s) => s.toLowerCase().replace(/\s+/g, ' ').replace(/[’']/g, "'").trim();
+// The schema and the Claude call live in lib/claude.mjs (shared with the
+// daily refresh job).
+const extract = DRY_RUN ? null : await makeExtractor();
 
 // ── main ──
 async function main() {

@@ -7,8 +7,9 @@ Tap one to see its best deals, how long they last, and travel time by subway,
 bike and walking. Confirm a deal with one tap to earn AI credits, then spend
 them asking the deals assistant ("cheapest margarita near me?").
 
-First test areas: **Williamsburg, Greenpoint and the Upper East Side** (55 spots,
-each with a source link). The neighborhood map from the starter app is still
+First test areas: **Williamsburg, Greenpoint and the Upper East Side** (55 happy
+hours, 9 free museum windows and 5 cheap eats, each with a source link). Tap
+**🎟️ Free** or **🍜 Cheap eats** to see only those. The neighborhood map from the starter app is still
 there: tap 🧩 to show it, and "I'm here" at a deal spot lights up the neighborhood.
 
 - Built with [Expo](https://expo.dev) (React Native), so one codebase runs on iPhone and Android.
@@ -160,6 +161,22 @@ The key is never put in the app. Each question costs 1 credit and a fraction of 
 
 ---
 
+## Keeping deals fresh automatically
+
+Deals live in one file, [`data/deals.json`](data/deals.json). Every morning a free GitHub job ([`.github/workflows/refresh-deals.yml`](.github/workflows/refresh-deals.yml)) does this:
+
+1. Opens every deal's source page and checks the bar's name, prices and times are still there. If so, "last checked" moves to today.
+2. Adds what app users said this week: 2+ "No" (and more No than Yes) shows a "People say this changed" warning, 3+ "it closed" hides the spot, 2+ "Yes" counts as confirmed.
+3. Optional: when a page changed, Claude reads it and suggests the new prices with a quote from the page. **It never changes prices, hours or items by itself.** You approve changes.
+4. Uploads the result as the live feed. The app downloads it on launch and when you come back to it, so **phones get new deals without a new app release**. Pull down on the deal list to refresh by hand.
+5. Opens a "Daily deal check" pull request with a report of what needs a look. Merge it to keep the repo up to date.
+
+**To change a deal yourself:** edit `data/deals.json` on GitHub (pencil icon), keep the `sourceUrl`, and commit to `main`. The job publishes it within a few minutes.
+
+Until the job has keys it only checks pages and opens the report. To switch on the live feed and app users' answers, follow [docs/deal-refresh.md](docs/deal-refresh.md) (about 10 minutes: run one SQL file and add 2 or 3 GitHub secrets).
+
+---
+
 ## Running the deal collector
 
 [`scripts/collect-deals.mjs`](scripts/collect-deals.mjs) finds new happy hours in the three areas:
@@ -168,7 +185,7 @@ The key is never put in the app. Each question costs 1 credit and a fraction of 
 2. Reads each place's own website and menu pages (skipping sites whose robots.txt says no).
 3. Has Claude pull out days, times, items and prices, with a word-for-word quote from the page, and checks the quote is really there.
 
-It never changes the app by itself. It writes `scripts/output/candidates-DATE.json` for you to review. Copy good ones into `src/data/deals.ts` with their `sourceUrl`.
+It never changes the app by itself. It writes `scripts/output/candidates-DATE.json` for you to review. Copy good ones into `data/deals.json` with their `sourceUrl`.
 
 Setup: in Google Cloud, turn on **Places API (New)** and make an API key (restrict it to Places API; set a budget alert). Put it and your Claude key in `.env` as `GOOGLE_PLACES_API_KEY` and `ANTHROPIC_API_KEY`, then:
 
@@ -184,7 +201,9 @@ npm run collect -- --area greenpoint                         # the real thing
 | File | What it does |
 | --- | --- |
 | `App.tsx` | The map screen: search bar, chips, price pins, bottom sheet, check-ins. |
-| `src/data/deals.ts` | The 55 happy hour spots. **Every spot needs a `sourceUrl` and `lastChecked` date.** |
+| `data/deals.json` | The 55 happy hour spots. **Every spot needs a `sourceUrl` and `lastChecked` date.** |
+| `src/data/deals.ts` | Deal types, plus the copy of the deals bundled in the app (used when offline). |
+| `src/lib/feed.ts`, `src/lib/useDealsFeed.ts` | Downloads the live deals feed and keeps the last good copy on the phone. |
 | `src/lib/deals.ts` | Deal tiers (edit `CUTOFFS` to re-rank), "is it on at 7 PM", time left, travel estimates. |
 | `src/lib/credits.ts` | Yes/no verification and credits (Supabase when signed in, the phone otherwise). |
 | `src/lib/supabase.ts`, `src/lib/auth.ts` | Supabase connection and Apple/Google sign-in. |
@@ -192,6 +211,7 @@ npm run collect -- --area greenpoint                         # the real thing
 | `src/components/` | Search bar, time picker, bottom sheet, deal list, spot details, verify card, Ask AI, account sheet. |
 | `supabase/` | Database setup (SQL) and the `ask-deals` server function. |
 | `scripts/collect-deals.mjs` | The deal collector. |
+| `scripts/refresh-deals.mjs` | The daily deal check (see "Keeping deals fresh automatically"). Tests: `npm test`. |
 | `src/data/spots.ts`, `src/lib/neighborhoods.ts`, `src/lib/levels.ts` | The neighborhood map from the starter app. |
 
 ### Deal tiers
@@ -210,7 +230,7 @@ On "Best deals", a drink beats food of the same tier.
 
 ### About the data
 
-Researched 10 Dec 2026 from [happy-hour.nyc](https://happy-hour.nyc) area pages (re-checked against bars' own menus in Oct to Nov 2026), [The Infatuation](https://www.theinfatuation.com/new-york/guides/the-best-brooklyn-happy-hours) and [Time Out](https://www.timeout.com/newyork/bars/the-best-happy-hours-in-nyc). Pins are placed from street addresses and can be off by about a block; the collector replaces them with exact Places coordinates. Spots whose source is over 90 days old show "Needs a check" so verifiers go there first.
+Researched 10 Dec 2026 from [happy-hour.nyc](https://happy-hour.nyc) area pages (re-checked against bars' own menus in Oct to Nov 2026), [The Infatuation](https://www.theinfatuation.com/new-york/guides/the-best-brooklyn-happy-hours) and [Time Out](https://www.timeout.com/newyork/bars/the-best-happy-hours-in-nyc). Pins are placed from street addresses and can be off by about a block; the collector replaces them with exact Places coordinates. Spots whose source is over 90 days old, or that the daily check flags, show "Needs a check" so verifiers go there first.
 
 Travel times are estimates (walk 4.8 km/h, Citi Bike 13 km/h, subway with walking and waiting). The Directions button gives the exact route.
 
