@@ -13,7 +13,7 @@
 //      for a person to review. It is never applied automatically.
 //   3. App users (only with SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY): this
 //      week's "Is this deal still right?" answers. 2+ No → reported, 2+
-//      "closed/gone" → gone, 2+ Yes and no No → confirmed (lastChecked moves).
+//      "closed/gone" → gone (3+), 2+ Yes and no No → confirmed (lastChecked moves).
 //   4. Saves the result as `freshness` on each place, writes
 //      data/review/refresh-report.md, and uploads data/deals.json to Supabase
 //      Storage (feeds/deals.json), which the app downloads on launch.
@@ -248,7 +248,7 @@ export async function runRefresh({
       status: place.freshness?.status ?? 'not checked',
       note: place.freshness?.note,
       sourceStatus: fetched?.status,
-      detail: fetched?.detail,
+      detail: [fetched?.detail, merged?.reviewDetail].filter(Boolean).join('; ') || undefined,
       missing: fetched?.missing ?? [],
       lastCheckedBefore: before,
       lastChecked: place.lastChecked,

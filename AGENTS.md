@@ -31,8 +31,8 @@ Run lint and typecheck before declaring any task done.
 
 ## Project rules
 
-- Every deal in `data/deals.json` and `src/data/spots.ts` must have a `sourceUrl` and `lastChecked` date. Keep spots free or under $15 per person.
-- Never put secret keys (Claude, Places) in the app. Only `EXPO_PUBLIC_SUPABASE_*` goes in the app; the Claude key lives in Supabase secrets.
+- Every deal in `data/deals.json` and `src/data/spots.ts` must have a `sourceUrl` and `lastChecked` date. Keep spots free or under $15 per person. Edit deals in `data/deals.json` only; the refresh job (`scripts/refresh-deals.mjs`) may update `lastChecked` and `freshness` but must never change prices, hours or items.
+- Never put secret keys (Claude, Places) in the app. Only `EXPO_PUBLIC_SUPABASE_*` and the public `EXPO_PUBLIC_DEALS_FEED_URL` go in the app; the Claude key lives in Supabase secrets.
 - No background location, route recording or street coverage. Location is read only while the app is open (nearest deals, check-ins).
 
 ## Building with EAS

@@ -29,7 +29,7 @@ Each deal gets a status, shown in the app and in the pull request:
 | changed | The page loaded but our prices or times weren't all on it. | Open the source link. If the deal changed, fix it in `data/deals.json`. |
 | unreachable | The page didn't load after 3 tries. | Usually temporary. If it lasts a week, find a new source. |
 | reported | 2+ app users said it's wrong this week (more No than Yes). | Go check, or look at their notes in the pull request. |
-| gone | 2+ app users said it closed or the happy hour ended. Hidden from the map. | Confirm, then remove the place or fix it. |
+| gone | 3+ app users said it closed or the happy hour ended. Hidden from the map. | Confirm, then remove the place or fix it. |
 
 If you add a Claude key, Claude reads the pages marked **changed** and writes a
 suggested fix to `data/review/proposed-changes.json`, with a quote from the

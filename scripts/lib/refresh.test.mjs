@@ -66,7 +66,9 @@ test('runRefresh: source check, community merge, Claude suggestions', async () =
   assert.equal(hole.lastChecked, '2026-12-11');
   // Page changed AND 2 app users said No → reported, lastChecked unchanged.
   assert.equal(mugs.freshness.status, 'reported');
-  assert.match(mugs.freshness.note, /2 people say it's wrong this week \(hours, price\): "No happy hour anymore"/);
+  assert.equal(mugs.freshness.note, "2 people say it's wrong this week (hours, price)");
+  // What users typed goes to the pull request report, not the public feed.
+  assert.match(run.report, /users wrote: "No happy hour anymore"/);
   assert.equal(mugs.lastChecked, original.places[1].lastChecked);
   // Page didn't load, but 2 Yes this week → ok, lastChecked = latest Yes (NY date).
   assert.deepEqual(kokomo.freshness, { status: 'ok', checkedAt: '2026-12-11T15:00:00Z', note: 'Confirmed by 2 people this week', yes7d: 2, no7d: 0 });
