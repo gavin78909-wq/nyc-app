@@ -32,7 +32,7 @@ Scan the QR code with your iPhone Camera (it opens Expo Go). If Expo asks you to
 ### Try it
 
 1. Allow location when asked. Outside NYC, the map still shows the three test areas.
-2. Tap a price pin, or pull up the list at the bottom. Green = Steal, blue = Great, amber = Good.
+2. Tap a price pin, or pull up the list at the bottom. Green = Super deal, blue = Great, amber = Good.
 3. Tap **🕖 Now ▾** and pick, say, Today 7 PM. The map only keeps spots with a deal at 7.
 4. In a spot, tap 👍 **Yes** or 👎 **No** under "Is this deal still right?". No asks what changed. Your credits show on the avatar in the search bar.
 5. Tap the travel chips (🚇 🚲 🚶) or **Directions** to open Apple Maps with the route.
@@ -216,7 +216,7 @@ npm run collect -- --area greenpoint                         # the real thing
 
 ### Deal tiers
 
-| Kind | Steal | Great | Good |
+| Kind | Super deal | Great | Good |
 | --- | --- | --- | --- |
 | Cocktail / martini / margarita | under $8 | $8 to $10 | $11 to $12 |
 | Beer | under $5 | $5 to $6 | $7 to $8 |

@@ -12,6 +12,7 @@ import {
   offText,
   pinLabel,
   tierFor,
+  TIER_LABEL,
   untilText,
 } from './dealCore.ts';
 
@@ -157,4 +158,10 @@ test('monthly windows: first Friday only', () => {
   // From Dec 5, the next one is Friday Jan 1, 2027 (first Friday of January).
   const next = nextStart(neue, new Date(2026, 11, 5, 12, 0));
   assert.equal(next?.toDateString(), new Date(2027, 0, 1).toDateString());
+});
+
+test('Super deal = beer under $5; $5 beer is Great', () => {
+  assert.equal(tierFor({ label: 'Beer', kind: 'beer', price: 4.99 }), 'steal');
+  assert.equal(tierFor({ label: 'Beer', kind: 'beer', price: 5 }), 'great');
+  assert.equal(TIER_LABEL.steal, 'Super deal');
 });
