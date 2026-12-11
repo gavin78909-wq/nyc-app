@@ -4,7 +4,7 @@
 // No React Native imports here (only types), so `npm run test:app` can run
 // this file in plain Node.
 
-import type { Area, DealKind, DealsFeed, Freshness, FreshnessStatus, Place } from '../data/deals';
+import type { Area, Category, DealKind, DealsFeed, Freshness, FreshnessStatus, Place } from '../data/deals';
 
 /** Older than this, a deal "needs a check" (same rule as PlaceDetails). */
 export const STALE_DAYS = 90;
@@ -22,7 +22,9 @@ const KINDS: Record<DealKind, true> = {
   combo: true,
   oysters: true,
   food: true,
+  admission: true,
 };
+const CATEGORIES: Record<Category, true> = { 'happy-hour': true, free: true, 'cheap-eats': true };
 const STATUSES: Record<FreshnessStatus, true> = {
   ok: true,
   changed: true,
@@ -47,6 +49,8 @@ const isStr = (v: unknown): v is string => typeof v === 'string' && v.length > 0
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 const isTime = (v: unknown) => typeof v === 'string' && /^\d{2}:\d{2}$/.test(v);
 const isDays = (v: unknown) => Array.isArray(v) && v.every((d) => Number.isInteger(d) && d >= 0 && d <= 6);
+/** Own key only, so "toString" or "constructor" never count as a valid kind. */
+const isKey = (v: unknown, rec: object) => typeof v === 'string' && Object.hasOwn(rec, v);
 const isDate = (v: unknown) => typeof v === 'string' && !Number.isNaN(Date.parse(v));
 
 function validWindow(w: unknown) {
@@ -57,16 +61,16 @@ function validItem(i: unknown) {
   return (
     isObj(i) &&
     isStr(i.label) &&
-    typeof i.kind === 'string' &&
-    i.kind in KINDS &&
-    (i.price === undefined || isNum(i.price)) &&
+    isKey(i.kind, KINDS) &&
+    // No price is fine: "$2 off" deals, or pay-what-you-wish admission.
+    (i.price === undefined || (isNum(i.price) && i.price >= 0)) &&
     (i.days === undefined || isDays(i.days))
   );
 }
 
 /** A malformed freshness block is dropped (the place itself stays). */
 function cleanFreshness(f: unknown): Freshness | undefined {
-  if (!isObj(f) || typeof f.status !== 'string' || !(f.status in STATUSES) || !isDate(f.checkedAt)) return undefined;
+  if (!isObj(f) || !isKey(f.status, STATUSES) || !isDate(f.checkedAt)) return undefined;
   return {
     status: f.status as FreshnessStatus,
     checkedAt: f.checkedAt as string,
@@ -82,8 +86,9 @@ export function validatePlace(raw: unknown): Place | undefined {
   const ok =
     isStr(raw.id) &&
     isStr(raw.name) &&
-    typeof raw.area === 'string' &&
-    raw.area in AREAS &&
+    // Missing = happy hour. An unknown category is dropped like an unknown kind.
+    (raw.category === undefined || isKey(raw.category, CATEGORIES)) &&
+    isKey(raw.area, AREAS) &&
     isStr(raw.address) &&
     isNum(raw.latitude) &&
     isNum(raw.longitude) &&

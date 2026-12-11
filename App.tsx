@@ -7,8 +7,8 @@ import * as Location from 'expo-location';
 import type { Session } from '@supabase/supabase-js';
 
 import { CHECK_IN_RADIUS_M, DEALS_REGION, USE_GOOGLE_MAPS_ON_IOS } from './src/config';
-import { AREA_LABEL, Place } from './src/data/deals';
-import { SPOTS, isFresh } from './src/data/spots';
+import { AREA_LABEL, Category, Place } from './src/data/deals';
+import { Category as SpotCategory, SPOTS, isFresh } from './src/data/spots';
 import { CheckIn, loadCheckIns, saveCheckIns } from './src/lib/checkins';
 import { LatLng, distanceMeters } from './src/lib/geo';
 import { Level, fillColor, levelFor, strokeColor, strokeWidth } from './src/lib/levels';
@@ -19,10 +19,13 @@ import {
   TIER_COLOR,
   TIER_LABEL,
   activeDeal,
+  CATEGORY_LABEL,
+  categoryOf,
   describeWindows,
   formatPrice,
   formatTime,
   itemScore,
+  nextStart,
   pinLabel,
   travelMinutes,
 } from './src/lib/deals';
@@ -182,7 +185,7 @@ function MapScreen() {
       (a, b) =>
         TIER_RANK[a.tier] - TIER_RANK[b.tier] ||
         (a.transitMin ?? 0) - (b.transitMin ?? 0) ||
-        itemScore(a.best) - itemScore(b.best),
+        itemScore(a.best, categoryOf(a.place)) - itemScore(b.best, categoryOf(b.place)),
     );
     return list;
   }, [actives, me]);
@@ -244,7 +247,13 @@ function MapScreen() {
       const best = activeDeal(place, new Date(), 'best')?.best;
       const next: CheckIn[] = [
         ...checkIns,
-        { spotId: place.id, neighborhoodCode: hood.code, category: 'happy-hour', pricePaid: best?.price ?? 0, at: new Date().toISOString() },
+        {
+          spotId: place.id,
+          neighborhoodCode: hood.code,
+          category: CHECK_IN_CATEGORY[categoryOf(place)],
+          pricePaid: best?.price ?? 0,
+          at: new Date().toISOString(),
+        },
       ];
       setCheckIns(next);
       await saveCheckIns(next);
@@ -261,19 +270,27 @@ function MapScreen() {
     const context: AskContextDeal[] = places.map((p) => {
       const a = activeDeal(p, at, 'best');
       const t = me && inNYC(me) ? travelMinutes(me, p) : undefined;
+      const next = a ? undefined : nextStart(p, at);
       return {
         name: p.name,
+        category: CATEGORY_LABEL[categoryOf(p)],
         area: AREA_LABEL[p.area],
         address: p.address,
         minutesAway: t ? Math.round(Math.min(t.transit, t.walk)) : undefined,
         activeNow: !!a,
         hours: describeWindows(p.windows) + (a ? ` (ends ${formatTime(a.endsAt)})` : ''),
-        items: p.items.map((i) => `${i.label}${i.price !== undefined ? ` ${formatPrice(i)}` : ''}`),
+        nextStarts: next
+          ? `${next.toLocaleDateString('en-US', { weekday: 'short' })} ${formatTime(next)}`
+          : undefined,
+        items: p.items.map((i) => {
+          const price = formatPrice(i);
+          return price ? `${i.label} ${price}` : i.label;
+        }),
         source: p.sourceUrl,
       };
     })
       .sort((x, y) => Number(y.activeNow) - Number(x.activeNow) || (x.minutesAway ?? 0) - (y.minutesAway ?? 0))
-      .slice(0, 40);
+      .slice(0, 60);
     const res = await askDeals(question, context, at);
     setCredits(res.balance);
     return res.answer;
@@ -322,7 +339,7 @@ function MapScreen() {
             zIndex={a.place.id === selectedId ? 1000 : 10 - TIER_RANK[a.tier]}
             onPress={() => select(a.place)}
           >
-            <DealPin label={pinLabel(a.best)} color={TIER_COLOR[a.tier]} selected={a.place.id === selectedId} />
+            <DealPin label={pinLabel(a.best, categoryOf(a.place))} color={TIER_COLOR[a.tier]} selected={a.place.id === selectedId} />
           </Marker>
         ))}
         {selected && !actives.some((a) => a.place.id === selected.id) && (
@@ -413,7 +430,7 @@ function MapScreen() {
             empty={
               query
                 ? `No deals matching "${query}" ${atLabel}.`
-                : `No happy hours ${atLabel}. Tap the time chip to pick another time.`
+                : `Nothing on ${atLabel}. Tap the time chip to pick another time.`
             }
           />
         )}
@@ -446,10 +463,18 @@ function MapScreen() {
   );
 }
 
+/** Check-ins count toward neighborhood levels by kind of outing. */
+const CHECK_IN_CATEGORY: Record<Category, SpotCategory> = {
+  'happy-hour': 'happy-hour',
+  free: 'free-museum',
+  'cheap-eats': 'cheap-eats',
+};
+
 function matchesQuery(p: Place, q: string) {
   return (
     p.name.toLowerCase().includes(q) ||
     AREA_LABEL[p.area].toLowerCase().includes(q) ||
+    CATEGORY_LABEL[categoryOf(p)].toLowerCase().includes(q) ||
     p.items.some((i) => i.label.toLowerCase().includes(q) || i.kind.includes(q))
   );
 }

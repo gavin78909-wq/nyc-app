@@ -6,11 +6,16 @@ import { supabase } from './supabase';
 
 export type AskContextDeal = {
   name: string;
+  /** "Happy hour", "Free" (free or pay-what-you-wish entry) or "Cheap eats" (meals $10 or less). */
+  category: string;
   area: string;
   address: string;
   minutesAway?: number;
   activeNow: boolean;
+  /** For cheap eats these are opening hours; for free places, the free hours. */
   hours: string;
+  /** When it next starts, if it's not on at the chosen time ("Fri 5 PM"). */
+  nextStarts?: string;
   items: string[];
   source: string;
 };

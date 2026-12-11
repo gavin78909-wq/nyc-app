@@ -146,3 +146,76 @@ test('resolveFeedUrl', () => {
     'https://s.supabase.co/storage/v1/object/public/feeds/deals.json',
   );
 });
+
+// ── Categories and admission (TEST FIXTURES only; real places live in data/deals.json) ──
+
+const freeMuseum = place('test-free-museum', {
+  name: 'Test Museum (free Friday nights)',
+  category: 'free',
+  windows: [{ days: [5], start: '17:00', end: '21:00' }],
+  items: [{ label: 'Free admission', kind: 'admission', price: 0 }],
+});
+const cheapEats = place('test-cheap-eats', {
+  name: 'Test Dumpling Shop',
+  category: 'cheap-eats',
+  windows: [{ days: [0, 1, 2, 3, 4, 5, 6], start: '11:00', end: '22:00' }],
+  items: [
+    { label: '4 pork dumplings', kind: 'food', price: 3 },
+    { label: 'Noodle soup', kind: 'food', price: 8.5 },
+  ],
+});
+
+test('free and cheap-eats places are accepted with their category', () => {
+  const f = validateFeed(feed('2026-12-11T00:00:00Z', [place('a'), freeMuseum, cheapEats]));
+  assert.deepEqual(
+    f?.places.map((p) => [p.id, p.category]),
+    [
+      ['a', undefined],
+      ['test-free-museum', 'free'],
+      ['test-cheap-eats', 'cheap-eats'],
+    ],
+  );
+});
+
+test('admission with price 0 or no price (pay what you wish) is valid', () => {
+  const pwyw = place('pwyw', {
+    category: 'free',
+    items: [{ label: 'Pay what you wish', kind: 'admission' }],
+  });
+  const f = validateFeed(feed('2026-12-11T00:00:00Z', [freeMuseum, pwyw]));
+  assert.deepEqual(f?.places.map((p) => p.id), ['test-free-museum', 'pwyw']);
+});
+
+test('unknown category is dropped, like unknown kinds', () => {
+  const f = validateFeed(
+    feed('2026-12-11T00:00:00Z', [
+      place('a'),
+      place('b'),
+      place('c'),
+      place('x', { category: 'nightclub' as never }),
+      place('y', { category: 'toString' as never }),
+      place('z', { category: 3 as never }),
+    ]),
+  );
+  assert.deepEqual(f?.places.map((p) => p.id), ['a', 'b', 'c']);
+});
+
+test('prototype keys are not valid kinds or areas', () => {
+  const f = validateFeed(
+    feed('2026-12-11T00:00:00Z', [
+      place('a'),
+      place('b'),
+      place('c'),
+      place('x', { items: [{ label: 'Hmm', kind: 'constructor' as never }] }),
+      place('y', { area: 'toString' as never }),
+    ]),
+  );
+  assert.deepEqual(f?.places.map((p) => p.id), ['a', 'b', 'c']);
+});
+
+test('negative prices are dropped', () => {
+  const f = validateFeed(
+    feed('2026-12-11T00:00:00Z', [place('a'), place('b'), place('x', { items: [{ label: 'Odd', kind: 'admission', price: -1 }] })]),
+  );
+  assert.deepEqual(f?.places.map((p) => p.id), ['a', 'b']);
+});
