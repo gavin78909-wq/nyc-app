@@ -28,6 +28,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
+    "test:app": "node --experimental-strip-types --test src/lib/*.test.ts",
     "collect": "node --env-file=.env scripts/collect-deals.mjs"
   },
   "private": true

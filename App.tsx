@@ -7,7 +7,7 @@ import * as Location from 'expo-location';
 import type { Session } from '@supabase/supabase-js';
 
 import { CHECK_IN_RADIUS_M, DEALS_REGION, USE_GOOGLE_MAPS_ON_IOS } from './src/config';
-import { AREA_LABEL, PLACES, Place } from './src/data/deals';
+import { AREA_LABEL, Place } from './src/data/deals';
 import { SPOTS, isFresh } from './src/data/spots';
 import { CheckIn, loadCheckIns, saveCheckIns } from './src/lib/checkins';
 import { LatLng, distanceMeters } from './src/lib/geo';
@@ -36,6 +36,8 @@ import {
 } from './src/lib/credits';
 import { accountsEnabled, supabase } from './src/lib/supabase';
 import { AskContextDeal, askDeals } from './src/lib/ask';
+import { useDealsFeed } from './src/lib/useDealsFeed';
+import { formatUpdatedAgo } from './src/lib/feedCore';
 import { TopBar } from './src/components/TopBar';
 import { TimePicker } from './src/components/TimePicker';
 import { BottomSheet } from './src/components/BottomSheet';
@@ -99,6 +101,10 @@ function MapScreen() {
   const at = when ?? now;
   const [showTime, setShowTime] = useState(false);
 
+  // ── Deals: bundled copy first, then the live feed (only ever newer) ──
+  const feed = useDealsFeed();
+  const places = feed.places;
+
   // ── Filters ──
   const [filter, setFilter] = useState<Filter>('best');
   const [query, setQuery] = useState('');
@@ -159,13 +165,13 @@ function MapScreen() {
   const actives = useMemo(() => {
     const q = query.trim().toLowerCase();
     const out: ActiveDeal[] = [];
-    for (const p of PLACES) {
+    for (const p of places) {
       if (q && !matchesQuery(p, q)) continue;
       const a = activeDeal(p, at, filter);
       if (a) out.push(a);
     }
     return out;
-  }, [at, filter, query]);
+  }, [places, at, filter, query]);
 
   const rows: Row[] = useMemo(() => {
     const list = actives.map((a) => {
@@ -183,8 +189,13 @@ function MapScreen() {
 
   // ── Selected spot ──
   const [selectedId, setSelectedId] = useState<string>();
-  const selected = PLACES.find((p) => p.id === selectedId);
+  const selected = useMemo(() => places.find((p) => p.id === selectedId), [places, selectedId]);
   const selectedActive = selected ? activeDeal(selected, at, 'best') : undefined;
+
+  // A new feed dropped the place you had open (e.g. it's gone): close it.
+  useEffect(() => {
+    if (selectedId && !places.some((p) => p.id === selectedId)) setSelectedId(undefined);
+  }, [places, selectedId]);
 
   const select = (place: Place) => {
     setCheckInMsg(undefined);
@@ -247,7 +258,7 @@ function MapScreen() {
   };
 
   const ask = async (question: string) => {
-    const context: AskContextDeal[] = PLACES.map((p) => {
+    const context: AskContextDeal[] = places.map((p) => {
       const a = activeDeal(p, at, 'best');
       const t = me && inNYC(me) ? travelMinutes(me, p) : undefined;
       return {
@@ -394,6 +405,10 @@ function MapScreen() {
         ) : (
           <DealList
             rows={rows}
+            now={now}
+            updatedLine={`Deals updated ${formatUpdatedAgo(feed.updatedAt, now)}`}
+            refreshing={feed.refreshing}
+            onRefresh={feed.canRefresh ? feed.refresh : undefined}
             onSelect={(r) => select(r.place)}
             empty={
               query
