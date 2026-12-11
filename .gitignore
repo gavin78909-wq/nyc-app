@@ -43,5 +43,5 @@ yarn-error.*
 # secrets
 .env
 
-# deal collector output (review before copying into src/data/deals.ts)
+# deal collector output (review before copying into data/deals.json)
 scripts/output/

@@ -28,7 +28,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "collect": "node --env-file=.env scripts/collect-deals.mjs"
+    "collect": "node --env-file=.env scripts/collect-deals.mjs",
+    "test:scripts": "node --test \"scripts/**/*.test.mjs\""
   },
   "private": true
 }
