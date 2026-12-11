@@ -62,6 +62,11 @@ export type DealWindow = {
   /** 24h "HH:MM". If end is earlier than start, it runs past midnight. */
   start: string;
   end: string;
+  /**
+   * Only these weeks of the month: 1 = the first of that weekday in the
+   * month (e.g. first Friday), 3 = the third, 5 = the fifth. Default: every week.
+   */
+  weeks?: number[];
 };
 
 export type Place = {

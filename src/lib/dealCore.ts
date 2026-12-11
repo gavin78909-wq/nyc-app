@@ -164,20 +164,26 @@ const toMin = (hhmm: string) => {
  * If the window covers `at`, returns the Date it ends. Handles windows that
  * run past midnight (e.g. 10 PM to 2 AM counts on the night it started).
  */
+/** Does the window run on this calendar day (weekday, and week of month if set)? */
+export function onDay(w: DealWindow, date: Date): boolean {
+  if (!w.days.includes(date.getDay())) return false;
+  return !w.weeks || w.weeks.includes(Math.ceil(date.getDate() / 7));
+}
+
 function windowEnd(w: DealWindow, at: Date): Date | undefined {
-  const day = at.getDay();
   const now = at.getHours() * 60 + at.getMinutes();
   const start = toMin(w.start);
   let end = toMin(w.end);
   if (end <= start) end += 24 * 60; // crosses midnight
 
   // Started today?
-  if (w.days.includes(day) && now >= start && now < end) {
+  if (onDay(w, at) && now >= start && now < end) {
     return addMinutes(at, end - now);
   }
   // Started yesterday and still going after midnight?
-  const yesterday = (day + 6) % 7;
-  if (end > 24 * 60 && w.days.includes(yesterday) && now + 24 * 60 < end) {
+  const yesterday = new Date(at);
+  yesterday.setDate(yesterday.getDate() - 1);
+  if (end > 24 * 60 && onDay(w, yesterday) && now + 24 * 60 < end) {
     return addMinutes(at, end - (now + 24 * 60));
   }
   return undefined;
@@ -229,14 +235,14 @@ export function activeDeal(place: Place, at: Date, filter: Filter = 'best'): Act
   return { place, endsAt, items, best, tier: tierFor(best, cat) };
 }
 
-/** Next time this place's window starts, within the coming week. */
+/** Next time this place's window starts, within about 5 weeks (monthly windows). */
 export function nextStart(place: Place, from: Date): Date | undefined {
   let best: Date | undefined;
-  for (let offset = 0; offset < 8; offset++) {
+  for (let offset = 0; offset < 36; offset++) {
     const d = new Date(from);
     d.setDate(d.getDate() + offset);
     for (const w of place.windows) {
-      if (!w.days.includes(d.getDay())) continue;
+      if (!onDay(w, d)) continue;
       const s = new Date(d);
       const m = toMin(w.start);
       s.setHours(Math.floor(m / 60), m % 60, 0, 0);

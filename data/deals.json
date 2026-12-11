@@ -2343,7 +2343,8 @@
         {
           "days": [5],
           "start": "17:00",
-          "end": "20:00"
+          "end": "20:00",
+          "weeks": [1]
         }
       ],
       "items": [
@@ -2353,7 +2354,7 @@
           "price": 0
         }
       ],
-      "note": "First Friday of each month only. First come, first served; expect a line outside.",
+      "note": "First Friday of each month. First come, first served; expect a line outside.",
       "sourceName": "Neue Galerie: Plan Your Visit",
       "sourceUrl": "https://neuegalerie.org/visit",
       "lastChecked": "2026-12-11"
@@ -2375,7 +2376,8 @@
         {
           "days": [4],
           "start": "17:00",
-          "end": "20:00"
+          "end": "20:00",
+          "weeks": [3]
         }
       ],
       "items": [
@@ -2385,7 +2387,7 @@
           "price": 0
         }
       ],
-      "note": "Free every Saturday. The Thursday 5 to 8 PM window is the third Thursday of the month only. Also free on select holidays.",
+      "note": "Free every Saturday, and 5 to 8 PM on the third Thursday of the month. Also free on select holidays.",
       "sourceName": "The Jewish Museum: Visit",
       "sourceUrl": "https://thejewishmuseum.org/visit/",
       "lastChecked": "2026-12-11"
@@ -2460,7 +2462,8 @@
         {
           "days": [5],
           "start": "17:30",
-          "end": "21:00"
+          "end": "21:00",
+          "weeks": [1]
         }
       ],
       "items": [
@@ -2476,7 +2479,7 @@
           "days": [5]
         }
       ],
-      "note": "Wednesday on-site pay-what-you-wish tickets are not guaranteed. Free Friday evenings are the first Friday of each month only, except January and September.",
+      "note": "Wednesday on-site pay-what-you-wish tickets are not guaranteed. Free Friday evenings are the first Friday of each month, except January and September.",
       "sourceName": "The Frick Collection: Visit",
       "sourceUrl": "https://www.frick.org/visit",
       "lastChecked": "2026-12-11"

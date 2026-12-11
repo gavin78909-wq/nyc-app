@@ -7,8 +7,9 @@ Tap one to see its best deals, how long they last, and travel time by subway,
 bike and walking. Confirm a deal with one tap to earn AI credits, then spend
 them asking the deals assistant ("cheapest margarita near me?").
 
-First test areas: **Williamsburg, Greenpoint and the Upper East Side** (55 spots,
-each with a source link). The neighborhood map from the starter app is still
+First test areas: **Williamsburg, Greenpoint and the Upper East Side** (55 happy
+hours, 9 free museum windows and 5 cheap eats, each with a source link). Tap
+**🎟️ Free** or **🍜 Cheap eats** to see only those. The neighborhood map from the starter app is still
 there: tap 🧩 to show it, and "I'm here" at a deal spot lights up the neighborhood.
 
 - Built with [Expo](https://expo.dev) (React Native), so one codebase runs on iPhone and Android.

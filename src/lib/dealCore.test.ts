@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import type { DealItem, Place } from '../data/deals';
 import {
   activeDeal,
+  nextStart,
   categoryOf,
   formatPrice,
   itemScore,
@@ -142,4 +143,18 @@ test('wording per category', () => {
   assert.equal(untilText('cheap-eats', fri(22)), 'Open until 10 PM');
   assert.equal(offText('cheap-eats', fri(23)), 'Closed at 11 PM');
   assert.equal(offText('happy-hour', fri(23)), 'Not on at 11 PM');
+});
+
+test('monthly windows: first Friday only', () => {
+  const neue: Place = {
+    id: 'neue', name: 'Neue', category: 'free', area: 'ues', address: 'x', latitude: 0, longitude: 0,
+    windows: [{ days: [5], start: '17:00', end: '20:00', weeks: [1] }],
+    items: [admission(0)], sourceName: 's', sourceUrl: 'https://x', lastChecked: '2026-12-11',
+  };
+  // Dec 2026: Fridays are the 4th (first), 11th, 18th.
+  assert.ok(activeDeal(neue, new Date(2026, 11, 4, 18, 0)));
+  assert.equal(activeDeal(neue, new Date(2026, 11, 11, 18, 0)), undefined);
+  // From Dec 5, the next one is Friday Jan 1, 2027 (first Friday of January).
+  const next = nextStart(neue, new Date(2026, 11, 5, 12, 0));
+  assert.equal(next?.toDateString(), new Date(2027, 0, 1).toDateString());
 });

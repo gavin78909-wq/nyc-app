@@ -53,8 +53,13 @@ const isDays = (v: unknown) => Array.isArray(v) && v.every((d) => Number.isInteg
 const isKey = (v: unknown, rec: object) => typeof v === 'string' && Object.hasOwn(rec, v);
 const isDate = (v: unknown) => typeof v === 'string' && !Number.isNaN(Date.parse(v));
 
+/** Optional weeks of the month: 1 to 5 (e.g. [1] = first Friday). */
+const isWeeks = (v: unknown) =>
+  v === undefined ||
+  (Array.isArray(v) && v.length > 0 && v.every((n) => Number.isInteger(n) && n >= 1 && n <= 5));
+
 function validWindow(w: unknown) {
-  return isObj(w) && isDays(w.days) && isTime(w.start) && isTime(w.end);
+  return isObj(w) && isDays(w.days) && isTime(w.start) && isTime(w.end) && isWeeks(w.weeks);
 }
 
 function validItem(i: unknown) {
