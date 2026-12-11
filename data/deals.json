@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T00:00:00Z",
+  "updatedAt": "2026-12-11T16:30:52Z",
   "places": [
     {
       "id": "hole-in-the-wall-wburg",
@@ -2671,6 +2671,2283 @@
       ],
       "sourceName": "La Esquina Upper East Side: online ordering (Toast)",
       "sourceUrl": "https://toast.app/r/la-esquina-upper-east-side/order",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "st-mazie",
+      "name": "St. Mazie Bar & Supper Club",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "345 Grand St, Brooklyn, NY 11211",
+      "latitude": 40.7124,
+      "longitude": -73.956,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3, 4, 5, 6],
+          "start": "17:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Oysters",
+          "kind": "oysters",
+          "price": 1.5
+        },
+        {
+          "label": "House beer",
+          "kind": "beer",
+          "price": 5
+        },
+        {
+          "label": "House wine",
+          "kind": "wine",
+          "price": 6
+        },
+        {
+          "label": "Six oysters + glass of bubbles",
+          "kind": "combo",
+          "price": 14
+        }
+      ],
+      "sourceName": "happy-hour.nyc: St. Mazie",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/st-mazie-bar-supper-club",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "the-rosemont",
+      "name": "The Rosemont",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "63 Montrose Ave, Brooklyn, NY 11206",
+      "latitude": 40.7069,
+      "longitude": -73.9467,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "17:00",
+          "end": "21:00"
+        },
+        {
+          "days": [0, 6],
+          "start": "15:00",
+          "end": "21:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Classic cocktails (Old Fashioned, Manhattan, Negroni, Daiquiri...)",
+          "kind": "cocktail",
+          "price": 8
+        },
+        {
+          "label": "Well drinks",
+          "kind": "well",
+          "price": 5
+        },
+        {
+          "label": "Draft beer",
+          "kind": "beer",
+          "price": 5
+        },
+        {
+          "label": "Wine",
+          "kind": "wine",
+          "price": 5
+        }
+      ],
+      "sourceName": "happy-hour.nyc: The Rosemont",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-rosemont",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "lohi-ewburg",
+      "name": "LoHi",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "314 Scholes St, Brooklyn, NY 11206",
+      "latitude": 40.709,
+      "longitude": -73.9327,
+      "windows": [
+        {
+          "days": [3, 4, 5],
+          "start": "17:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Lager cans",
+          "kind": "beer",
+          "price": 3
+        },
+        {
+          "label": "Well shots",
+          "kind": "well",
+          "price": 7
+        },
+        {
+          "label": "Draft beer",
+          "kind": "beer",
+          "price": 7
+        },
+        {
+          "label": "Wine",
+          "kind": "wine",
+          "price": 7
+        },
+        {
+          "label": "Cocktails",
+          "kind": "cocktail",
+          "price": 10
+        }
+      ],
+      "sourceName": "The Infatuation: The Best Brooklyn Happy Hours (June 2026)",
+      "sourceUrl": "https://www.theinfatuation.com/new-york/guides/the-best-brooklyn-happy-hours",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "viva-toro",
+      "name": "Viva Toro",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "987 Grand St, Brooklyn, NY 11211",
+      "latitude": 40.7128,
+      "longitude": -73.9335,
+      "windows": [
+        {
+          "days": [0, 2, 4, 5, 6],
+          "start": "16:00",
+          "end": "20:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Frozen, Toro or jalapeño margarita",
+          "kind": "cocktail",
+          "price": 7
+        },
+        {
+          "label": "Sangria",
+          "kind": "cocktail",
+          "price": 7
+        },
+        {
+          "label": "House red or white",
+          "kind": "wine",
+          "price": 5
+        },
+        {
+          "label": "Tequila or mezcal shot",
+          "kind": "well",
+          "price": 6
+        }
+      ],
+      "note": "Closed Mondays. Wednesday is listed as all-night happy hour (hours unclear).",
+      "sourceName": "happy-hour.nyc: Viva Toro",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/viva-toro",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "the-clonard",
+      "name": "The Clonard",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "506 Grand St, Brooklyn, NY 11211",
+      "latitude": 40.7117,
+      "longitude": -73.9512,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3, 4, 5, 6],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Select draft beers",
+          "kind": "beer",
+          "price": 5
+        },
+        {
+          "label": "Well drinks",
+          "kind": "well",
+          "price": 6
+        },
+        {
+          "label": "Wine",
+          "kind": "wine",
+          "price": 6
+        },
+        {
+          "label": "Bar snacks ($5–$6)",
+          "kind": "food",
+          "price": 6
+        }
+      ],
+      "sourceName": "happy-hour.nyc: The Clonard",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-clonard",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "sungold-arlo",
+      "name": "Sungold (Arlo Williamsburg)",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "96 Wythe Ave, Brooklyn, NY 11249",
+      "latitude": 40.7212,
+      "longitude": -73.9585,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3, 4, 5, 6],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Dollar slice",
+          "kind": "food",
+          "price": 1
+        },
+        {
+          "label": "Select beer",
+          "kind": "beer",
+          "price": 5
+        },
+        {
+          "label": "Select wine",
+          "kind": "wine",
+          "price": 7
+        },
+        {
+          "label": "Sungold slider",
+          "kind": "food",
+          "price": 7
+        },
+        {
+          "label": "Arlo House Spritz",
+          "kind": "cocktail",
+          "price": 10
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Sungold",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/sungold",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "casa-publica",
+      "name": "Casa Pública",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "594 Union Ave, Brooklyn, NY 11211",
+      "latitude": 40.719,
+      "longitude": -73.9519,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4],
+          "start": "17:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Cerveza",
+          "kind": "beer",
+          "price": 5
+        },
+        {
+          "label": "Sidra de Piña",
+          "kind": "cocktail",
+          "price": 6
+        },
+        {
+          "label": "Margarita Clásica",
+          "kind": "cocktail",
+          "price": 10
+        },
+        {
+          "label": "Cóctel del Día",
+          "kind": "cocktail",
+          "price": 10
+        },
+        {
+          "label": "Vino",
+          "kind": "wine",
+          "price": 10
+        }
+      ],
+      "note": "Mondays: happy-hour drink prices all night.",
+      "sourceName": "happy-hour.nyc: Casa Pública",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/casa-p-blica",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "bar-milagro",
+      "name": "Bar Milagro",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "29 Dunham Pl, Brooklyn, NY 11249",
+      "latitude": 40.7105,
+      "longitude": -73.9677,
+      "windows": [
+        {
+          "days": [2, 3, 4, 5],
+          "start": "17:00",
+          "end": "20:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Tecate",
+          "kind": "beer",
+          "price": 5
+        },
+        {
+          "label": "Wine",
+          "kind": "wine",
+          "price": 8
+        },
+        {
+          "label": "Margaritas",
+          "kind": "cocktail",
+          "price": 10
+        },
+        {
+          "label": "Well drinks",
+          "kind": "well",
+          "price": 10
+        },
+        {
+          "label": "Free taco with first drink",
+          "kind": "food",
+          "price": 0
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Bar Milagro",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/bar-milagro",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "crystal-lake-bk",
+      "name": "Crystal Lake",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "647 Grand St, Brooklyn, NY 11211",
+      "latitude": 40.7115,
+      "longitude": -73.945,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Draft beer",
+          "kind": "beer",
+          "price": 6
+        },
+        {
+          "label": "Well drinks",
+          "kind": "well",
+          "price": 6
+        },
+        {
+          "label": "Select wines by the glass",
+          "kind": "wine",
+          "price": 6
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Crystal Lake",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/crystal-lake-brooklyn",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "iona-wburg",
+      "name": "Iona",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "180 Grand St, Brooklyn, NY 11211",
+      "latitude": 40.7138,
+      "longitude": -73.9607,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "15:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "High Life or Tecate can + well shot",
+          "kind": "combo",
+          "price": 8
+        },
+        {
+          "label": "$1 off domestic drafts",
+          "kind": "beer"
+        },
+        {
+          "label": "$1 off wine",
+          "kind": "wine"
+        },
+        {
+          "label": "$1 off cocktails",
+          "kind": "cocktail"
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Iona",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/iona",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "wayne-and-sons",
+      "name": "Wayne & Sons",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "57 S 5th St, Brooklyn, NY 11249",
+      "latitude": 40.7118,
+      "longitude": -73.9672,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Lone Star bottle",
+          "kind": "beer",
+          "price": 6
+        },
+        {
+          "label": "Bean and cheese taco",
+          "kind": "food",
+          "price": 6
+        },
+        {
+          "label": "Wayne's Doggie",
+          "kind": "food",
+          "price": 7
+        },
+        {
+          "label": "South Congress Spritz",
+          "kind": "cocktail",
+          "price": 9
+        },
+        {
+          "label": "Lone Star or Shiner + spirit of choice",
+          "kind": "combo",
+          "price": 9
+        },
+        {
+          "label": "Classic or frozen margarita",
+          "kind": "cocktail",
+          "price": 13
+        }
+      ],
+      "note": "At the bar only.",
+      "sourceName": "happy-hour.nyc: Wayne & Sons",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/wayne-and-sons",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "two-hands-wburg",
+      "name": "Two Hands",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "262 Kent Ave, Brooklyn, NY 11249",
+      "latitude": 40.7155,
+      "longitude": -73.9662,
+      "windows": [
+        {
+          "days": [0, 3, 4, 5, 6],
+          "start": "16:00",
+          "end": "18:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Select beer",
+          "kind": "beer",
+          "price": 5
+        },
+        {
+          "label": "Signature cocktails",
+          "kind": "cocktail",
+          "price": 10
+        },
+        {
+          "label": "Snacky Smash Burger",
+          "kind": "food",
+          "price": 10
+        },
+        {
+          "label": "$3 off glasses of wine",
+          "kind": "wine"
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Two Hands",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/two-hands",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "roses-rr-bar",
+      "name": "Rose's R&R Bar",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "457 Graham Ave, Brooklyn, NY 11211",
+      "latitude": 40.7185,
+      "longitude": -73.9444,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3, 4, 5],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Red Stripe + rum",
+          "kind": "combo",
+          "price": 8
+        },
+        {
+          "label": "4 wings + mini frozen",
+          "kind": "combo",
+          "price": 10
+        },
+        {
+          "label": "Free Bud with a burger or sandwich",
+          "kind": "combo"
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Rose's R&R Bar",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/rose-s-r-r-bar",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "the-whiskey-brooklyn",
+      "name": "The Whiskey Brooklyn",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "44 Berry St, Brooklyn, NY 11249",
+      "latitude": 40.7216,
+      "longitude": -73.9575,
+      "windows": [
+        {
+          "days": [2, 3, 4],
+          "start": "17:00",
+          "end": "20:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Well drink",
+          "kind": "well",
+          "price": 8
+        },
+        {
+          "label": "Wine",
+          "kind": "wine",
+          "price": 8
+        },
+        {
+          "label": "PBR tallboy or Coors pony + well shot",
+          "kind": "combo",
+          "price": 9
+        },
+        {
+          "label": "Wings",
+          "kind": "food",
+          "price": 12
+        }
+      ],
+      "note": "Cash prices; card about 3% more. Monday is happy hour all day (hours not posted).",
+      "sourceName": "happy-hour.nyc: The Whiskey Brooklyn",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-whiskey-brooklyn",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "the-craic",
+      "name": "The Craic",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "488 Driggs Ave, Brooklyn, NY 11211",
+      "latitude": 40.7185,
+      "longitude": -73.9537,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "16:00",
+          "end": "20:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Michelob Ultra",
+          "kind": "beer",
+          "price": 7
+        },
+        {
+          "label": "16oz Heineken",
+          "kind": "beer",
+          "price": 7
+        },
+        {
+          "label": "Happy-hour drinks",
+          "kind": "well",
+          "price": 8
+        },
+        {
+          "label": "Hot dogs",
+          "kind": "food",
+          "price": 9
+        },
+        {
+          "label": "Wings",
+          "kind": "food",
+          "price": 10
+        }
+      ],
+      "sourceName": "happy-hour.nyc: The Craic",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-craic",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "we-got-company",
+      "name": "We Got Company",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "441 Metropolitan Ave, Brooklyn, NY 11211",
+      "latitude": 40.715,
+      "longitude": -73.9555,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4],
+          "start": "17:00",
+          "end": "19:00"
+        },
+        {
+          "days": [5],
+          "start": "16:00",
+          "end": "19:00"
+        },
+        {
+          "days": [0, 6],
+          "start": "14:00",
+          "end": "17:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Old Fashioned",
+          "kind": "cocktail",
+          "price": 9
+        },
+        {
+          "label": "Margarita",
+          "kind": "cocktail",
+          "price": 12
+        },
+        {
+          "label": "$2 off all drafts (beer, wine, cider, kombucha)",
+          "kind": "beer"
+        }
+      ],
+      "sourceName": "happy-hour.nyc: We Got Company",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/we-got-company",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "teddys-bar-and-grill",
+      "name": "Teddy's Bar & Grill",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "96 Berry St, Brooklyn, NY 11249",
+      "latitude": 40.7201,
+      "longitude": -73.9594,
+      "windows": [
+        {
+          "days": [2, 3, 4],
+          "start": "16:00",
+          "end": "18:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Draft beer ($3 off; cheapest pour $5)",
+          "kind": "beer",
+          "price": 5
+        },
+        {
+          "label": "$3 off wine",
+          "kind": "wine"
+        },
+        {
+          "label": "$3 off well liquor",
+          "kind": "well"
+        }
+      ],
+      "note": "Cash prices; card about 3% more.",
+      "sourceName": "happy-hour.nyc: Teddy's Bar & Grill",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/teddys-bar-and-grill",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "fresh-kills-bar",
+      "name": "Fresh Kills Bar",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "161 Grand St, Brooklyn, NY 11249",
+      "latitude": 40.7146,
+      "longitude": -73.9628,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3, 4, 5, 6],
+          "start": "17:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Cocktails",
+          "kind": "cocktail",
+          "price": 10
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Fresh Kills Bar",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/fresh-kills-bar",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "alligator-lounge",
+      "name": "Alligator Lounge",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "600 Metropolitan Ave, Brooklyn, NY 11211",
+      "latitude": 40.7139,
+      "longitude": -73.9493,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "15:00",
+          "end": "04:00"
+        },
+        {
+          "days": [0, 6],
+          "start": "13:00",
+          "end": "04:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Free personal pizza with every drink",
+          "kind": "food",
+          "price": 0
+        },
+        {
+          "label": "Toppings",
+          "kind": "food",
+          "price": 1
+        }
+      ],
+      "note": "Drinks bought at the bar; pizza ticket same-day, on premises only.",
+      "sourceName": "happy-hour.nyc: Cheap Bars NYC",
+      "sourceUrl": "https://happy-hour.nyc/deals/cheap-bars-nyc",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "barcade-brooklyn",
+      "name": "Barcade",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "388 Union Ave, Brooklyn, NY 11211",
+      "latitude": 40.7108,
+      "longitude": -73.9511,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "16:00",
+          "end": "18:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "$3 off beer",
+          "kind": "beer"
+        },
+        {
+          "label": "$3 off wine",
+          "kind": "wine"
+        },
+        {
+          "label": "$3 off well liquor",
+          "kind": "well"
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Barcade",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/barcade-brooklyn",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "lucky-dog-wburg",
+      "name": "Lucky Dog",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "303 Bedford Ave, Brooklyn, NY 11211",
+      "latitude": 40.7136,
+      "longitude": -73.9617,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "12:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "$1 off draft beer",
+          "kind": "beer"
+        },
+        {
+          "label": "$1 off well liquor",
+          "kind": "well"
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Lucky Dog",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/lucky-dog",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "the-gibson-wburg",
+      "name": "The Gibson",
+      "category": "happy-hour",
+      "area": "williamsburg",
+      "address": "108 Bedford Ave, Brooklyn, NY 11249",
+      "latitude": 40.7205,
+      "longitude": -73.9541,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "15:00",
+          "end": "18:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "$2 off select draft beers",
+          "kind": "beer"
+        }
+      ],
+      "sourceName": "happy-hour.nyc: The Gibson",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-gibson",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "radio-star",
+      "name": "Radio Star",
+      "category": "happy-hour",
+      "area": "greenpoint",
+      "address": "13 Greenpoint Ave, Brooklyn, NY 11222",
+      "latitude": 40.7308,
+      "longitude": -73.9611,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3, 4, 5, 6],
+          "start": "16:00",
+          "end": "18:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Dutchess Ales lager",
+          "kind": "beer",
+          "price": 5
+        },
+        {
+          "label": "Dirty martini",
+          "kind": "cocktail",
+          "price": 10
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Radio Star",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/radio-star",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "lingo-greenpoint",
+      "name": "Lingo",
+      "category": "happy-hour",
+      "area": "greenpoint",
+      "address": "27 Greenpoint Ave, Brooklyn, NY 11222",
+      "latitude": 40.7306,
+      "longitude": -73.9603,
+      "windows": [
+        {
+          "days": [3, 4, 5, 6, 0],
+          "start": "17:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Sapporo",
+          "kind": "beer",
+          "price": 6
+        },
+        {
+          "label": "Shigoku oysters (2 for $6)",
+          "kind": "oysters",
+          "price": 3
+        },
+        {
+          "label": "Crab cream korokke",
+          "kind": "food",
+          "price": 5
+        },
+        {
+          "label": "Japanese sweet potato",
+          "kind": "food",
+          "price": 6
+        },
+        {
+          "label": "Ume spritz, yuzu shiso martini or Koji Gibson",
+          "kind": "cocktail",
+          "price": 10
+        },
+        {
+          "label": "Sake, sauvignon blanc or rosé",
+          "kind": "wine",
+          "price": 12
+        }
+      ],
+      "note": "Bar only",
+      "sourceName": "happy-hour.nyc: Lingo",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/lingo",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "wanpaku",
+      "name": "Wanpaku",
+      "category": "happy-hour",
+      "area": "greenpoint",
+      "address": "621 Manhattan Ave, Brooklyn, NY 11222",
+      "latitude": 40.7239,
+      "longitude": -73.9507,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "17:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Blue Point oysters",
+          "kind": "oysters",
+          "price": 1.5
+        },
+        {
+          "label": "Draft beer",
+          "kind": "beer",
+          "price": 6
+        },
+        {
+          "label": "Spicy karaage",
+          "kind": "food",
+          "price": 7
+        },
+        {
+          "label": "Truffle fries",
+          "kind": "food",
+          "price": 7
+        },
+        {
+          "label": "Wine, sake or Toki highball",
+          "kind": "wine",
+          "price": 8
+        }
+      ],
+      "note": "Oyster days can vary: confirm at the bar",
+      "sourceName": "happy-hour.nyc: Wanpaku",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/wanpaku",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "raizes-churrascaria",
+      "name": "Raizes Churrascaria",
+      "category": "happy-hour",
+      "area": "greenpoint",
+      "address": "139 Nassau Ave, Brooklyn, NY 11222",
+      "latitude": 40.7236,
+      "longitude": -73.9478,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "12:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Well drinks",
+          "kind": "well",
+          "price": 8
+        },
+        {
+          "label": "House wine",
+          "kind": "wine",
+          "price": 8
+        },
+        {
+          "label": "$1 off all drafts",
+          "kind": "beer"
+        },
+        {
+          "label": "Fried calamari, mussels, fish tacos or quesadilla",
+          "kind": "food",
+          "price": 12
+        },
+        {
+          "label": "Sangria pitcher",
+          "kind": "combo",
+          "price": 30
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Raizes Churrascaria",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/raizes-churrascaria",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "salsa-greenpoint",
+      "name": "Salsa Greenpoint",
+      "category": "happy-hour",
+      "area": "greenpoint",
+      "address": "40 Clifford Pl, Brooklyn, NY 11222",
+      "latitude": 40.7271,
+      "longitude": -73.9497,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3, 4, 5, 6],
+          "start": "15:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Beer",
+          "kind": "beer",
+          "price": 5
+        },
+        {
+          "label": "Glass of wine",
+          "kind": "wine",
+          "price": 8
+        },
+        {
+          "label": "Cocktail",
+          "kind": "cocktail",
+          "price": 11
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Salsa Greenpoint",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/salsa-greenpoint",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "falansai",
+      "name": "Falansai",
+      "category": "happy-hour",
+      "area": "greenpoint",
+      "address": "120 Norman Ave, Brooklyn, NY 11222",
+      "latitude": 40.7263,
+      "longitude": -73.9505,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4],
+          "start": "17:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Vietnamese tamale",
+          "kind": "food",
+          "price": 5
+        },
+        {
+          "label": "Sake margarita",
+          "kind": "cocktail",
+          "price": 10
+        },
+        {
+          "label": "House wine",
+          "kind": "wine",
+          "price": 10
+        },
+        {
+          "label": "Taco + beer",
+          "kind": "combo",
+          "price": 10
+        }
+      ],
+      "note": "Mon-Thu only listed here; weekend happy hour runs until 7pm too",
+      "sourceName": "happy-hour.nyc: Falansai",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/falansai",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "chez-ma-tante",
+      "name": "Chez Ma Tante",
+      "category": "happy-hour",
+      "area": "greenpoint",
+      "address": "90 Calyer St, Brooklyn, NY 11222",
+      "latitude": 40.7276,
+      "longitude": -73.9548,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "17:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Oysters",
+          "kind": "oysters",
+          "price": 2
+        },
+        {
+          "label": "Marinated olives",
+          "kind": "food",
+          "price": 3.5
+        },
+        {
+          "label": "Chicken liver pâté",
+          "kind": "food",
+          "price": 4.5
+        },
+        {
+          "label": "Fries with aioli",
+          "kind": "food",
+          "price": 5.5
+        },
+        {
+          "label": "House 'teeny tini' mini martini",
+          "kind": "cocktail"
+        }
+      ],
+      "note": "Bar only",
+      "sourceName": "happy-hour.nyc: Chez Ma Tante",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/chez-ma-tante",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "frijoleros",
+      "name": "Frijoleros",
+      "category": "happy-hour",
+      "area": "greenpoint",
+      "address": "131 Greenpoint Ave, Brooklyn, NY 11222",
+      "latitude": 40.7302,
+      "longitude": -73.9551,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4],
+          "start": "16:00",
+          "end": "18:00"
+        },
+        {
+          "days": [5],
+          "start": "12:00",
+          "end": "18:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Tacos",
+          "kind": "food",
+          "price": 6
+        },
+        {
+          "label": "Margarita, paloma, daiquiri, mezcal mule or negroni",
+          "kind": "cocktail",
+          "price": 10
+        },
+        {
+          "label": "Pescadillas or memelas (3)",
+          "kind": "food",
+          "price": 10
+        }
+      ],
+      "sourceName": "Frijoleros (venue site)",
+      "sourceUrl": "https://frijolerosbk.com/la-hora-feliz",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "panzon",
+      "name": "Panzón",
+      "category": "happy-hour",
+      "area": "greenpoint",
+      "address": "23 Greenpoint Ave, Brooklyn, NY 11222",
+      "latitude": 40.7307,
+      "longitude": -73.9605,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "17:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Taco (chicken tinga or sweet potato)",
+          "kind": "food",
+          "price": 5
+        },
+        {
+          "label": "Modelo, Modelo Negra or Victoria",
+          "kind": "beer",
+          "price": 6
+        },
+        {
+          "label": "Adobo fries",
+          "kind": "food",
+          "price": 6
+        },
+        {
+          "label": "Classic margarita, mezcal negroni or michelada",
+          "kind": "cocktail",
+          "price": 10
+        },
+        {
+          "label": "$5 off wine",
+          "kind": "wine"
+        }
+      ],
+      "note": "Not on holidays",
+      "sourceName": "Panzón (venue site)",
+      "sourceUrl": "https://panzonbk.com/happy-hour/",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "21-greenpoint",
+      "name": "21 Greenpoint",
+      "category": "happy-hour",
+      "area": "greenpoint",
+      "address": "21 Greenpoint Ave, Brooklyn, NY 11222",
+      "latitude": 40.7307,
+      "longitude": -73.9607,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "17:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Buy one, get one beer",
+          "kind": "beer"
+        },
+        {
+          "label": "Buy one, get one glass of wine",
+          "kind": "wine"
+        }
+      ],
+      "sourceName": "OpenTable: 21 Greenpoint (venue description)",
+      "sourceUrl": "https://www.opentable.ca/r/21-greenpoint-brooklyn",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "baileys-corner-pub",
+      "name": "Bailey's Corner Pub",
+      "category": "happy-hour",
+      "area": "ues",
+      "address": "1607 York Ave, New York, NY 10028",
+      "latitude": 40.7757,
+      "longitude": -73.9482,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Domestic bottles",
+          "kind": "beer",
+          "price": 4
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Bailey's Corner Pub",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/baileys-corner-pub",
+      "lastChecked": "2026-12-11",
+      "note": "Well drinks also discounted; source gives no separate well price."
+    },
+    {
+      "id": "trinity-pub-ues",
+      "name": "Trinity Pub",
+      "category": "happy-hour",
+      "area": "ues",
+      "address": "229 E 84th St, New York, NY 10028",
+      "latitude": 40.7778,
+      "longitude": -73.9536,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3, 4, 5, 6],
+          "start": "17:00",
+          "end": "20:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Yuengling or Bud Light",
+          "kind": "beer",
+          "price": 4
+        },
+        {
+          "label": "Well liquors",
+          "kind": "well",
+          "price": 5
+        },
+        {
+          "label": "Half off wines",
+          "kind": "wine"
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Trinity Pub",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/trinity-pub",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "dylan-murphys",
+      "name": "Dylan Murphy's",
+      "category": "happy-hour",
+      "area": "ues",
+      "address": "1453 3rd Ave, New York, NY 10028",
+      "latitude": 40.7761,
+      "longitude": -73.9557,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3, 4, 5, 6],
+          "start": "12:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Wings (each)",
+          "kind": "food",
+          "price": 0.5
+        },
+        {
+          "label": "Appetizers",
+          "kind": "food",
+          "price": 5
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Dylan Murphy's",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/dylan-murphys",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "doc-watsons",
+      "name": "Doc Watson's",
+      "category": "happy-hour",
+      "area": "ues",
+      "address": "1490 2nd Ave, New York, NY 10075",
+      "latitude": 40.7727,
+      "longitude": -73.9556,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "12:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Well drinks",
+          "kind": "well",
+          "price": 7
+        },
+        {
+          "label": "Aperol Spritz",
+          "kind": "cocktail",
+          "price": 8
+        },
+        {
+          "label": "$1 off draft, bottled beer and wine by the glass",
+          "kind": "beer"
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Doc Watson's",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/doc-watsons",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "bondurants",
+      "name": "Bondurants",
+      "category": "happy-hour",
+      "area": "ues",
+      "address": "303 E 85th St, New York, NY 10028",
+      "latitude": 40.7776,
+      "longitude": -73.9514,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4],
+          "start": "16:00",
+          "end": "19:00"
+        },
+        {
+          "days": [5],
+          "start": "15:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "House mixed drinks",
+          "kind": "well",
+          "price": 6
+        },
+        {
+          "label": "Red or white wine",
+          "kind": "wine",
+          "price": 6
+        },
+        {
+          "label": "$1 off all draft beers",
+          "kind": "beer"
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Bondurants",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/bondurants",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "mellers-sports-hub",
+      "name": "Meller's Sports Hub and Grill",
+      "category": "happy-hour",
+      "area": "ues",
+      "address": "1702 2nd Ave, New York, NY 10128",
+      "latitude": 40.7793,
+      "longitude": -73.951,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "12:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Wings (each, Wed)",
+          "kind": "food",
+          "price": 0.75,
+          "days": [3]
+        },
+        {
+          "label": "Bud Light pitcher (Wed)",
+          "kind": "beer",
+          "price": 25,
+          "days": [3]
+        },
+        {
+          "label": "3 tacos (Tue)",
+          "kind": "food",
+          "price": 9.99,
+          "days": [2]
+        },
+        {
+          "label": "Margaritas (Tue)",
+          "kind": "cocktail",
+          "price": 9,
+          "days": [2]
+        },
+        {
+          "label": "Aperol spritz (Thu)",
+          "kind": "cocktail",
+          "price": 9,
+          "days": [4]
+        },
+        {
+          "label": "Burger + pint (Mon)",
+          "kind": "combo",
+          "price": 14.95,
+          "days": [1]
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Meller's Sports Hub and Grill",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/mellers-sports-hub-and-grill",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "sojourn-social",
+      "name": "Sojourn Social",
+      "category": "happy-hour",
+      "area": "ues",
+      "address": "1708 2nd Ave, New York, NY 10128",
+      "latitude": 40.7796,
+      "longitude": -73.9508,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "12:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "2-for-1 signature cocktails, draft beer, wine by the glass (mix and match)",
+          "kind": "cocktail"
+        },
+        {
+          "label": "Food items",
+          "kind": "food",
+          "price": 7
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Sojourn Social",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/sojourn-social",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "sea-salt-ues",
+      "name": "Sea Salt",
+      "category": "happy-hour",
+      "area": "ues",
+      "address": "1123 1st Ave, New York, NY 10065",
+      "latitude": 40.7616,
+      "longitude": -73.9611,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3, 4, 5, 6],
+          "start": "15:00",
+          "end": "18:30"
+        }
+      ],
+      "items": [
+        {
+          "label": "Beers",
+          "kind": "beer",
+          "price": 6
+        },
+        {
+          "label": "Well mixes",
+          "kind": "well",
+          "price": 8
+        },
+        {
+          "label": "Wines",
+          "kind": "wine",
+          "price": 8
+        },
+        {
+          "label": "Cocktails",
+          "kind": "cocktail",
+          "price": 13
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Sea Salt",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/sea-salt",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "westville-ues",
+      "name": "Westville Upper East Side",
+      "category": "happy-hour",
+      "area": "ues",
+      "address": "1359 1st Ave, New York, NY 10021",
+      "latitude": 40.7686,
+      "longitude": -73.956,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "16:00",
+          "end": "18:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Beers",
+          "kind": "beer",
+          "price": 5
+        },
+        {
+          "label": "Wines",
+          "kind": "wine",
+          "price": 6
+        },
+        {
+          "label": "Cocktails",
+          "kind": "cocktail",
+          "price": 8
+        },
+        {
+          "label": "Half-price appetizers",
+          "kind": "food"
+        }
+      ],
+      "sourceName": "Westville (own site): Upper East Side",
+      "sourceUrl": "https://westville.com/locations/westville-upper-east-side/",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "tacombi-ues",
+      "name": "Tacombi Upper East Side",
+      "category": "happy-hour",
+      "area": "ues",
+      "address": "202 E 70th St, New York, NY 10021",
+      "latitude": 40.7685,
+      "longitude": -73.9605,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "16:00",
+          "end": "18:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Beers",
+          "kind": "beer",
+          "price": 5
+        },
+        {
+          "label": "Micheladas",
+          "kind": "cocktail",
+          "price": 5
+        },
+        {
+          "label": "Margaritas",
+          "kind": "cocktail",
+          "price": 9
+        }
+      ],
+      "note": "Also Taco Tuesday: buy-one-get-one-free tacos all day.",
+      "sourceName": "happy-hour.nyc: Tacombi Upper East Side",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/tacombi-upper-east-side",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "fumo-ues",
+      "name": "Fumo Upper East Side",
+      "category": "happy-hour",
+      "area": "ues",
+      "address": "1626 2nd Ave, New York, NY 10028",
+      "latitude": 40.7771,
+      "longitude": -73.9525,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Beer of the day",
+          "kind": "beer",
+          "price": 5
+        },
+        {
+          "label": "Snacks (truffle fries, fried mozzarella, meatballs, rice balls, Margherita pizza)",
+          "kind": "food",
+          "price": 7
+        },
+        {
+          "label": "Red or white wine of the day",
+          "kind": "wine",
+          "price": 8
+        },
+        {
+          "label": "Fumo Spritz and well drinks",
+          "kind": "cocktail",
+          "price": 9
+        }
+      ],
+      "sourceName": "happy-hour.nyc: Fumo Upper East Side",
+      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/fumo-upper-east-side",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "kaia-ues",
+      "name": "Kaia South African Farmhouse",
+      "category": "happy-hour",
+      "area": "ues",
+      "address": "1446 1st Ave, New York, NY 10021",
+      "latitude": 40.77015,
+      "longitude": -73.95489,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "16:00",
+          "end": "19:00"
+        },
+        {
+          "days": [6],
+          "start": "14:00",
+          "end": "19:00"
+        },
+        {
+          "days": [0],
+          "start": "11:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Littleneck clams (each)",
+          "kind": "oysters",
+          "price": 1
+        },
+        {
+          "label": "East Coast oysters (each)",
+          "kind": "oysters",
+          "price": 2
+        },
+        {
+          "label": "White Claw",
+          "kind": "beer",
+          "price": 5
+        },
+        {
+          "label": "Cold beers (Corona, Heineken, Modelo, Stella)",
+          "kind": "beer",
+          "price": 6
+        },
+        {
+          "label": "Wine: red, white, rose, sparkling",
+          "kind": "wine",
+          "price": 9
+        },
+        {
+          "label": "Martini 'your way' or harvest spritz",
+          "kind": "cocktail",
+          "price": 9
+        }
+      ],
+      "sourceName": "Kaia (own site)",
+      "sourceUrl": "https://www.kaianyc.com/",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "boqueria-ues",
+      "name": "Boqueria Upper East Side",
+      "category": "happy-hour",
+      "area": "ues",
+      "address": "1460 2nd Ave, New York, NY 10075",
+      "latitude": 40.7717,
+      "longitude": -73.9563,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "15:00",
+          "end": "18:00"
+        },
+        {
+          "days": [0, 6],
+          "start": "16:00",
+          "end": "18:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Pan con tomate (per piece)",
+          "kind": "food",
+          "price": 2
+        },
+        {
+          "label": "Croquetas de jamon or patatas bravas",
+          "kind": "food",
+          "price": 6
+        },
+        {
+          "label": "Classic or dirty mini martini",
+          "kind": "cocktail",
+          "price": 8
+        },
+        {
+          "label": "Mini espresso martini",
+          "kind": "cocktail",
+          "price": 9
+        },
+        {
+          "label": "Serrano ham grilled cheese",
+          "kind": "food",
+          "price": 8
+        }
+      ],
+      "sourceName": "Boqueria (own site): UES",
+      "sourceUrl": "https://boqueriarestaurant.com/location/nyc/ues/",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "flex-mussels-ues",
+      "name": "Flex Mussels",
+      "category": "happy-hour",
+      "area": "ues",
+      "address": "1431 3rd Ave, New York, NY 10028",
+      "latitude": 40.7755,
+      "longitude": -73.9562,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3, 4, 5, 6],
+          "start": "16:00",
+          "end": "18:00"
+        },
+        {
+          "days": [0, 1, 2, 3, 4],
+          "start": "21:00",
+          "end": "22:00"
+        },
+        {
+          "days": [5, 6],
+          "start": "21:00",
+          "end": "22:30"
+        }
+      ],
+      "items": [
+        {
+          "label": "Oysters (each)",
+          "kind": "oysters",
+          "price": 2
+        },
+        {
+          "label": "Fish taco",
+          "kind": "food",
+          "price": 6
+        },
+        {
+          "label": "Narragansett",
+          "kind": "beer",
+          "price": 6
+        },
+        {
+          "label": "Flex fries",
+          "kind": "food",
+          "price": 7
+        },
+        {
+          "label": "Shrimp lettuce wrap",
+          "kind": "food",
+          "price": 8
+        },
+        {
+          "label": "Wine",
+          "kind": "wine",
+          "price": 11
+        },
+        {
+          "label": "Cocktails (teeny tini, Aperol spritz, margarita)",
+          "kind": "cocktail",
+          "price": 12
+        }
+      ],
+      "sourceName": "Flex Mussels (own site): happy hour, 3rd Ave",
+      "sourceUrl": "https://flexmussels.com/happy-hour-3rdave",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "treadwell-park-ues",
+      "name": "Treadwell Park",
+      "category": "happy-hour",
+      "area": "ues",
+      "address": "1125 1st Ave, New York, NY 10065",
+      "latitude": 40.7617,
+      "longitude": -73.961,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Select 8 oz beers",
+          "kind": "beer",
+          "price": 4
+        },
+        {
+          "label": "Wine and mixed cocktails",
+          "kind": "cocktail",
+          "price": 9
+        },
+        {
+          "label": "Chips and guac or 2 beef sliders",
+          "kind": "food",
+          "price": 10
+        },
+        {
+          "label": "Beer flight",
+          "kind": "beer",
+          "price": 12
+        }
+      ],
+      "note": "Beer deal is 8 oz pours.",
+      "sourceName": "Treadwell Park (own site): menus",
+      "sourceUrl": "https://www.treadwellpark.com/menus/",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "olde-city-ues",
+      "name": "Olde City Cheesesteaks & Brew",
+      "category": "happy-hour",
+      "area": "ues",
+      "address": "1664 3rd Ave, New York, NY 10128",
+      "latitude": 40.7834,
+      "longitude": -73.9504,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "16:00",
+          "end": "20:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Wings, per wing (Mon, orders of 10)",
+          "kind": "food",
+          "price": 1,
+          "days": [1]
+        },
+        {
+          "label": "Philly pretzel",
+          "kind": "food",
+          "price": 2
+        },
+        {
+          "label": "Draft beers",
+          "kind": "beer",
+          "price": 6
+        },
+        {
+          "label": "Fries (plain, Italian or Old Bay)",
+          "kind": "food",
+          "price": 7
+        },
+        {
+          "label": "Fries (Fri)",
+          "kind": "food",
+          "price": 5,
+          "days": [5]
+        },
+        {
+          "label": "Classic cocktails",
+          "kind": "cocktail",
+          "price": 10
+        }
+      ],
+      "note": "Also a late-night happy hour daily from 11pm to close ($6 drafts, $10 classic cocktails, $2 pretzels). Source is sponsored content.",
+      "sourceName": "East Side Feed (sponsored, Feb 10 2026)",
+      "sourceUrl": "https://eastsidefeed.com/sponsored/the-ues-happy-hour-youve-been-missing/",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "caledonia-ues",
+      "name": "Caledonia Bar",
+      "category": "happy-hour",
+      "area": "ues",
+      "address": "1609 2nd Ave, New York, NY 10028",
+      "latitude": 40.7766,
+      "longitude": -73.9528,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4],
+          "start": "17:00",
+          "end": "19:00"
+        },
+        {
+          "days": [5],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "$2 off beer and wine",
+          "kind": "beer"
+        },
+        {
+          "label": "50% off the happy hour whisky of the month",
+          "kind": "well"
+        }
+      ],
+      "sourceName": "Caledonia Bar (own site): UES",
+      "sourceUrl": "https://caledoniabar.com/ues",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "sothebys-breuer-ues",
+      "name": "Sotheby's (Breuer Building galleries)",
+      "category": "free",
+      "area": "ues",
+      "address": "945 Madison Ave, New York, NY 10021",
+      "latitude": 40.7731,
+      "longitude": -73.9639,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5, 6],
+          "start": "10:00",
+          "end": "17:00"
+        },
+        {
+          "days": [0],
+          "start": "13:00",
+          "end": "17:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Auction previews and exhibitions, free entry",
+          "kind": "admission",
+          "price": 0
+        }
+      ],
+      "note": "Sotheby's New York HQ in the former Whitney/Met Breuer building at E 75th St. What's on view changes with the auction calendar.",
+      "sourceName": "Sotheby's: New York location page",
+      "sourceUrl": "https://www.sothebys.com/en/about/locations/new-york?locale=zh-Hans",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "americas-society-gallery-ues",
+      "name": "Americas Society Art Gallery",
+      "category": "free",
+      "area": "ues",
+      "address": "680 Park Ave, New York, NY 10065",
+      "latitude": 40.7688,
+      "longitude": -73.9657,
+      "windows": [
+        {
+          "days": [3, 4, 5, 6],
+          "start": "11:00",
+          "end": "18:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Gallery admission",
+          "kind": "admission",
+          "price": 0
+        }
+      ],
+      "note": "Latin American and Caribbean art in a Park Ave townhouse at E 68th St. Current show: Telenovela (through Mar 27, 2027).",
+      "sourceName": "Americas Society: Art",
+      "sourceUrl": "https://as-coa.org/art?page=1",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "petes-candy-store-williamsburg",
+      "name": "Pete's Candy Store",
+      "category": "free",
+      "area": "williamsburg",
+      "address": "709 Lorimer St, Brooklyn, NY 11211",
+      "latitude": 40.7184,
+      "longitude": -73.9505,
+      "windows": [
+        {
+          "days": [0],
+          "start": "17:00",
+          "end": "20:00"
+        },
+        {
+          "days": [3],
+          "start": "19:30",
+          "end": "21:30"
+        }
+      ],
+      "items": [
+        {
+          "label": "Sunday open mic (sign-up from 4pm)",
+          "kind": "admission",
+          "price": 0,
+          "days": [0]
+        },
+        {
+          "label": "Pete's Trivia (prizes are bar tabs)",
+          "kind": "admission",
+          "price": 0,
+          "days": [3]
+        }
+      ],
+      "note": "Events page says its events are \"always free\". Plenty of other free nights (readings, storytelling); see the calendar.",
+      "sourceName": "Pete's Candy Store: Events and Series",
+      "sourceUrl": "https://www.petescandystore.com/events-and-series",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "bagel-point-greenpoint",
+      "name": "Bagel Point",
+      "category": "cheap-eats",
+      "area": "greenpoint",
+      "address": "699 Manhattan Ave, Brooklyn, NY 11222",
+      "latitude": 40.7258,
+      "longitude": -73.9516,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3, 4, 5, 6],
+          "start": "06:00",
+          "end": "17:45"
+        }
+      ],
+      "items": [
+        {
+          "label": "Two eggs on a bagel",
+          "kind": "food",
+          "price": 5.95
+        },
+        {
+          "label": "Hand-rolled bagel with plain cream cheese",
+          "kind": "food",
+          "price": 4.95
+        },
+        {
+          "label": "BLT",
+          "kind": "food",
+          "price": 6.95
+        }
+      ],
+      "sourceName": "Bagel Point Greenpoint: online ordering (Toast)",
+      "sourceUrl": "https://toast.app/r/bagel-point-greenpoint-699-manhattan-avenue/order",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "brooklyn-bagel-heyward-williamsburg",
+      "name": "Brooklyn Bagel (Heyward St)",
+      "category": "cheap-eats",
+      "area": "williamsburg",
+      "address": "7 Heyward St, Brooklyn, NY 11249",
+      "latitude": 40.7036,
+      "longitude": -73.9637,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3, 4],
+          "start": "07:00",
+          "end": "19:00"
+        },
+        {
+          "days": [5],
+          "start": "07:15",
+          "end": "15:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Egg sandwich (sliced egg or egg salad)",
+          "kind": "food",
+          "price": 8.5
+        },
+        {
+          "label": "Cream cheese sandwich",
+          "kind": "food",
+          "price": 6.75
+        }
+      ],
+      "note": "South Williamsburg. Closed Saturdays; closes 3pm Fridays.",
+      "sourceName": "Brooklyn Bagel Williamsburg: online ordering (Toast)",
+      "sourceUrl": "https://toast.app/r/brooklyn-bagel-williamsburg-7-heyward-steout/order",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "modern-bread-bagel-ues",
+      "name": "Modern Bread & Bagel",
+      "category": "cheap-eats",
+      "area": "ues",
+      "address": "1427 3rd Ave, New York, NY 10028",
+      "latitude": 40.7747,
+      "longitude": -73.9573,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3],
+          "start": "08:00",
+          "end": "22:00"
+        },
+        {
+          "days": [4, 5, 6],
+          "start": "08:00",
+          "end": "00:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Eggs on a bagel (two scrambled eggs)",
+          "kind": "food",
+          "price": 7.5
+        },
+        {
+          "label": "Bagel & cream cheese",
+          "kind": "food",
+          "price": 6.5
+        }
+      ],
+      "note": "Gluten-free bagel bakery. Most other breakfast sandwiches are $11 and up.",
+      "sourceName": "Modern Bread & Bagel UES: online ordering (Toast)",
+      "sourceUrl": "https://toast.app/r/modern-b-b-ues-1427-3rd-avenue/order",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "marinara-pizza-ues",
+      "name": "Marinara Pizza",
+      "category": "cheap-eats",
+      "area": "ues",
+      "address": "1376 Lexington Ave, New York, NY 10128",
+      "latitude": 40.7823,
+      "longitude": -73.9527,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3, 4, 5, 6],
+          "start": "11:00",
+          "end": "21:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Plain slice",
+          "kind": "food",
+          "price": 4
+        },
+        {
+          "label": "Grandma or Margherita slice",
+          "kind": "food",
+          "price": 5
+        }
+      ],
+      "note": "Two plain slices for $8.",
+      "sourceName": "Marinara Pizza Upper East Side: online ordering (Toast)",
+      "sourceUrl": "https://toast.app/r/marinaraues/order",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "reifs-bar",
+      "name": "Reif's Bar",
+      "category": "happy-hour",
+      "area": "ues",
+      "address": "302 E 92nd St, New York, NY 10128",
+      "latitude": 40.782,
+      "longitude": -73.9481,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4, 5],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "$1 off every drink",
+          "kind": "beer"
+        }
+      ],
+      "note": "Cash-friendly dive; no menu prices posted, discount only.",
+      "sourceName": "Reif's Bar (own site)",
+      "sourceUrl": "http://www.reifsbar.com/",
       "lastChecked": "2026-12-11"
     }
   ]
