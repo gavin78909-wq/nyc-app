@@ -7,8 +7,8 @@ Tap one to see its best deals, how long they last, and travel time by subway,
 bike and walking. Confirm a deal with one tap to earn AI credits, then spend
 them asking the deals assistant ("cheapest margarita near me?").
 
-First test areas: **Williamsburg, Greenpoint and the Upper East Side** (55 happy
-hours, 9 free museum windows and 5 cheap eats, each with a source link). Tap
+First test areas: **Williamsburg, Greenpoint and the Upper East Side** (105 happy
+hours, 12 free spots and 9 cheap eats, each with a source link). Tap
 **🎟️ Free** or **🍜 Cheap eats** to see only those. The neighborhood map from the starter app is still
 there: tap 🧩 to show it, and "I'm here" at a deal spot lights up the neighborhood.
 
@@ -201,7 +201,7 @@ npm run collect -- --area greenpoint                         # the real thing
 | File | What it does |
 | --- | --- |
 | `App.tsx` | The map screen: search bar, chips, price pins, bottom sheet, check-ins. |
-| `data/deals.json` | The 55 happy hour spots. **Every spot needs a `sourceUrl` and `lastChecked` date.** |
+| `data/deals.json` | All 126 spots (happy hours, free, cheap eats). **Every spot needs a `sourceUrl` and `lastChecked` date.** |
 | `src/data/deals.ts` | Deal types, plus the copy of the deals bundled in the app (used when offline). |
 | `src/lib/feed.ts`, `src/lib/useDealsFeed.ts` | Downloads the live deals feed and keeps the last good copy on the phone. |
 | `src/lib/deals.ts` | Deal tiers (edit `CUTOFFS` to re-rank), "is it on at 7 PM", time left, travel estimates. |
