@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T00:00:00Z",
+  "updatedAt": "2026-12-11T00:00:00Z",
   "places": [
     {
       "id": "hole-in-the-wall-wburg",
@@ -2247,6 +2247,428 @@
       "sourceName": "The Infatuation: NYC Happy Hours",
       "sourceUrl": "https://theinfatuation.com/new-york/guides/happy-hour-nyc",
       "lastChecked": "2026-05-29"
+    },
+    {
+      "id": "met-fifth-avenue",
+      "name": "The Metropolitan Museum of Art",
+      "category": "free",
+      "area": "ues",
+      "address": "1000 Fifth Avenue, New York, NY 10028",
+      "latitude": 40.7794,
+      "longitude": -73.9632,
+      "windows": [
+        {
+          "days": [0, 1, 2, 4],
+          "start": "10:00",
+          "end": "17:00"
+        },
+        {
+          "days": [5, 6],
+          "start": "10:00",
+          "end": "21:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Pay what you wish (NY State residents)",
+          "kind": "admission"
+        }
+      ],
+      "note": "NY State residents (and NY, NJ, CT students) pay what they wish, $0.01 minimum per ticket. Bring proof of residency (NYS ID, IDNYC, NY bill or library card); online tickets need a NY billing address. Closed Wednesdays.",
+      "sourceName": "The Met: Plan Your Visit",
+      "sourceUrl": "https://www.metmuseum.org/plan-your-visit",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "guggenheim",
+      "name": "Guggenheim Museum",
+      "category": "free",
+      "area": "ues",
+      "address": "1071 Fifth Avenue, New York, NY 10128",
+      "latitude": 40.783,
+      "longitude": -73.959,
+      "windows": [
+        {
+          "days": [0, 2],
+          "start": "16:00",
+          "end": "17:30"
+        }
+      ],
+      "items": [
+        {
+          "label": "Pay what you wish",
+          "kind": "admission"
+        }
+      ],
+      "note": "Advance reservations strongly recommended.",
+      "sourceName": "NYC Cultural Affairs: Free and Suggested Admission",
+      "sourceUrl": "https://www.nyc.gov/site/dcla/resources/free-and-suggested-admission.page",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "cooper-hewitt",
+      "name": "Cooper Hewitt, Smithsonian Design Museum",
+      "category": "free",
+      "area": "ues",
+      "address": "2 East 91st Street, New York, NY 10128",
+      "latitude": 40.7843,
+      "longitude": -73.9578,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3, 4, 5, 6],
+          "start": "17:00",
+          "end": "18:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Pay what you wish",
+          "kind": "admission"
+        }
+      ],
+      "note": "Museum closes at 6 PM. Free anytime for 18 and under.",
+      "sourceName": "Cooper Hewitt: Plan Your Visit",
+      "sourceUrl": "https://www.cooperhewitt.org/visit/plan-your-visit/",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "neue-galerie",
+      "name": "Neue Galerie New York",
+      "category": "free",
+      "area": "ues",
+      "address": "1048 Fifth Avenue, New York, NY 10028",
+      "latitude": 40.7813,
+      "longitude": -73.9603,
+      "windows": [
+        {
+          "days": [5],
+          "start": "17:00",
+          "end": "20:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Free admission",
+          "kind": "admission",
+          "price": 0
+        }
+      ],
+      "note": "First Friday of each month only. First come, first served; expect a line outside.",
+      "sourceName": "Neue Galerie: Plan Your Visit",
+      "sourceUrl": "https://neuegalerie.org/visit",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "jewish-museum",
+      "name": "The Jewish Museum",
+      "category": "free",
+      "area": "ues",
+      "address": "1109 Fifth Avenue, New York, NY 10128",
+      "latitude": 40.7853,
+      "longitude": -73.9573,
+      "windows": [
+        {
+          "days": [6],
+          "start": "11:00",
+          "end": "18:00"
+        },
+        {
+          "days": [4],
+          "start": "17:00",
+          "end": "20:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Free admission",
+          "kind": "admission",
+          "price": 0
+        }
+      ],
+      "note": "Free every Saturday. The Thursday 5 to 8 PM window is the third Thursday of the month only. Also free on select holidays.",
+      "sourceName": "The Jewish Museum: Visit",
+      "sourceUrl": "https://thejewishmuseum.org/visit/",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "el-museo-del-barrio",
+      "name": "El Museo del Barrio",
+      "category": "free",
+      "area": "ues",
+      "address": "1230 Fifth Avenue, New York, NY 10029",
+      "latitude": 40.7932,
+      "longitude": -73.9514,
+      "windows": [
+        {
+          "days": [0, 4, 5, 6],
+          "start": "11:00",
+          "end": "17:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Pay what you can (suggested $9 adults, $5 students and seniors)",
+          "kind": "admission"
+        }
+      ],
+      "note": "Museum Mile at 104th St (East Harlem, just north of the Upper East Side). Free for members and children under 12.",
+      "sourceName": "El Museo del Barrio: Plan Your Visit",
+      "sourceUrl": "https://elmuseo.org/visit/plan-your-visit/",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "museum-of-the-city-of-new-york",
+      "name": "Museum of the City of New York",
+      "category": "free",
+      "area": "ues",
+      "address": "1220 Fifth Avenue, New York, NY 10029",
+      "latitude": 40.7925,
+      "longitude": -73.9519,
+      "windows": [
+        {
+          "days": [3],
+          "start": "10:00",
+          "end": "21:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Free admission (Wednesdays)",
+          "kind": "admission",
+          "price": 0
+        }
+      ],
+      "note": "Free for everyone on Wednesdays, with ID; tickets only at the ticket counter; not for groups of 10+. Other days NYC residents pay what they can. Museum Mile at 103rd St (East Harlem, just north of the Upper East Side).",
+      "sourceName": "Museum of the City of New York: Visit Us",
+      "sourceUrl": "https://www.mcny.org/visit",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "frick-collection",
+      "name": "The Frick Collection",
+      "category": "free",
+      "area": "ues",
+      "address": "1 East 70th Street, New York, NY 10021",
+      "latitude": 40.7712,
+      "longitude": -73.9673,
+      "windows": [
+        {
+          "days": [3],
+          "start": "13:30",
+          "end": "17:30"
+        },
+        {
+          "days": [5],
+          "start": "17:30",
+          "end": "21:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Pay what you wish ($5 minimum to reserve online)",
+          "kind": "admission",
+          "days": [3]
+        },
+        {
+          "label": "Free admission (First Fridays)",
+          "kind": "admission",
+          "price": 0,
+          "days": [5]
+        }
+      ],
+      "note": "Wednesday on-site pay-what-you-wish tickets are not guaranteed. Free Friday evenings are the first Friday of each month only, except January and September.",
+      "sourceName": "The Frick Collection: Visit",
+      "sourceUrl": "https://www.frick.org/visit",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "asia-society",
+      "name": "Asia Society Museum",
+      "category": "free",
+      "area": "ues",
+      "address": "725 Park Avenue, New York, NY 10021",
+      "latitude": 40.77,
+      "longitude": -73.9649,
+      "windows": [
+        {
+          "days": [5],
+          "start": "11:00",
+          "end": "17:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Free admission (Fridays)",
+          "kind": "admission",
+          "price": 0
+        }
+      ],
+      "note": "Closed during installation periods between exhibitions.",
+      "sourceName": "Asia Society: Plan Your Visit",
+      "sourceUrl": "https://asiasociety.org/new-york/plan-your-visit",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "karczma",
+      "name": "Karczma",
+      "category": "cheap-eats",
+      "area": "greenpoint",
+      "address": "136 Greenpoint Ave, Brooklyn, NY 11222",
+      "latitude": 40.7303,
+      "longitude": -73.9547,
+      "windows": [
+        {
+          "days": [1, 2, 3, 4],
+          "start": "12:00",
+          "end": "22:30"
+        },
+        {
+          "days": [5, 6],
+          "start": "12:00",
+          "end": "23:30"
+        },
+        {
+          "days": [0],
+          "start": "12:00",
+          "end": "22:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Żurek (sour rye soup) served in a bread bowl",
+          "kind": "food",
+          "price": 8
+        },
+        {
+          "label": "Flaki (tripe soup)",
+          "kind": "food",
+          "price": 7.5
+        }
+      ],
+      "sourceName": "Karczma: Menu",
+      "sourceUrl": "https://karczmabrooklyn.com/menu/",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "frankels-delicatessen",
+      "name": "Frankel's Delicatessen",
+      "category": "cheap-eats",
+      "area": "greenpoint",
+      "address": "631 Manhattan Ave, Brooklyn, NY 11222",
+      "latitude": 40.724,
+      "longitude": -73.9509,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3, 4, 5, 6],
+          "start": "08:00",
+          "end": "14:45"
+        }
+      ],
+      "items": [
+        {
+          "label": "Egg & cheese on a challah roll",
+          "kind": "food",
+          "price": 9.95
+        },
+        {
+          "label": "All-beef hot dog",
+          "kind": "food",
+          "price": 6
+        }
+      ],
+      "sourceName": "Frankel's Delicatessen: online ordering (Toast)",
+      "sourceUrl": "https://toast.app/r/frankel-s-delicatessen-631-manhattan-ave/order",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "retro-polish",
+      "name": "Retro Polish Restaurant",
+      "category": "cheap-eats",
+      "area": "greenpoint",
+      "address": "853 Manhattan Ave, Brooklyn, NY 11222",
+      "latitude": 40.7293,
+      "longitude": -73.953,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3, 4, 5, 6],
+          "start": "09:30",
+          "end": "14:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Two eggs any style",
+          "kind": "food",
+          "price": 10
+        },
+        {
+          "label": "Create-your-own omelette",
+          "kind": "food",
+          "price": 10
+        }
+      ],
+      "note": "Breakfast menu 9:30 AM to 2 PM. The restaurant stays open until 9:15 PM (10:15 PM Fri-Sat).",
+      "sourceName": "Retro Polish Restaurant: online ordering (Toast)",
+      "sourceUrl": "https://toast.app/r/retro-polish-restaurant-and-wine-bar/order",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "zuckers-williamsburg",
+      "name": "Zucker's Bagels",
+      "category": "cheap-eats",
+      "area": "williamsburg",
+      "address": "356 Devoe St, Brooklyn, NY 11211",
+      "latitude": 40.714,
+      "longitude": -73.939,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3, 4, 5, 6],
+          "start": "07:00",
+          "end": "14:00"
+        }
+      ],
+      "items": [
+        {
+          "label": "Two eggs on a bagel",
+          "kind": "food",
+          "price": 6.25
+        }
+      ],
+      "note": "East Williamsburg.",
+      "sourceName": "Zucker's Bagels (Devoe St): online ordering (Toast)",
+      "sourceUrl": "https://www.toasttab.com/local/order/zuckers-356-devoe-street-356-devoe-st",
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "id": "la-esquina-ues",
+      "name": "La Esquina",
+      "category": "cheap-eats",
+      "area": "ues",
+      "address": "1402 2nd Ave, New York, NY 10021",
+      "latitude": 40.76965,
+      "longitude": -73.95765,
+      "windows": [
+        {
+          "days": [0, 1, 2, 3, 4, 5, 6],
+          "start": "11:00",
+          "end": "21:30"
+        }
+      ],
+      "items": [
+        {
+          "label": "Breakfast burrito",
+          "kind": "food",
+          "price": 10
+        },
+        {
+          "label": "Tinga de pollo taco",
+          "kind": "food",
+          "price": 5.5
+        }
+      ],
+      "sourceName": "La Esquina Upper East Side: online ordering (Toast)",
+      "sourceUrl": "https://toast.app/r/la-esquina-upper-east-side/order",
+      "lastChecked": "2026-12-11"
     }
   ]
 }
