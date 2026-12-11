@@ -33,7 +33,7 @@ export const categoryTag = (c: Category) => `${CATEGORY_EMOJI[c]} ${CATEGORY_LAB
 export type Tier = 'steal' | 'great' | 'good' | 'deal';
 
 export const TIER_LABEL: Record<Tier, string> = {
-  steal: 'Steal',
+  steal: 'Super deal',
   great: 'Great deal',
   good: 'Good deal',
   deal: 'Deal',
@@ -51,7 +51,7 @@ const TIER_ORDER: Tier[] = ['steal', 'great', 'good', 'deal'];
 type Cutoff = { steal: number; great: number; good: number; strict: boolean };
 
 /**
- * Price cutoffs per kind, in dollars: [steal is below/at, great up to, good up to].
+ * Gavin's rule: a "Super deal" (tier 'steal') is beer UNDER $5 ($5 is Great), and cocktails under $8.
  * Gavin's rule: cocktails under $8 and beer under $5 are the best deals.
  * Change these numbers to re-rank everything.
  */
