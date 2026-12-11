@@ -29,6 +29,9 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "collect": "node --env-file=.env scripts/collect-deals.mjs",
+    "refresh": "node --env-file-if-exists=.env scripts/refresh-deals.mjs",
+    "test": "npm run test:scripts && npm run test:app",
+    "test:app": "node --experimental-strip-types --test src/lib/*.test.ts",
     "test:scripts": "node --test \"scripts/**/*.test.mjs\""
   },
   "private": true

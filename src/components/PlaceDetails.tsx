@@ -18,6 +18,7 @@ import {
   nextStart,
   tierFor,
 } from '../lib/deals';
+import { isStale } from '../lib/feedCore';
 import { VerifyCard } from './VerifyCard';
 
 type Props = {
@@ -35,8 +36,6 @@ type Props = {
   onClose: () => void;
 };
 
-const STALE_DAYS = 90;
-
 export function PlaceDetails(p: Props) {
   const { place, active, at } = p;
   const items = [...place.items]
@@ -47,8 +46,22 @@ export function PlaceDetails(p: Props) {
 
   const minutesLeft = active ? (active.endsAt.getTime() - at.getTime()) / 60000 : 0;
   const next = active ? undefined : nextStart(place, at);
-  const daysOld = (Date.now() - new Date(place.lastChecked).getTime()) / 86400000;
-  const stale = daysOld > STALE_DAYS && !(p.stats?.yes7d ?? 0);
+  // 90-day rule lives in feedCore (shared with the list's "Needs a check" tag).
+  const stale = isStale(place, new Date()) && !(p.stats?.yes7d ?? 0);
+
+  // What the daily refresh job found. Only one warning banner at a time:
+  // users' reports first, then a changed source page, then "just old".
+  const fresh = place.freshness;
+  const warning =
+    fresh?.status === 'reported'
+      ? { title: `⚠ People say this changed${fresh.note ? `: ${fresh.note}` : '.'}` }
+      : fresh?.status === 'changed'
+        ? { title: '⚠ The source page changed. Prices may be different.', detail: fresh.note }
+        : stale
+          ? { title: `⚠ Needs a check: last confirmed ${place.lastChecked}` }
+          : undefined;
+  // Live stats from the app win; the job's weekly count is the fallback.
+  const jobYes = (p.stats?.yes7d ?? 0) > 0 ? 0 : (fresh?.yes7d ?? 0);
 
   return (
     <ScrollView contentContainerStyle={styles.wrap} keyboardShouldPersistTaps="handled">
@@ -98,6 +111,13 @@ export function PlaceDetails(p: Props) {
       </View>
       {p.checkInMessage && <Text style={styles.checkInMsg}>{p.checkInMessage}</Text>}
 
+      {warning && (
+        <View style={styles.banner}>
+          <Text style={styles.bannerText}>{warning.title}</Text>
+          {!!warning.detail && <Text style={styles.bannerDetail}>{warning.detail}</Text>}
+        </View>
+      )}
+
       <Text style={styles.section}>Best deals</Text>
       {highlight.map((i) => {
         const t = tierFor(i);
@@ -127,10 +147,10 @@ export function PlaceDetails(p: Props) {
           ✓ Confirmed by {p.stats!.yes7d} {p.stats!.yes7d === 1 ? 'person' : 'people'} this week
         </Text>
       )}
-      {(p.stats?.no7d ?? 0) > 0 && (
+      {jobYes > 0 && <Text style={styles.confirmed}>👍 {jobYes} confirmed this week</Text>}
+      {(p.stats?.no7d ?? 0) > 0 && fresh?.status !== 'reported' && (
         <Text style={styles.flagged}>⚠ {p.stats!.no7d} said something changed this week</Text>
       )}
-      {stale && <Text style={styles.flagged}>⚠ Needs a check: last confirmed {place.lastChecked}</Text>}
 
       <VerifyCard
         key={place.id}
@@ -145,8 +165,19 @@ export function PlaceDetails(p: Props) {
           Source: {place.sourceName} · checked {place.lastChecked}
         </Text>
       </Pressable>
+      {fresh?.status === 'ok' && (
+        <Text style={styles.sourceOk}>✓ Still listed on the source as of {shortDate(fresh.checkedAt)}</Text>
+      )}
+      {fresh?.status === 'unreachable' && (
+        <Text style={styles.sourceNote}>Couldn't reach the source on {shortDate(fresh.checkedAt)}</Text>
+      )}
     </ScrollView>
   );
+}
+
+/** "Dec 10" */
+function shortDate(iso: string) {
+  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 
 function openDirections(place: Place, mode: TravelMode) {
@@ -201,4 +232,9 @@ const styles = StyleSheet.create({
   confirmed: { fontSize: 13, color: '#0B8043', marginTop: 10, fontWeight: '600' },
   flagged: { fontSize: 13, color: '#B06000', marginTop: 6 },
   source: { fontSize: 12, color: '#1A73E8', marginTop: 14, textDecorationLine: 'underline' },
+  sourceOk: { fontSize: 12, color: '#0B8043', marginTop: 4 },
+  sourceNote: { fontSize: 12, color: '#80868B', marginTop: 4 },
+  banner: { backgroundColor: '#FEF7E0', borderRadius: 8, paddingHorizontal: 12, paddingVertical: 9, marginTop: 14 },
+  bannerText: { fontSize: 13, color: '#B06000', fontWeight: '600' },
+  bannerDetail: { fontSize: 13, color: '#B06000', marginTop: 2 },
 });
