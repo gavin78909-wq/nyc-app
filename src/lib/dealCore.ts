@@ -108,7 +108,8 @@ export function itemScore(item: DealItem, category: Category = 'happy-hour'): nu
 
 // ─────────────────────────── Filters (chips) ───────────────────────────
 
-export type Filter = 'best' | 'free' | 'cheap-eats' | 'cocktails' | 'beer' | 'wine' | 'food' | 'oysters';
+/** 'all' = no chip picked (the default): everything, ranked together. */
+export type Filter = 'all' | 'best' | 'free' | 'cheap-eats' | 'cocktails' | 'beer' | 'wine' | 'food' | 'oysters';
 
 export const FILTERS: { key: Filter; label: string }[] = [
   { key: 'best', label: '🏆 Best deals' },
@@ -132,7 +133,8 @@ const HAPPY_HOUR_KINDS: Partial<Record<Filter, DealKind[]>> = {
 
 /**
  * Does this item (at a place of this category) match the chip?
- *  best        everything, ranked together
+ *  all         everything (no chip picked)
+ *  best        only Super deals and Great deals
  *  free        every item at a free place
  *  cheap-eats  every item at a cheap-eats place
  *  food        happy-hour food AND cheap-eats food
@@ -140,8 +142,12 @@ const HAPPY_HOUR_KINDS: Partial<Record<Filter, DealKind[]>> = {
  */
 export function matchesFilter(item: DealItem, filter: Filter, category: Category = 'happy-hour') {
   switch (filter) {
-    case 'best':
+    case 'all':
       return true;
+    case 'best': {
+      const t = tierFor(item, category);
+      return t === 'steal' || t === 'great';
+    }
     case 'free':
       return category === 'free';
     case 'cheap-eats':
@@ -211,7 +217,7 @@ export type ActiveDeal = {
  * Is this place on at `at` (happy hour running, free window open, or the
  * cheap-eats place open)? Returns details if so.
  */
-export function activeDeal(place: Place, at: Date, filter: Filter = 'best'): ActiveDeal | undefined {
+export function activeDeal(place: Place, at: Date, filter: Filter = 'all'): ActiveDeal | undefined {
   let endsAt: Date | undefined;
   for (const w of place.windows) {
     const e = windowEnd(w, at);
@@ -229,7 +235,7 @@ export function activeDeal(place: Place, at: Date, filter: Filter = 'best'): Act
 
   // On "Best deals" at a happy hour, drinks win ties over food: food counts
   // about a tier and a half lower. (Cheap eats are all food, so no penalty.)
-  const penalty = (i: DealItem) => (filter === 'best' && cat === 'happy-hour' && i.kind === 'food' ? 1.5 : 0);
+  const penalty = (i: DealItem) => ((filter === 'all' || filter === 'best') && cat === 'happy-hour' && i.kind === 'food' ? 1.5 : 0);
   const pick = (i: DealItem) => itemScore(i, cat) + penalty(i);
   const best = [...matching].sort((a, b) => pick(a) - pick(b))[0];
   return { place, endsAt, items, best, tier: tierFor(best, cat) };

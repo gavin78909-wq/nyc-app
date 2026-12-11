@@ -109,7 +109,7 @@ function MapScreen() {
   const places = feed.places;
 
   // ── Filters ──
-  const [filter, setFilter] = useState<Filter>('best');
+  const [filter, setFilter] = useState<Filter>('all');
   const [query, setQuery] = useState('');
 
   // ── Account and credits ──
@@ -193,7 +193,7 @@ function MapScreen() {
   // ── Selected spot ──
   const [selectedId, setSelectedId] = useState<string>();
   const selected = useMemo(() => places.find((p) => p.id === selectedId), [places, selectedId]);
-  const selectedActive = selected ? activeDeal(selected, at, 'best') : undefined;
+  const selectedActive = selected ? activeDeal(selected, at) : undefined;
 
   // A new feed dropped the place you had open (e.g. it's gone): close it.
   useEffect(() => {
@@ -244,7 +244,7 @@ function MapScreen() {
       if (checkIns.some((c) => c.spotId === place.id && new Date(c.at).toDateString() === today)) {
         return setCheckInMsg('Already checked in here today.');
       }
-      const best = activeDeal(place, new Date(), 'best')?.best;
+      const best = activeDeal(place, new Date())?.best;
       const next: CheckIn[] = [
         ...checkIns,
         {
@@ -268,7 +268,7 @@ function MapScreen() {
 
   const ask = async (question: string) => {
     const context: AskContextDeal[] = places.map((p) => {
-      const a = activeDeal(p, at, 'best');
+      const a = activeDeal(p, at);
       const t = me && inNYC(me) ? travelMinutes(me, p) : undefined;
       const next = a ? undefined : nextStart(p, at);
       return {

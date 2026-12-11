@@ -113,7 +113,7 @@ test('chips: drinks only at happy hours, food covers cheap eats, free/cheap-eats
   assert.equal(matchesFilter(food(6), 'free', 'happy-hour'), false);
   assert.equal(matchesFilter(food(3), 'cheap-eats', 'cheap-eats'), true);
   assert.equal(matchesFilter(food(6), 'cheap-eats', 'happy-hour'), false);
-  for (const c of ['happy-hour', 'free', 'cheap-eats'] as const) assert.equal(matchesFilter(food(1), 'best', c), true);
+  for (const c of ['happy-hour', 'free', 'cheap-eats'] as const) assert.equal(matchesFilter(food(1), 'all', c), true);
 });
 
 test('activeDeal: windows work for every category and chip', () => {
@@ -164,4 +164,22 @@ test('Super deal = beer under $5; $5 beer is Great', () => {
   assert.equal(tierFor({ label: 'Beer', kind: 'beer', price: 4.99 }), 'steal');
   assert.equal(tierFor({ label: 'Beer', kind: 'beer', price: 5 }), 'great');
   assert.equal(TIER_LABEL.steal, 'Super deal');
+});
+
+test('Best deals chip keeps only Super deals and Great deals', () => {
+  const beer = (price?: number): DealItem => ({ label: 'Beer', kind: 'beer', price });
+  assert.equal(matchesFilter(beer(4), 'best'), true); // Super deal
+  assert.equal(matchesFilter(beer(5), 'best'), true); // Great deal
+  assert.equal(matchesFilter(beer(7), 'best'), false); // Good deal: hidden
+  assert.equal(matchesFilter(beer(), 'best'), false); // "$2 off", no price: hidden
+  assert.equal(matchesFilter(admission(0), 'best', 'free'), true); // free entry
+  // A bar whose only deal is a $7 beer drops off the map with Best deals on.
+  const bar: Place = {
+    id: 'bar', name: 'Bar', area: 'ues', address: 'x', latitude: 0, longitude: 0,
+    windows: [{ days: [0, 1, 2, 3, 4, 5, 6], start: '16:00', end: '19:00' }],
+    items: [beer(7)], sourceName: 's', sourceUrl: 'https://x', lastChecked: '2026-12-11',
+  };
+  const at = new Date(2026, 11, 11, 17, 0);
+  assert.ok(activeDeal(bar, at));
+  assert.equal(activeDeal(bar, at, 'best'), undefined);
 });
