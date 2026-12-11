@@ -115,3 +115,52 @@ test('helpers', () => {
   assert.ok(looksLikeOwnSite('https://www.lavenderlake.com/menu', 'Lavender Lake'));
   assert.ok(!looksLikeOwnSite('https://happy-hour.nyc/brooklyn/williamsburg-happy-hour', 'Layla'));
 });
+
+const museum = {
+  name: 'Example Museum',
+  category: 'free',
+  windows: [{ days: [5], start: '17:00', end: '21:00' }],
+  items: [{ label: 'Free admission', kind: 'admission', price: 0 }],
+};
+const pwyw = {
+  name: 'Example Museum',
+  category: 'free',
+  windows: [{ days: [4], start: '18:00', end: '20:00' }],
+  items: [{ label: 'Pay what you wish (NY residents)', kind: 'admission' }],
+};
+
+test('price 0 matches "free", "free admission" and "no charge", not ticket prices', () => {
+  for (const text of [
+    'Example Museum. Fridays 5-9pm: free admission.',
+    'Example Museum. Admission is FREE Fridays 5 PM to 9 PM.',
+    'Example Museum. Fridays from 5 to 9 pm there is no charge for entry.',
+  ]) {
+    const r = matchDeal(museum, text, { scope: 'page' });
+    assert.equal(r.status, 'ok', text);
+    assert.equal(r.missing.length, 0, text);
+  }
+  const r = matchDeal(museum, 'Example Museum. Fridays 5-9pm: tickets $30.', { scope: 'page' });
+  assert.deepEqual(r.missing, ['Free admission']);
+  assert.ok(!matchDeal(museum, 'Example Museum. Fridays 5-9pm: freedom tickets $30.', { scope: 'page' }).found.includes('Free admission'));
+});
+
+test('pay-what-you-wish items match PWYW and "suggested" wording', () => {
+  for (const text of [
+    'Example Museum. Thursdays 6-8pm, pay what you wish.',
+    'Example Museum. Pay-What-You-Wish Thursdays, 6 PM - 8 PM',
+    'Example Museum. Suggested admission for NY residents, Thursdays 6 to 8pm',
+    'Example Museum is a Pay-What-You-Can museum. Thursdays 6pm-8pm.',
+  ]) {
+    const r = matchDeal(pwyw, text, { scope: 'page' });
+    assert.equal(r.status, 'ok', text);
+    assert.equal(r.missing.length, 0, text);
+  }
+  const r = matchDeal(pwyw, 'Example Museum. Thursdays 6-8pm, $25 adults.', { scope: 'page' });
+  assert.deepEqual(r.missing, ['Pay what you wish (NY residents)']);
+});
+
+test('other unpriced items still add no price check', () => {
+  const place = { ...pwyw, items: [{ label: 'Draft beer', kind: 'beer' }] };
+  const r = matchDeal(place, 'Example Museum 6-8pm', { scope: 'page' });
+  assert.deepEqual(r.missing, []);
+});

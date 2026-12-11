@@ -1,6 +1,7 @@
 // Is our deal still on the source page? Pure functions, no network.
 //
-// We look for the place's name, then check that each priced item ("$5") and
+// We look for the place's name, then check that each priced item ("$5", or
+// "free" for price 0, or "pay what you wish" for PWYW entry) and
 // each happy hour start/end time (3pm, 3 PM, 3-6pm, 15:00, "4-7", "4 to 7")
 // shows up near it. Guide pages list many places, so by default we only look
 // in the text right after the name (`span` characters).
@@ -134,13 +135,28 @@ export function timeLabel(minutes) {
   return `${h12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'AM' : 'PM'}`;
 }
 
+// Free and pay-what-you-wish wording, on normalized text ("Free admission",
+// "no charge", "pay-what-you-wish", "pay what you can", "suggested admission").
+export const FREE_RE = /(?<![\p{L}\p{N}])(?:free|no charge)(?![\p{L}\p{N}])/u;
+export const PWYW_RE = /(?<![\p{L}\p{N}])(?:pay[\s-]what[\s-]you[\s-](?:wish|can)|suggested)(?![\p{L}\p{N}])/u;
+
+// An item with no price that is "pay what you wish" / "suggested admission".
+export function isPayWhatYouWish(item) {
+  return PWYW_RE.test(normalizeText(item.label ?? ''));
+}
+
 const money = (p) => (Number.isInteger(p) ? `$${p}` : `$${p.toFixed(2)}`);
 
 // What we expect to see on the page for this place.
 export function checksFor(place) {
   const checks = [];
   for (const it of place.items ?? []) {
-    if (typeof it.price === 'number') {
+    if (it.price === 0) {
+      // Free entry is written in words, not "$0".
+      checks.push({ label: it.label, kind: 'price', re: FREE_RE });
+    } else if (it.price === undefined && isPayWhatYouWish(it)) {
+      checks.push({ label: it.label, kind: 'price', re: PWYW_RE });
+    } else if (typeof it.price === 'number') {
       checks.push({ label: `${it.label} ${money(it.price)}`, kind: 'price', re: priceRegex(it.price) });
     } else {
       // "$2 off beer": look for "$2 off".
