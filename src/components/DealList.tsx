@@ -8,9 +8,11 @@ import {
   TIER_COLOR,
   TIER_LABEL,
   TRAVEL_ICON,
+  CATEGORY_EMOJI,
+  categoryOf,
   formatDuration,
   formatPrice,
-  formatTime,
+  untilText,
 } from '../lib/deals';
 import { needsCheck } from '../lib/feedCore';
 
@@ -47,6 +49,7 @@ export function DealList({ rows, onSelect, empty, now, updatedLine, refreshing, 
             : r.transitMin !== undefined
               ? `${TRAVEL_ICON.transit} ${formatDuration(r.transitMin)}`
               : '';
+        const cat = categoryOf(r.place);
         return (
           <Pressable style={styles.row} onPress={() => onSelect(r)}>
             <View style={[styles.price, { backgroundColor: TIER_COLOR[r.tier] }]}>
@@ -64,7 +67,7 @@ export function DealList({ rows, onSelect, empty, now, updatedLine, refreshing, 
               </Text>
               <Text style={styles.meta} numberOfLines={1}>
                 <Text style={{ color: TIER_COLOR[r.tier], fontWeight: '700' }}>{TIER_LABEL[r.tier]}</Text>
-                {` · until ${formatTime(r.endsAt)} · ${AREA_LABEL[r.place.area]}`}
+                {` · ${CATEGORY_EMOJI[cat]} ${untilText(cat, r.endsAt)} · ${AREA_LABEL[r.place.area]}`}
               </Text>
             </View>
             {!!travel && <Text style={styles.travel}>{travel}</Text>}

@@ -2,7 +2,7 @@
 // there, where the info came from, and the yes/no check.
 
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { AREA_LABEL, Place } from '../data/deals';
+import { AREA_LABEL, Category, Place } from '../data/deals';
 import type { PlaceStats, WrongReason } from '../lib/credits';
 import {
   ActiveDeal,
@@ -10,13 +10,18 @@ import {
   TIER_LABEL,
   TRAVEL_ICON,
   TravelMode,
+  categoryOf,
+  categoryTag,
   describeWindows,
   formatDuration,
   formatPrice,
   formatTime,
   itemScore,
   nextStart,
+  nextText,
+  offText,
   tierFor,
+  untilText,
 } from '../lib/deals';
 import { isStale } from '../lib/feedCore';
 import { VerifyCard } from './VerifyCard';
@@ -38,9 +43,10 @@ type Props = {
 
 export function PlaceDetails(p: Props) {
   const { place, active, at } = p;
+  const cat = categoryOf(place);
   const items = [...place.items]
     .filter((i) => !i.days || i.days.includes(at.getDay()))
-    .sort((a, b) => itemScore(a) - itemScore(b));
+    .sort((a, b) => itemScore(a, cat) - itemScore(b, cat));
   const highlight = items.slice(0, 3);
   const rest = items.slice(3);
 
@@ -69,7 +75,7 @@ export function PlaceDetails(p: Props) {
         <View style={{ flex: 1 }}>
           <Text style={styles.name}>{place.name}</Text>
           <Text style={styles.meta}>
-            Happy hour · {AREA_LABEL[place.area]}
+            {categoryTag(cat)} · {AREA_LABEL[place.area]}
           </Text>
         </View>
         <Pressable onPress={p.onClose} hitSlop={12} style={styles.close}>
@@ -79,13 +85,13 @@ export function PlaceDetails(p: Props) {
 
       {active ? (
         <Text style={styles.statusOn}>
-          On now · ends {formatTime(active.endsAt)}{' '}
+          {untilText(cat, active.endsAt)}{' '}
           <Text style={styles.statusLeft}>({formatDuration(minutesLeft)} left)</Text>
         </Text>
       ) : (
         <Text style={styles.statusOff}>
-          Not on at {formatTime(at)}
-          {next ? ` · next starts ${next.toLocaleDateString('en-US', { weekday: 'short' })} ${formatTime(next)}` : ''}
+          {offText(cat, at)}
+          {next ? ` · ${nextText(cat)} ${next.toLocaleDateString('en-US', { weekday: 'short' })} ${formatTime(next)}` : ''}
         </Text>
       )}
 
@@ -118,9 +124,9 @@ export function PlaceDetails(p: Props) {
         </View>
       )}
 
-      <Text style={styles.section}>Best deals</Text>
+      <Text style={styles.section}>{SECTION_TITLE[cat]}</Text>
       {highlight.map((i) => {
-        const t = tierFor(i);
+        const t = tierFor(i, cat);
         return (
           <View key={i.label} style={[styles.itemHi, { borderLeftColor: TIER_COLOR[t] }]}>
             <View style={{ flex: 1 }}>
@@ -174,6 +180,12 @@ export function PlaceDetails(p: Props) {
     </ScrollView>
   );
 }
+
+const SECTION_TITLE: Record<Category, string> = {
+  'happy-hour': 'Best deals',
+  free: "What's free",
+  'cheap-eats': 'Cheapest eats',
+};
 
 /** "Dec 10" */
 function shortDate(iso: string) {
