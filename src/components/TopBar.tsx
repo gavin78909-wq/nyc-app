@@ -55,8 +55,9 @@ export function TopBar(p: Props) {
           <Chip
             key={f.key}
             label={f.label}
-            active={p.filter === f.key && f.key !== 'best'}
-            onPress={() => p.onFilter(p.filter === f.key ? 'best' : f.key)}
+            active={p.filter === f.key}
+            // Tap again to turn it off and see everything.
+            onPress={() => p.onFilter(p.filter === f.key ? 'all' : f.key)}
           />
         ))}
       </ScrollView>
