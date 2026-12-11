@@ -1,0 +1,341 @@
+// Deal rules: how good a deal is (tiers), which chip it matches, whether it's
+// running at a given time, and the words/labels shown for it.
+//
+// No React Native or runtime imports here (only types), so `npm run test:app`
+// can run this file in plain Node. src/lib/deals.ts re-exports all of it.
+
+import type { Category, DealItem, DealKind, DealWindow, Place } from '../data/deals';
+
+// ─────────────────────────── Categories ───────────────────────────
+
+/** Missing category = happy hour (every place before Dec 2026 was one). */
+export function categoryOf(place: Pick<Place, 'category'>): Category {
+  return place.category ?? 'happy-hour';
+}
+
+export const CATEGORY_LABEL: Record<Category, string> = {
+  'happy-hour': 'Happy hour',
+  free: 'Free',
+  'cheap-eats': 'Cheap eats',
+};
+
+export const CATEGORY_EMOJI: Record<Category, string> = {
+  'happy-hour': '🍸',
+  free: '🎟️',
+  'cheap-eats': '🍜',
+};
+
+/** "🍸 Happy hour" */
+export const categoryTag = (c: Category) => `${CATEGORY_EMOJI[c]} ${CATEGORY_LABEL[c]}`;
+
+// ─────────────────────────── Tiers ───────────────────────────
+
+export type Tier = 'steal' | 'great' | 'good' | 'deal';
+
+export const TIER_LABEL: Record<Tier, string> = {
+  steal: 'Steal',
+  great: 'Great deal',
+  good: 'Good deal',
+  deal: 'Deal',
+};
+
+export const TIER_COLOR: Record<Tier, string> = {
+  steal: '#0B8043', // green
+  great: '#1A73E8', // blue
+  good: '#F29900', // amber
+  deal: '#80868B', // grey
+};
+
+const TIER_ORDER: Tier[] = ['steal', 'great', 'good', 'deal'];
+
+type Cutoff = { steal: number; great: number; good: number; strict: boolean };
+
+/**
+ * Price cutoffs per kind, in dollars: [steal is below/at, great up to, good up to].
+ * Gavin's rule: cocktails under $8 and beer under $5 are the best deals.
+ * Change these numbers to re-rank everything.
+ */
+const CUTOFFS: Record<DealKind, Cutoff> = {
+  // strict: steal means strictly under the number (e.g. "under $8")
+  cocktail: { steal: 8, great: 10, good: 12, strict: true },
+  beer: { steal: 5, great: 6, good: 8, strict: true },
+  combo: { steal: 8, great: 9, good: 10, strict: true },
+  wine: { steal: 7, great: 9, good: 12, strict: true },
+  well: { steal: 6, great: 7, good: 8, strict: true },
+  oysters: { steal: 1.5, great: 2, good: 3, strict: false },
+  food: { steal: 6, great: 10, good: 15, strict: false },
+  // Paid entry only. Free (price 0) and pay-what-you-wish (no price) are
+  // handled in tierFor before these are used.
+  admission: { steal: 0, great: 0, good: 10, strict: false },
+};
+
+/** A meal at a cheap-eats place is judged on its own scale, not as bar food. */
+const CHEAP_EATS_FOOD: Cutoff = { steal: 5, great: 8, good: 10, strict: false };
+
+function cutoffFor(item: DealItem, category: Category): Cutoff {
+  if (category === 'cheap-eats' && item.kind === 'food') return CHEAP_EATS_FOOD;
+  return CUTOFFS[item.kind];
+}
+
+/**
+ * How good one item is. Pass the place's category: food at a cheap-eats
+ * place uses the meal scale ($5 steal, $8 great, $10 good).
+ * Admission: free = steal, pay-what-you-wish (no price) = great, ≤ $10 = good.
+ */
+export function tierFor(item: DealItem, category: Category = 'happy-hour'): Tier {
+  if (item.kind === 'admission' && item.price === undefined) return 'great';
+  if (item.price === undefined) return 'deal';
+  if (item.kind === 'admission' && item.price === 0) return 'steal';
+  const c = cutoffFor(item, category);
+  const p = item.price;
+  if (c.strict ? p < c.steal : p <= c.steal) return 'steal';
+  if (p <= c.great) return 'great';
+  if (p <= c.good) return 'good';
+  return 'deal';
+}
+
+/** Lower is better. Sorts by tier, then by how far under the cutoff it is. */
+export function itemScore(item: DealItem, category: Category = 'happy-hour'): number {
+  const t = TIER_ORDER.indexOf(tierFor(item, category));
+  const ratio =
+    item.price === undefined
+      ? item.kind === 'admission'
+        ? 0 // pay what you wish: top of "great"
+        : 1
+      : item.price / Math.max(cutoffFor(item, category).good, 1);
+  return t + Math.min(ratio, 0.99);
+}
+
+// ─────────────────────────── Filters (chips) ───────────────────────────
+
+export type Filter = 'best' | 'free' | 'cheap-eats' | 'cocktails' | 'beer' | 'wine' | 'food' | 'oysters';
+
+export const FILTERS: { key: Filter; label: string }[] = [
+  { key: 'best', label: '🏆 Best deals' },
+  { key: 'free', label: '🎟️ Free' },
+  { key: 'cheap-eats', label: '🍜 Cheap eats' },
+  { key: 'cocktails', label: '🍸 Cocktails' },
+  { key: 'beer', label: '🍺 Beer' },
+  { key: 'wine', label: '🍷 Wine' },
+  { key: 'food', label: '🍔 Food' },
+  { key: 'oysters', label: '🦪 Oysters' },
+];
+
+/** Drink/food chips: which item kinds they match at a happy hour. */
+const HAPPY_HOUR_KINDS: Partial<Record<Filter, DealKind[]>> = {
+  cocktails: ['cocktail', 'well'],
+  beer: ['beer', 'combo'],
+  wine: ['wine'],
+  food: ['food', 'combo'],
+  oysters: ['oysters'],
+};
+
+/**
+ * Does this item (at a place of this category) match the chip?
+ *  best        everything, ranked together
+ *  free        every item at a free place
+ *  cheap-eats  every item at a cheap-eats place
+ *  food        happy-hour food AND cheap-eats food
+ *  drinks/oysters  happy hours only
+ */
+export function matchesFilter(item: DealItem, filter: Filter, category: Category = 'happy-hour') {
+  switch (filter) {
+    case 'best':
+      return true;
+    case 'free':
+      return category === 'free';
+    case 'cheap-eats':
+      return category === 'cheap-eats';
+    case 'food':
+      if (category === 'cheap-eats') return item.kind === 'food' || item.kind === 'combo';
+      break;
+  }
+  return category === 'happy-hour' && (HAPPY_HOUR_KINDS[filter]?.includes(item.kind) ?? false);
+}
+
+// ─────────────────────────── Time ───────────────────────────
+
+const toMin = (hhmm: string) => {
+  const [h, m] = hhmm.split(':').map(Number);
+  return h * 60 + m;
+};
+
+/**
+ * If the window covers `at`, returns the Date it ends. Handles windows that
+ * run past midnight (e.g. 10 PM to 2 AM counts on the night it started).
+ */
+/** Does the window run on this calendar day (weekday, and week of month if set)? */
+export function onDay(w: DealWindow, date: Date): boolean {
+  if (!w.days.includes(date.getDay())) return false;
+  return !w.weeks || w.weeks.includes(Math.ceil(date.getDate() / 7));
+}
+
+function windowEnd(w: DealWindow, at: Date): Date | undefined {
+  const now = at.getHours() * 60 + at.getMinutes();
+  const start = toMin(w.start);
+  let end = toMin(w.end);
+  if (end <= start) end += 24 * 60; // crosses midnight
+
+  // Started today?
+  if (onDay(w, at) && now >= start && now < end) {
+    return addMinutes(at, end - now);
+  }
+  // Started yesterday and still going after midnight?
+  const yesterday = new Date(at);
+  yesterday.setDate(yesterday.getDate() - 1);
+  if (end > 24 * 60 && onDay(w, yesterday) && now + 24 * 60 < end) {
+    return addMinutes(at, end - (now + 24 * 60));
+  }
+  return undefined;
+}
+
+function addMinutes(d: Date, min: number) {
+  const out = new Date(d);
+  out.setSeconds(0, 0);
+  out.setMinutes(out.getMinutes() + min);
+  return out;
+}
+
+export type ActiveDeal = {
+  place: Place;
+  /** When the current window ends. */
+  endsAt: Date;
+  /** Items running right now, best first. */
+  items: DealItem[];
+  /** Best item for the chosen filter. */
+  best: DealItem;
+  tier: Tier;
+};
+
+/**
+ * Is this place on at `at` (happy hour running, free window open, or the
+ * cheap-eats place open)? Returns details if so.
+ */
+export function activeDeal(place: Place, at: Date, filter: Filter = 'best'): ActiveDeal | undefined {
+  let endsAt: Date | undefined;
+  for (const w of place.windows) {
+    const e = windowEnd(w, at);
+    if (e && (!endsAt || e > endsAt)) endsAt = e;
+  }
+  if (!endsAt) return undefined;
+
+  const cat = categoryOf(place);
+  const day = at.getDay();
+  const items = place.items
+    .filter((i) => !i.days || i.days.includes(day))
+    .sort((a, b) => itemScore(a, cat) - itemScore(b, cat));
+  const matching = items.filter((i) => matchesFilter(i, filter, cat));
+  if (matching.length === 0) return undefined;
+
+  // On "Best deals" at a happy hour, drinks win ties over food: food counts
+  // about a tier and a half lower. (Cheap eats are all food, so no penalty.)
+  const penalty = (i: DealItem) => (filter === 'best' && cat === 'happy-hour' && i.kind === 'food' ? 1.5 : 0);
+  const pick = (i: DealItem) => itemScore(i, cat) + penalty(i);
+  const best = [...matching].sort((a, b) => pick(a) - pick(b))[0];
+  return { place, endsAt, items, best, tier: tierFor(best, cat) };
+}
+
+/** Next time this place's window starts, within about 5 weeks (monthly windows). */
+export function nextStart(place: Place, from: Date): Date | undefined {
+  let best: Date | undefined;
+  for (let offset = 0; offset < 36; offset++) {
+    const d = new Date(from);
+    d.setDate(d.getDate() + offset);
+    for (const w of place.windows) {
+      if (!onDay(w, d)) continue;
+      const s = new Date(d);
+      const m = toMin(w.start);
+      s.setHours(Math.floor(m / 60), m % 60, 0, 0);
+      if (s > from && (!best || s < best)) best = s;
+    }
+    if (best) return best;
+  }
+  return best;
+}
+
+export function formatTime(d: Date) {
+  let h = d.getHours();
+  const m = d.getMinutes();
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  return m === 0 ? `${h} ${ampm}` : `${h}:${String(m).padStart(2, '0')} ${ampm}`;
+}
+
+/** "Happy hour until 7 PM" / "Free until 9 PM" / "Open until 10 PM". */
+export function untilText(category: Category, endsAt: Date) {
+  const lead = category === 'free' ? 'Free' : category === 'cheap-eats' ? 'Open' : 'Happy hour';
+  return `${lead} until ${formatTime(endsAt)}`;
+}
+
+/** "Not on at 3 PM" / "Not free at 3 PM" / "Closed at 3 AM". */
+export function offText(category: Category, at: Date) {
+  const lead = category === 'free' ? 'Not free' : category === 'cheap-eats' ? 'Closed' : 'Not on';
+  return `${lead} at ${formatTime(at)}`;
+}
+
+/** "next starts" / "free again" / "opens", before a day and time. */
+export function nextText(category: Category) {
+  return category === 'free' ? 'free again' : category === 'cheap-eats' ? 'opens' : 'next starts';
+}
+
+export function formatDuration(min: number) {
+  if (min < 60) return `${Math.max(1, Math.round(min))} min`;
+  const h = Math.floor(min / 60);
+  const m = Math.round(min % 60);
+  return m === 0 ? `${h} h` : `${h} h ${m} min`;
+}
+
+const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+/** "Mon to Fri 4 to 7 PM" style summary of all windows. */
+export function describeWindows(windows: DealWindow[]) {
+  return windows
+    .map((w) => `${describeDays(w.days)} ${prettyHHMM(w.start)} to ${prettyHHMM(w.end)}`)
+    .join(' · ');
+}
+
+function describeDays(days: number[]) {
+  const s = [...days].sort();
+  if (s.length === 7) return 'Daily';
+  if (s.join() === '1,2,3,4,5') return 'Mon to Fri';
+  if (s.join() === '0,6') return 'Sat and Sun';
+  // Consecutive run?
+  const run = s.every((d, i) => i === 0 || d === s[i - 1] + 1);
+  if (run && s.length > 2) return `${DAY_NAMES[s[0]]} to ${DAY_NAMES[s[s.length - 1]]}`;
+  return s.map((d) => DAY_NAMES[d]).join(', ');
+}
+
+function prettyHHMM(hhmm: string) {
+  const m = toMin(hhmm) % (24 * 60);
+  const d = new Date(2000, 0, 1, Math.floor(m / 60), m % 60);
+  if (m === 0) return 'midnight';
+  return formatTime(d);
+}
+
+/** "$5", "$4.50", "Free", "PWYW" (pay-what-you-wish admission), or "" (no price). */
+export function formatPrice(item: DealItem) {
+  if (item.price === undefined) return item.kind === 'admission' ? 'PWYW' : '';
+  if (item.price === 0) return 'Free';
+  return Number.isInteger(item.price) ? `$${item.price}` : `$${item.price.toFixed(2)}`;
+}
+
+const NOUN: Record<DealKind, string> = {
+  cocktail: 'cocktail',
+  well: 'drinks',
+  beer: 'beer',
+  wine: 'wine',
+  combo: 'combo',
+  oysters: 'oysters',
+  food: 'food',
+  admission: 'entry',
+};
+
+/** Short pin label like "$5 beer", "🎟️ Free", "🎟️ PWYW" or "🍜 $6". */
+export function pinLabel(item: DealItem, category: Category = 'happy-hour') {
+  const p = formatPrice(item);
+  if (item.kind === 'admission' && (item.price ?? 0) === 0) return `${CATEGORY_EMOJI.free} ${p}`;
+  if (category === 'cheap-eats' && p) return `${CATEGORY_EMOJI['cheap-eats']} ${p}`;
+  if (p) return `${p} ${NOUN[item.kind]}`;
+  // No final price, e.g. "$2 off beer": show the label if it's short.
+  return item.label.length <= 14 ? item.label : 'Deal';
+}

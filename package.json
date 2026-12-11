@@ -4,24 +4,35 @@
   "main": "index.ts",
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
+    "@supabase/supabase-js": "^2.120.0",
     "expo": "~58.1.2",
+    "expo-apple-authentication": "~58.0.3",
+    "expo-linking": "~58.0.17",
     "expo-location": "~58.0.24",
     "expo-status-bar": "~58.0.6",
+    "expo-web-browser": "~58.1.0",
     "react": "19.3.0",
     "react-native": "0.88.2",
     "react-native-maps": "1.29.11",
     "react-native-safe-area-context": "~5.11.1"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
     "@types/react": "~19.3.0",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "zod": "^4.6.7"
   },
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "collect": "node --env-file=.env scripts/collect-deals.mjs",
+    "refresh": "node --env-file-if-exists=.env scripts/refresh-deals.mjs",
+    "test": "npm run test:scripts && npm run test:app",
+    "test:app": "node --experimental-strip-types --test src/lib/*.test.ts",
+    "test:scripts": "node --test \"scripts/**/*.test.mjs\""
   },
   "private": true
 }

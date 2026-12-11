@@ -1,0 +1,71 @@
+# Daily deal check. See docs/deal-refresh.md.
+#
+#   Every day (10:00 UTC = 5 or 6 AM in New York) and from the Actions tab:
+#     check every deal's source page, mix in app users' answers, upload the
+#     feed, and open/update a "Daily deal check" pull request with the results.
+#   When data/deals.json changes on main (e.g. you merged that pull request):
+#     just upload it, so the app sees it within minutes.
+#
+# All three secrets are optional. With none, it still checks the pages and
+# opens the pull request; it just can't read app answers, upload, or ask Claude.
+
+name: Daily deal check
+
+on:
+  schedule:
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [data/deals.json]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-deals
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Publish data/deals.json
+        if: github.event_name == 'push'
+        run: node scripts/refresh-deals.mjs --publish-only
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
+      - name: Check deals
+        if: github.event_name != 'push'
+        run: node scripts/refresh-deals.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
+      # Opens a pull request only if something in data/ changed. If one is
+      # already open, it is updated instead of opening another.
+      - name: Open or update the pull request
+        if: ${{ !cancelled() && github.event_name != 'push' && hashFiles('data/review/refresh-report.md') != '' }}
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/deal-refresh
+          delete-branch: true
+          add-paths: data/
+          commit-message: 'Daily deal check'
+          title: 'Daily deal check'
+          body-path: data/review/refresh-report.md

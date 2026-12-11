@@ -42,3 +42,6 @@ yarn-error.*
 
 # secrets
 .env
+
+# deal collector output (review before copying into data/deals.json)
+scripts/output/
