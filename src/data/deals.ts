@@ -32,9 +32,20 @@ export const AREA_LABEL: Record<Area, string> = {
  * beer, wine: by the glass/can/bottle
  * combo: beer + shot, or a drink + food bundle
  * oysters: price is per oyster
- * food: bar food
+ * food: bar food, or a cheap-eats dish
+ * admission: entry to a museum, garden, show or event (price 0 = free;
+ *   leave price out for pay-what-you-wish and say so in the label)
  */
-export type DealKind = 'cocktail' | 'well' | 'beer' | 'wine' | 'combo' | 'oysters' | 'food';
+export type DealKind = 'cocktail' | 'well' | 'beer' | 'wine' | 'combo' | 'oysters' | 'food' | 'admission';
+
+/**
+ * What kind of cheap thing a place is. Missing = 'happy-hour' (all places
+ * before Dec 2026 were happy hours).
+ *  happy-hour  time-limited drink/food deals
+ *  free        free or pay-what-you-wish entry windows (museum free nights etc.)
+ *  cheap-eats  a full meal for $10 or less, any time it's open (windows = opening hours)
+ */
+export type Category = 'happy-hour' | 'free' | 'cheap-eats';
 
 export type DealItem = {
   label: string;
@@ -56,6 +67,8 @@ export type DealWindow = {
 export type Place = {
   id: string;
   name: string;
+  /** Default 'happy-hour'. */
+  category?: Category;
   area: Area;
   address: string;
   latitude: number;
