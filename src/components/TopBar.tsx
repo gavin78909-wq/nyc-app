@@ -23,7 +23,7 @@ export function TopBar(p: Props) {
         <TextInput
           value={p.query}
           onChangeText={p.onQuery}
-          placeholder="Search bars, museums, food (margarita…)"
+          placeholder="Search bars, areas, drinks (margarita…)"
           placeholderTextColor="#70757A"
           style={styles.input}
           returnKeyType="search"

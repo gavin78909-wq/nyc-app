@@ -7,6 +7,7 @@ import {
   nextStart,
   categoryOf,
   formatPrice,
+  isOnMap,
   itemScore,
   matchesFilter,
   offText,
@@ -164,4 +165,34 @@ test('Super deal = beer under $5; $5 beer is Great', () => {
   assert.equal(tierFor({ label: 'Beer', kind: 'beer', price: 4.99 }), 'steal');
   assert.equal(tierFor({ label: 'Beer', kind: 'beer', price: 5 }), 'great');
   assert.equal(TIER_LABEL.steal, 'Super deal');
+});
+
+test('premise: only beer ≤ $5 and cocktails/wells ≤ $10 put a place on the map', () => {
+  const pricey = place('pricey', {
+    items: [
+      { label: 'Draft beer', kind: 'beer', price: 6 },
+      { label: 'Cocktail', kind: 'cocktail', price: 11 },
+      { label: 'Fries', kind: 'food', price: 4 },
+    ],
+  });
+  assert.equal(isOnMap(happyHour), true); // $5 beer
+  assert.equal(isOnMap(pricey), false);
+  assert.equal(isOnMap(place('well', { items: [{ label: 'Well', kind: 'well', price: 10 }] })), true);
+  assert.equal(isOnMap(place('allday', { category: 'all-day' })), true);
+  // Free nights and cheap eats stay in the data but are off the map.
+  assert.equal(isOnMap(freeMuseum), false);
+  assert.equal(isOnMap(cheapEats), false);
+});
+
+test("premise: the map's best item is the cheap drink, never food", () => {
+  const a = activeDeal(happyHour, fri(17), 'best', true);
+  assert.equal(a?.best.label, 'Draft beer');
+  assert.equal(a?.items.length, 2); // details still list the wings
+  assert.equal(activeDeal(happyHour, fri(17), 'cocktails', true), undefined);
+  assert.equal(activeDeal(happyHour, fri(17), 'beer', true)?.best.label, 'Draft beer');
+});
+
+test('all-day bars read as opening hours', () => {
+  assert.equal(untilText('all-day', fri(23)), 'Open until 11 PM');
+  assert.equal(offText('all-day', fri(9)), 'Closed at 9 AM');
 });

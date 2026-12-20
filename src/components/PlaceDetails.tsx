@@ -185,6 +185,7 @@ const SECTION_TITLE: Record<Category, string> = {
   'happy-hour': 'Best deals',
   free: "What's free",
   'cheap-eats': 'Cheapest eats',
+  'all-day': 'Cheap drinks, any time',
 };
 
 /** "Dec 10" */

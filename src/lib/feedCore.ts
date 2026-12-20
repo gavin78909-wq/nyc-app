@@ -13,7 +13,51 @@ const DAY_MS = 86400000;
 
 // Records (not arrays) so TypeScript errors if a new Area/kind/status is added
 // to src/data/deals.ts and not here.
-const AREAS: Record<Area, true> = { williamsburg: true, greenpoint: true, ues: true };
+const AREAS: Record<Area, true> = {
+  williamsburg: true,
+  greenpoint: true,
+  dumbo: true,
+  lic: true,
+  fidi: true,
+  'south-street-seaport': true,
+  tribeca: true,
+  chinatown: true,
+  'lower-east-side': true,
+  soho: true,
+  nolita: true,
+  noho: true,
+  'alphabet-city': true,
+  'east-village': true,
+  'greenwich-village': true,
+  'west-village': true,
+  meatpacking: true,
+  'union-square': true,
+  chelsea: true,
+  flatiron: true,
+  gramercy: true,
+  'kips-bay': true,
+  nomad: true,
+  'murray-hill': true,
+  koreatown: true,
+  'garment-district': true,
+  'penn-station': true,
+  'hudson-yards': true,
+  'grand-central': true,
+  'midtown-east': true,
+  midtown: true,
+  'times-square': true,
+  'theater-district': true,
+  'hells-kitchen': true,
+  'columbus-circle': true,
+  'upper-west-side': true,
+  ues: true,
+  'morningside-heights': true,
+  harlem: true,
+  'east-harlem': true,
+  'hamilton-heights': true,
+  'washington-heights': true,
+  inwood: true,
+};
 const KINDS: Record<DealKind, true> = {
   cocktail: true,
   well: true,
@@ -24,7 +68,7 @@ const KINDS: Record<DealKind, true> = {
   food: true,
   admission: true,
 };
-const CATEGORIES: Record<Category, true> = { 'happy-hour': true, free: true, 'cheap-eats': true };
+const CATEGORIES: Record<Category, true> = { 'happy-hour': true, free: true, 'cheap-eats': true, 'all-day': true };
 const STATUSES: Record<FreshnessStatus, true> = {
   ok: true,
   changed: true,
