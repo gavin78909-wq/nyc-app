@@ -17,13 +17,48 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   'happy-hour': 'Happy hour',
   free: 'Free',
   'cheap-eats': 'Cheap eats',
+  'all-day': 'Cheap all day',
 };
 
 export const CATEGORY_EMOJI: Record<Category, string> = {
   'happy-hour': '🍸',
   free: '🎟️',
   'cheap-eats': '🍜',
+  'all-day': '🍺',
 };
+
+// ─────────────────────────── The premise ───────────────────────────
+
+/**
+ * Gavin's rule (Dec 20 2026): the whole app is beer for $5 or less and
+ * cocktails for $10 or less. Only places with at least one of those are on
+ * the map, and pins/rankings only use those drinks. Other items (wine, food)
+ * still show on the details screen.
+ */
+export const MAX_BEER = 5;
+export const MAX_COCKTAIL = 10;
+
+/** Categories shown on the map. Free nights and cheap eats are kept in the
+ *  data but hidden; add them back here to show them again. */
+export const MAP_CATEGORIES: Category[] = ['happy-hour', 'all-day'];
+
+export function isCheapBeer(item: DealItem) {
+  return item.kind === 'beer' && item.price !== undefined && item.price <= MAX_BEER;
+}
+
+/** Cocktails and well/house mixed drinks count as cocktails. */
+export function isCheapCocktail(item: DealItem) {
+  return (
+    (item.kind === 'cocktail' || item.kind === 'well') && item.price !== undefined && item.price <= MAX_COCKTAIL
+  );
+}
+
+export const isCheapDrink = (item: DealItem) => isCheapBeer(item) || isCheapCocktail(item);
+
+/** Does this place belong on the map? */
+export function isOnMap(place: Pick<Place, 'category' | 'items'>) {
+  return MAP_CATEGORIES.includes(categoryOf(place)) && place.items.some(isCheapDrink);
+}
 
 /** "🍸 Happy hour" */
 export const categoryTag = (c: Category) => `${CATEGORY_EMOJI[c]} ${CATEGORY_LABEL[c]}`;
@@ -52,7 +87,7 @@ type Cutoff = { steal: number; great: number; good: number; strict: boolean };
 
 /**
  * Gavin's rule: a "Super deal" (tier 'steal') is beer UNDER $5 ($5 is Great), and cocktails under $8.
- * Gavin's rule: cocktails under $8 and beer under $5 are the best deals.
+ * The map only shows beer ≤ $5 and cocktails ≤ $10 (see MAX_BEER / MAX_COCKTAIL).
  * Change these numbers to re-rank everything.
  */
 const CUTOFFS: Record<DealKind, Cutoff> = {
@@ -110,16 +145,19 @@ export function itemScore(item: DealItem, category: Category = 'happy-hour'): nu
 
 export type Filter = 'best' | 'free' | 'cheap-eats' | 'cocktails' | 'beer' | 'wine' | 'food' | 'oysters';
 
+/** Chips on the map. Kept to the premise: cheap beer and cheap cocktails. */
 export const FILTERS: { key: Filter; label: string }[] = [
   { key: 'best', label: '🏆 Best deals' },
-  { key: 'free', label: '🎟️ Free' },
-  { key: 'cheap-eats', label: '🍜 Cheap eats' },
-  { key: 'cocktails', label: '🍸 Cocktails' },
-  { key: 'beer', label: '🍺 Beer' },
-  { key: 'wine', label: '🍷 Wine' },
-  { key: 'food', label: '🍔 Food' },
-  { key: 'oysters', label: '🦪 Oysters' },
+  { key: 'beer', label: `🍺 Beer $${MAX_BEER} or less` },
+  { key: 'cocktails', label: `🍸 Cocktails $${MAX_COCKTAIL} or less` },
 ];
+
+/** What the map chips match: only drinks under the caps. */
+export function matchesMapFilter(item: DealItem, filter: Filter) {
+  if (filter === 'beer') return isCheapBeer(item);
+  if (filter === 'cocktails') return isCheapCocktail(item);
+  return isCheapDrink(item);
+}
 
 /** Drink/food chips: which item kinds they match at a happy hour. */
 const HAPPY_HOUR_KINDS: Partial<Record<Filter, DealKind[]>> = {
@@ -150,7 +188,7 @@ export function matchesFilter(item: DealItem, filter: Filter, category: Category
       if (category === 'cheap-eats') return item.kind === 'food' || item.kind === 'combo';
       break;
   }
-  return category === 'happy-hour' && (HAPPY_HOUR_KINDS[filter]?.includes(item.kind) ?? false);
+  return (category === 'happy-hour' || category === 'all-day') && (HAPPY_HOUR_KINDS[filter]?.includes(item.kind) ?? false);
 }
 
 // ─────────────────────────── Time ───────────────────────────
@@ -211,7 +249,13 @@ export type ActiveDeal = {
  * Is this place on at `at` (happy hour running, free window open, or the
  * cheap-eats place open)? Returns details if so.
  */
-export function activeDeal(place: Place, at: Date, filter: Filter = 'best'): ActiveDeal | undefined {
+export function activeDeal(
+  place: Place,
+  at: Date,
+  filter: Filter = 'best',
+  /** true = the map's rule: only beer ≤ $5 / cocktails ≤ $10 count. */
+  premise = false,
+): ActiveDeal | undefined {
   let endsAt: Date | undefined;
   for (const w of place.windows) {
     const e = windowEnd(w, at);
@@ -224,7 +268,7 @@ export function activeDeal(place: Place, at: Date, filter: Filter = 'best'): Act
   const items = place.items
     .filter((i) => !i.days || i.days.includes(day))
     .sort((a, b) => itemScore(a, cat) - itemScore(b, cat));
-  const matching = items.filter((i) => matchesFilter(i, filter, cat));
+  const matching = items.filter((i) => (premise ? matchesMapFilter(i, filter) : matchesFilter(i, filter, cat)));
   if (matching.length === 0) return undefined;
 
   // On "Best deals" at a happy hour, drinks win ties over food: food counts
@@ -263,19 +307,25 @@ export function formatTime(d: Date) {
 
 /** "Happy hour until 7 PM" / "Free until 9 PM" / "Open until 10 PM". */
 export function untilText(category: Category, endsAt: Date) {
-  const lead = category === 'free' ? 'Free' : category === 'cheap-eats' ? 'Open' : 'Happy hour';
+  const lead =
+    category === 'free' ? 'Free' : category === 'cheap-eats' || category === 'all-day' ? 'Open' : 'Happy hour';
   return `${lead} until ${formatTime(endsAt)}`;
 }
 
 /** "Not on at 3 PM" / "Not free at 3 PM" / "Closed at 3 AM". */
 export function offText(category: Category, at: Date) {
-  const lead = category === 'free' ? 'Not free' : category === 'cheap-eats' ? 'Closed' : 'Not on';
+  const lead =
+    category === 'free' ? 'Not free' : category === 'cheap-eats' || category === 'all-day' ? 'Closed' : 'Not on';
   return `${lead} at ${formatTime(at)}`;
 }
 
 /** "next starts" / "free again" / "opens", before a day and time. */
 export function nextText(category: Category) {
-  return category === 'free' ? 'free again' : category === 'cheap-eats' ? 'opens' : 'next starts';
+  return category === 'free'
+    ? 'free again'
+    : category === 'cheap-eats' || category === 'all-day'
+      ? 'opens'
+      : 'next starts';
 }
 
 export function formatDuration(min: number) {

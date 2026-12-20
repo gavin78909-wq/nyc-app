@@ -19,7 +19,7 @@
 //
 // Run (from the nyc-app folder):
 //   GOOGLE_PLACES_API_KEY=... ANTHROPIC_API_KEY=... node scripts/collect-deals.mjs
-//   Options: --area williamsburg|greenpoint|ues   --limit 20   --dry-run (no Claude calls)
+//   Options: --area williamsburg|greenpoint|dumbo|lic|ues   --limit 20   --dry-run (no Claude calls)
 //
 // Cost guide: Places Text Search is billed per request (roughly 15 to 25
 // requests per full run). Claude is only called for pages that mention a
@@ -38,6 +38,14 @@ const AREAS = {
   greenpoint: {
     label: 'Greenpoint, Brooklyn',
     box: { low: { latitude: 40.7215, longitude: -73.962 }, high: { latitude: 40.7395, longitude: -73.936 } },
+  },
+  dumbo: {
+    label: 'DUMBO, Brooklyn',
+    box: { low: { latitude: 40.6995, longitude: -73.995 }, high: { latitude: 40.7065, longitude: -73.981 } },
+  },
+  lic: {
+    label: 'Long Island City, Queens',
+    box: { low: { latitude: 40.737, longitude: -73.962 }, high: { latitude: 40.756, longitude: -73.93 } },
   },
   ues: {
     label: 'Upper East Side, Manhattan',

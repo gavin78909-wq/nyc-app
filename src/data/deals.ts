@@ -18,13 +18,56 @@
 //   happy-hour.nyc area pages (each deal re-checked against the bar's own
 //   menu, Oct to Nov 2026), The Infatuation (June 2026), Time Out (2025).
 
-export type Area = 'williamsburg' | 'greenpoint' | 'ues';
-
-export const AREA_LABEL: Record<Area, string> = {
+/** Neighborhood keys. Manhattan ones match happy-hour.nyc's area pages. */
+export const AREA_LABEL = {
+  // Brooklyn and Queens
   williamsburg: 'Williamsburg',
   greenpoint: 'Greenpoint',
+  dumbo: 'DUMBO',
+  lic: 'Long Island City',
+  // Manhattan, south to north
+  fidi: 'Financial District',
+  'south-street-seaport': 'South Street Seaport',
+  tribeca: 'Tribeca',
+  chinatown: 'Chinatown',
+  'lower-east-side': 'Lower East Side',
+  soho: 'SoHo',
+  nolita: 'Nolita',
+  noho: 'NoHo',
+  'alphabet-city': 'Alphabet City',
+  'east-village': 'East Village',
+  'greenwich-village': 'Greenwich Village',
+  'west-village': 'West Village',
+  meatpacking: 'Meatpacking',
+  'union-square': 'Union Square',
+  chelsea: 'Chelsea',
+  flatiron: 'Flatiron',
+  gramercy: 'Gramercy',
+  'kips-bay': 'Kips Bay',
+  nomad: 'NoMad',
+  'murray-hill': 'Murray Hill',
+  koreatown: 'Koreatown',
+  'garment-district': 'Garment District',
+  'penn-station': 'Penn Station',
+  'hudson-yards': 'Hudson Yards',
+  'grand-central': 'Grand Central',
+  'midtown-east': 'Midtown East',
+  midtown: 'Midtown',
+  'times-square': 'Times Square',
+  'theater-district': 'Theater District',
+  'hells-kitchen': "Hell's Kitchen",
+  'columbus-circle': 'Columbus Circle',
+  'upper-west-side': 'Upper West Side',
   ues: 'Upper East Side',
-};
+  'morningside-heights': 'Morningside Heights',
+  harlem: 'Harlem',
+  'east-harlem': 'East Harlem',
+  'hamilton-heights': 'Hamilton Heights',
+  'washington-heights': 'Washington Heights',
+  inwood: 'Inwood',
+} as const;
+
+export type Area = keyof typeof AREA_LABEL;
 
 /**
  * cocktail: cocktails, martinis, margaritas, spritzes, frozen drinks
@@ -44,8 +87,10 @@ export type DealKind = 'cocktail' | 'well' | 'beer' | 'wine' | 'combo' | 'oyster
  *  happy-hour  time-limited drink/food deals
  *  free        free or pay-what-you-wish entry windows (museum free nights etc.)
  *  cheap-eats  a full meal for $10 or less, any time it's open (windows = opening hours)
+ *  all-day     a bar whose REGULAR prices hit the drink caps ($5 beer, $10
+ *              cocktails) whenever it's open (windows = opening hours)
  */
-export type Category = 'happy-hour' | 'free' | 'cheap-eats';
+export type Category = 'happy-hour' | 'free' | 'cheap-eats' | 'all-day';
 
 export type DealItem = {
   label: string;

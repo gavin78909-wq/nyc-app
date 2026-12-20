@@ -6,7 +6,7 @@ import { supabase } from './supabase';
 
 export type AskContextDeal = {
   name: string;
-  /** "Happy hour", "Free" (free or pay-what-you-wish entry) or "Cheap eats" (meals $10 or less). */
+  /** "Happy hour", "Free" (free or pay-what-you-wish entry) "Cheap eats" (meals $10 or less) or "Cheap all day" (bars with cheap regular prices). */
   category: string;
   area: string;
   address: string;

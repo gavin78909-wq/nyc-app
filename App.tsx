@@ -19,6 +19,7 @@ import {
   TIER_COLOR,
   TIER_LABEL,
   activeDeal,
+  isOnMap,
   CATEGORY_LABEL,
   categoryOf,
   describeWindows,
@@ -106,7 +107,8 @@ function MapScreen() {
 
   // ── Deals: bundled copy first, then the live feed (only ever newer) ──
   const feed = useDealsFeed();
-  const places = feed.places;
+  // The premise: only spots with beer ≤ $5 or cocktails ≤ $10 are on the map.
+  const places = useMemo(() => feed.places.filter(isOnMap), [feed.places]);
 
   // ── Filters ──
   const [filter, setFilter] = useState<Filter>('best');
@@ -170,7 +172,7 @@ function MapScreen() {
     const out: ActiveDeal[] = [];
     for (const p of places) {
       if (q && !matchesQuery(p, q)) continue;
-      const a = activeDeal(p, at, filter);
+      const a = activeDeal(p, at, filter, true);
       if (a) out.push(a);
     }
     return out;
@@ -193,7 +195,7 @@ function MapScreen() {
   // ── Selected spot ──
   const [selectedId, setSelectedId] = useState<string>();
   const selected = useMemo(() => places.find((p) => p.id === selectedId), [places, selectedId]);
-  const selectedActive = selected ? activeDeal(selected, at, 'best') : undefined;
+  const selectedActive = selected ? activeDeal(selected, at, 'best', true) : undefined;
 
   // A new feed dropped the place you had open (e.g. it's gone): close it.
   useEffect(() => {
@@ -268,7 +270,7 @@ function MapScreen() {
 
   const ask = async (question: string) => {
     const context: AskContextDeal[] = places.map((p) => {
-      const a = activeDeal(p, at, 'best');
+      const a = activeDeal(p, at, 'best', true);
       const t = me && inNYC(me) ? travelMinutes(me, p) : undefined;
       const next = a ? undefined : nextStart(p, at);
       return {
@@ -468,6 +470,7 @@ const CHECK_IN_CATEGORY: Record<Category, SpotCategory> = {
   'happy-hour': 'happy-hour',
   free: 'free-museum',
   'cheap-eats': 'cheap-eats',
+  'all-day': 'happy-hour',
 };
 
 function matchesQuery(p: Place, q: string) {

@@ -31,6 +31,7 @@ Run lint and typecheck before declaring any task done.
 
 ## Project rules
 
+- The premise: beer $5 or less and cocktails $10 or less (`MAX_BEER` / `MAX_COCKTAIL` in `src/lib/dealCore.ts`). Only places with one of those show on the map; free nights and cheap eats stay in the data but are hidden (`MAP_CATEGORIES`).
 - Every deal in `data/deals.json` and `src/data/spots.ts` must have a `sourceUrl` and `lastChecked` date. Keep spots free or under $15 per person. Edit deals in `data/deals.json` only; the refresh job (`scripts/refresh-deals.mjs`) may update `lastChecked` and `freshness` but must never change prices, hours or items.
 - Never put secret keys (Claude, Places) in the app. Only `EXPO_PUBLIC_SUPABASE_*` and the public `EXPO_PUBLIC_DEALS_FEED_URL` go in the app; the Claude key lives in Supabase secrets.
 - No background location, route recording or street coverage. Location is read only while the app is open (nearest deals, check-ins).
