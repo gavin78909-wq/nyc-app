@@ -75,7 +75,7 @@ export const TIER_LABEL: Record<Tier, string> = {
 };
 
 export const TIER_COLOR: Record<Tier, string> = {
-  steal: '#F58426', // Knicks orange
+  steal: '#FF8200', // Knicks orange
   great: '#006BB6', // blue
   good: '#5B9BD5', // light blue
   deal: '#80868B', // grey

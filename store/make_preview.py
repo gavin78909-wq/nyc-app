@@ -29,7 +29,7 @@ import argparse, json, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 886, 1920, 30
-NAVY, YELLOW = "0x006BB6", "0xF58426"
+NAVY, YELLOW = "0x006BB6", "0xFF8200"
 
 DEFAULT_CAPTIONS = [
     (0.3, 3.6, "CHEAP DRINKS NEAR YOU"),
