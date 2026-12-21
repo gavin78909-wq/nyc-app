@@ -4,7 +4,7 @@ What's set up in the repo, and the few steps only the Apple account owner can do
 
 ## In the repo
 
-- `app.json`: store name "Cheap Drinks NYC", new icon, linked to the Expo project
+- `app.json`: store name "Five Dollar Pint", new icon, linked to the Expo project
   (`extra.eas.projectId`, owner `gavinpobrien`), iPhone only (no iPad screenshots
   needed), and `usesNonExemptEncryption: false` so TestFlight doesn't ask about
   export compliance on every build.

@@ -1,7 +1,7 @@
 {
   "configVersion": 0,
   "apple": {
-    "copyright": "2026 Cheap Drinks NYC",
+    "copyright": "2026 Five Dollar Pint",
     "categories": ["FOOD_AND_DRINK", "TRAVEL"],
     "advisory": {
       "alcoholTobaccoOrDrugUseOrReferences": "FREQUENT_OR_INTENSE",
@@ -24,11 +24,11 @@
     },
     "info": {
       "en-US": {
-        "title": "Cheap Drinks NYC",
+        "title": "Five Dollar Pint",
         "subtitle": "$5 beers, $10 cocktails",
         "promoText": "Find beer for $5 or less and cocktails for $10 or less near you, right now, across Manhattan, Williamsburg, Greenpoint, DUMBO and Long Island City.",
-        "description": "Going out in New York doesn't have to cost a fortune. Cheap Drinks NYC puts every beer for $5 or less and every cocktail for $10 or less on one map, so you can see what's on near you right now.\n\n• A live map of cheap drinks and happy hours in Manhattan, Williamsburg, Greenpoint, DUMBO and Long Island City\n• See what's on right now, or pick a time later tonight\n• Best deals first, with \"Super deal\" picks for the cheapest pours\n• Walking, Citi Bike and subway times to each spot\n• Every deal links to its source and shows when it was last checked\n• Confirm a deal is still right in one tap to keep the map fresh for everyone\n• Check in to fill in your neighborhood map as you explore\n\nYour location is only used while the app is open, to sort deals by distance. It is never tracked in the background.\n\nPrices and hours can change. Always check with the bar, and please drink responsibly. For people 21 and older.",
-        "keywords": ["happy hour", "cheap drinks", "nyc", "bars", "beer", "cocktails", "brooklyn", "manhattan", "drink deals", "nightlife"],
+        "description": "Going out in New York doesn't have to cost a fortune. Five Dollar Pint puts every beer for $5 or less and every cocktail for $10 or less on one map, so you can see what's on near you right now.\n\n• A live map of cheap drinks and happy hours in Manhattan, Williamsburg, Greenpoint, DUMBO and Long Island City\n• See what's on right now, or pick a time later tonight\n• Best deals first, with \"Super deal\" picks for the cheapest pours\n• Walking, Citi Bike and subway times to each spot\n• Every deal links to its source and shows when it was last checked\n• Confirm a deal is still right in one tap to keep the map fresh for everyone\n• Check in to fill in your neighborhood map as you explore\n\nYour location is only used while the app is open, to sort deals by distance. It is never tracked in the background.\n\nPrices and hours can change. Always check with the bar, and please drink responsibly. For people 21 and older.",
+        "keywords": ["happy hour", "cheap drinks", "nyc", "new york", "bars", "beer", "cocktails", "brooklyn", "manhattan", "drink deals", "nightlife"],
         "releaseNotes": "First release.",
         "supportUrl": "REPLACE_WITH_PUBLIC_PAGE_URL",
         "privacyPolicyUrl": "REPLACE_WITH_PUBLIC_PAGE_URL"
@@ -43,7 +43,7 @@
       "email": "REPLACE",
       "phone": "REPLACE",
       "demoRequired": false,
-      "notes": "Cheap Drinks NYC shows bar deals (beer $5 or less, cocktails $10 or less) in New York City on a map. No sign-in is needed: every feature works without an account. The first screen asks the user to confirm they are 21 or older. Location is requested only while the app is in use, to sort deals by distance and to confirm check-ins; there is no background location. Deal data is researched from public sources, and each deal links to its source. The app does not sell alcohol or take payments."
+      "notes": "Five Dollar Pint shows bar deals (beer $5 or less, cocktails $10 or less) in New York City on a map. No sign-in is needed: every feature works without an account. The first screen asks the user to confirm they are 21 or older. Location is requested only while the app is in use, to sort deals by distance and to confirm check-ins; there is no background location. Deal data is researched from public sources, and each deal links to its source. The app does not sell alcohol or take payments."
     }
   }
 }
