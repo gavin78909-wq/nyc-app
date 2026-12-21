@@ -6,71 +6,61 @@ import os, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H = 1320, 2868
-NAVY, YELLOW, WHITE = (20, 40, 70), (255, 196, 0), (255, 255, 255)
-BEZEL, RADIUS = 24, 110
-PHONE_W = 1100            # outer width incl. bezel
-PHONE_TOP = 560
-MARGIN = 80
+BG, YELLOW, WHITE = (0x0B, 0x14, 0x24), (0xFF, 0xC4, 0x00), (255, 255, 255)
+BAND_TOP = int(H * 0.78)            # bottom ~22% accent band
+BEZEL, RADIUS, PHONE_W = 22, 120, 1060
+MARGIN = 70
+HERE = os.path.dirname(os.path.abspath(__file__))
 FONT_PATHS = [
-    "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
-    "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf",
-    "/usr/share/fonts/opentype/inter/Inter-Bold.otf",
+    os.path.join(HERE, "Anton-Regular.ttf"),
+    "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+    "/System/Library/Fonts/Supplemental/Impact.ttf",
+    os.path.join(HERE, "Oswald.ttf"),
+    "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
 ]
 
-# (headline, words to colour yellow)
 HEADLINES = {
-    1: ("Every $5 beer in NYC, on one map", ["$5", "beer"]),
-    2: ("See what's on right now", ["right", "now"]),
-    3: ("Tap a spot for the deal, hours and source", ["deal,", "hours", "source"]),
-    4: ("Plan for later tonight", ["later", "tonight"]),
-    5: ("Fill in your neighborhood map", ["neighborhood", "map"]),
+    2: ("WHAT'S ON", "RIGHT NOW"),
+    3: ("EVERY DEAL,", "ONE TAP AWAY"),
+    4: ("PLAN FOR", "LATER TONIGHT"),
+    5: ("LIGHT UP", "YOUR CITY"),
 }
+HERO_LINES = [("CHEAP BEERS", WHITE), ("& COCKTAILS", YELLOW), ("NEAR YOU", WHITE)]
+PILL_TEXT = "FREE \u00b7 NO ADS \u00b7 NO SIGN-UP"
+USED_FONT = [None]
 
 def load_font(size):
     for p in FONT_PATHS:
         if os.path.exists(p):
-            return ImageFont.truetype(p, size)
+            try:
+                f = ImageFont.truetype(p, size)
+            except Exception:
+                continue
+            if p.endswith("Oswald.ttf"):
+                try:
+                    f.set_variation_by_name("Bold")
+                except Exception:
+                    pass
+            USED_FONT[0] = p
+            return f
+    USED_FONT[0] = "PIL default"
     return ImageFont.load_default()
 
-def wrap(words, font, draw, maxw):
-    """Balanced wrap into <=2 lines; returns list of word-lists or None if it doesn't fit."""
-    space = draw.textlength(" ", font=font)
-    def width(ws):
-        return sum(draw.textlength(w, font=font) for w in ws) + space * (len(ws) - 1)
-    if width(words) <= maxw:
-        return [words]
-    best = None
-    for i in range(1, len(words)):
-        a, b = words[:i], words[i:]
-        wa, wb = width(a), width(b)
-        if max(wa, wb) <= maxw and (best is None or max(wa, wb) < best[0]):
-            best = (max(wa, wb), [a, b])
-    return best[1] if best else None
+def fit_size(texts, maxw, start, d):
+    size = start
+    while size > 20:
+        f = load_font(size)
+        if all(d.textlength(t, font=f) <= maxw for t in texts):
+            return size
+        size -= 2
+    return size
 
-def draw_headline(img, text, yellow):
-    d = ImageDraw.Draw(img)
-    words = text.split()
-    size = 124
-    while size > 60:
-        font = load_font(size)
-        lines = wrap(words, font, d, W - 2 * MARGIN)
-        if lines:
-            break
-        size -= 4
-    space = d.textlength(" ", font=font)
-    line_h = int(size * 1.15)
-    block_h = line_h * len(lines)
-    area_top, area_bot = 90, PHONE_TOP - 40
-    y = area_top + (area_bot - area_top - block_h) // 2
-    for ws in lines:
-        total = sum(d.textlength(w, font=font) for w in ws) + space * (len(ws) - 1)
-        x = (W - total) / 2
-        for w in ws:
-            col = YELLOW if w in yellow else WHITE
-            d.text((x, y), w, font=font, fill=col)
-            x += d.textlength(w, font=font) + space
-        y += line_h
+def draw_centered(d, text, font, y, fill):
+    bb = d.textbbox((0, 0), text, font=font)
+    x = (W - (bb[2] - bb[0])) / 2 - bb[0]
+    d.text((x, y - bb[1]), text, font=font, fill=fill)
+    return bb[3] - bb[1]
 
 def rounded_mask(size, radius, ss=4):
     w, h = size
@@ -78,34 +68,68 @@ def rounded_mask(size, radius, ss=4):
     ImageDraw.Draw(m).rounded_rectangle((0, 0, w * ss - 1, h * ss - 1), radius * ss, fill=255)
     return m.resize((w, h), Image.LANCZOS)
 
+def body_mask(size, radius, ss=4):
+    """Rounded top corners, square bottom (bottom is off-canvas)."""
+    w, h = size
+    m = Image.new("L", (w * ss, (h + radius) * ss), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, w * ss - 1, (h + radius) * ss - 1), radius * ss, fill=255)
+    return m.crop((0, 0, w * ss, h * ss)).resize((w, h), Image.LANCZOS)
+
 def compose(shot_path, n, out_path):
-    canvas = Image.new("RGB", (W, H), NAVY)
-    text, yellow = HEADLINES[n]
-    draw_headline(canvas, text, yellow)
+    canvas = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(canvas)
+    d.rectangle((0, BAND_TOP, W, H), fill=YELLOW)
+    maxw = W - 2 * MARGIN
+
+    if n == 1:
+        size = fit_size([t for t, _ in HERO_LINES], maxw, 330, d)
+        font = load_font(size)
+        ch = d.textbbox((0, 0), "H", font=font)[3] - d.textbbox((0, 0), "H", font=font)[1]
+        gap = int(size * 0.14)
+        y = 130
+        for t, col in HERO_LINES:
+            draw_centered(d, t, font, y, col)
+            y += ch + gap
+        # pill
+        pf = load_font(70)
+        tw = d.textlength(PILL_TEXT, font=pf)
+        pw_, ph_ = int(tw + 110), 130
+        px_, py_ = (W - pw_) // 2, y + 25
+        d.rounded_rectangle((px_, py_, px_ + pw_, py_ + ph_), ph_ // 2, outline=YELLOW, width=7)
+        pb = d.textbbox((0, 0), "H", font=pf)
+        draw_centered(d, PILL_TEXT, pf, py_ + (ph_ - (pb[3] - pb[1])) // 2, YELLOW)
+        phone_top = max(900, py_ + ph_ + 70)
+    else:
+        l1, l2 = HEADLINES[n]
+        size = fit_size([l1, l2], maxw, 340, d)
+        font = load_font(size)
+        ch = d.textbbox((0, 0), "H", font=font)[3] - d.textbbox((0, 0), "H", font=font)[1]
+        gap = int(size * 0.14)
+        y = 140
+        h1 = draw_centered(d, l1, font, y, WHITE)   # actual ink height incl. comma
+        draw_centered(d, l2, font, y + max(h1, ch) + int(size * 0.10), YELLOW)
+        phone_top = 640
 
     shot = Image.open(shot_path).convert("RGB")
     sw = PHONE_W - 2 * BEZEL
-    sh = round(shot.height * sw / shot.width)       # fit width
+    sh = round(shot.height * sw / shot.width)
     shot = shot.resize((sw, sh), Image.LANCZOS)
-    pw, ph = PHONE_W, sh + 2 * BEZEL
-    px, py = (W - pw) // 2, PHONE_TOP
+    pw, ph = PHONE_W, sh + BEZEL      # no bottom bezel: phone bleeds off the bottom edge
+    px = (W - pw) // 2
 
-    # drop shadow
-    pad = 120
-    sh_layer = Image.new("L", (pw + 2 * pad, ph + 2 * pad), 0)
-    sh_layer.paste(rounded_mask((pw, ph), RADIUS), (pad, pad))
-    sh_layer = sh_layer.filter(ImageFilter.GaussianBlur(40)).point(lambda v: int(v * 0.55))
-    canvas.paste(Image.new("RGB", sh_layer.size, (4, 10, 22)), (px - pad, py - pad + 30), sh_layer)
+    # subtle shadow (drawn on bg; band stays clean beneath phone edges)
+    pad = 100
+    lay = Image.new("L", (pw + 2 * pad, ph + 2 * pad), 0)
+    lay.paste(body_mask((pw, ph), RADIUS), (pad, pad))
+    lay = lay.filter(ImageFilter.GaussianBlur(36)).point(lambda v: int(v * 0.45))
+    canvas.paste(Image.new("RGB", lay.size, (2, 6, 14)), (px - pad, phone_top - pad + 20), lay)
 
-    # phone body (bezel) + screen
-    phone = Image.new("RGB", (pw, ph), (12, 14, 18))
-    ImageDraw.Draw(phone).rounded_rectangle((1, 1, pw - 2, ph - 2), RADIUS, outline=(58, 62, 72), width=3)
-    screen = shot.copy()
-    phone.paste(screen, (BEZEL, BEZEL), rounded_mask((sw, sh), RADIUS - BEZEL))
-    canvas.paste(phone, (px, py), rounded_mask((pw, ph), RADIUS))
+    phone = Image.new("RGB", (pw, ph), (14, 16, 20))
+    ImageDraw.Draw(phone).rounded_rectangle((1, 1, pw - 2, ph + RADIUS), RADIUS, outline=(60, 64, 74), width=3)
+    phone.paste(shot, (BEZEL, BEZEL), body_mask((sw, sh), RADIUS - BEZEL))
+    canvas.paste(phone, (px, phone_top), body_mask((pw, ph), RADIUS))
 
-    canvas = canvas.convert("RGB")
-    canvas.save(out_path, "PNG", icc_profile=None, optimize=True)
+    canvas.convert("RGB").save(out_path, "PNG", optimize=True)
 
 def main():
     if len(sys.argv) != 3:
@@ -119,7 +143,7 @@ def main():
             continue
         out = os.path.join(outdir, f"screen{n}.png")
         compose(src, n, out)
-        print("wrote", out)
+        print("wrote", out, "font:", USED_FONT[0])
 
 if __name__ == "__main__":
     main()
