@@ -1,24 +1,26 @@
 import { StatusBar } from 'expo-status-bar';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import MapView, { Marker, Polygon, PROVIDER_GOOGLE } from 'react-native-maps';
+import { Keyboard, Linking, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import MapView, { Marker, Polygon, PROVIDER_GOOGLE, Region } from 'react-native-maps';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Location from 'expo-location';
+import { useFonts } from 'expo-font';
+import Svg, { Defs, LinearGradient, Rect, Stop as GradientStop } from 'react-native-svg';
 import type { Session } from '@supabase/supabase-js';
 
 import { CHECK_IN_RADIUS_M, DEALS_REGION, USE_GOOGLE_MAPS_ON_IOS } from './src/config';
 import { AREA_LABEL, Category, Place } from './src/data/deals';
-import { Category as SpotCategory, SPOTS, isFresh } from './src/data/spots';
+import type { Category as SpotCategory } from './src/data/spots';
 import { CheckIn, loadCheckIns, saveCheckIns } from './src/lib/checkins';
 import { LatLng, distanceMeters } from './src/lib/geo';
-import { Level, fillColor, levelFor, strokeColor, strokeWidth } from './src/lib/levels';
+import { LEVEL_FILL, LEVEL_LABEL, LEVEL_STROKE, Level, levelFor } from './src/lib/levels';
+import { nearView, pricePins } from './src/lib/pinLayout';
 import { Neighborhood, findNeighborhood, loadNeighborhoods } from './src/lib/neighborhoods';
 import {
   ActiveDeal,
   Filter,
-  TIER_COLOR,
-  TIER_LABEL,
   activeDeal,
+  bestDrinkOn,
   isOnMap,
   CATEGORY_LABEL,
   categoryOf,
@@ -26,6 +28,9 @@ import {
   formatPrice,
   formatTime,
   itemScore,
+  itemsNamed,
+  tierFor,
+  matchesMapFilter,
   nextStart,
   pinLabel,
   travelMinutes,
@@ -44,15 +49,21 @@ import { useDealsFeed } from './src/lib/useDealsFeed';
 import { formatUpdatedAgo } from './src/lib/feedCore';
 import { TopBar } from './src/components/TopBar';
 import { TimePicker } from './src/components/TimePicker';
-import { BottomSheet } from './src/components/BottomSheet';
-import { DealList, Row } from './src/components/DealList';
-import { PlaceDetails } from './src/components/PlaceDetails';
+import { BottomSheet, Stop } from './src/components/BottomSheet';
+import { DealList, LaterRow, Row } from './src/components/DealList';
+import { ACTIONS_H, ACTIONS_MESSAGE_H, PlaceActions, PlaceDetails, PlaceHeader } from './src/components/PlaceDetails';
+import { MyMap, MyMapHeader } from './src/components/MyMap';
+import { Icon, IconName } from './src/components/Icon';
+import { TONE } from './src/components/PriceTag';
 import { AccountSheet } from './src/components/AccountSheet';
 import { AskAI } from './src/components/AskAI';
 import { AgeGate } from './src/components/AgeGate';
-import { ProgressHeader } from './src/components/ProgressHeader';
+import { C, F, FONT_FILES, floating } from './src/theme';
 
 export default function App() {
+  const [fontsLoaded, fontError] = useFonts(FONT_FILES);
+  // Same blue as the icon and the 21+ screen while the fonts load (a moment).
+  if (!fontsLoaded && !fontError) return <View style={{ flex: 1, backgroundColor: C.blue }} />;
   return (
     <SafeAreaProvider>
       <MapScreen />
@@ -60,6 +71,8 @@ export default function App() {
     </SafeAreaProvider>
   );
 }
+
+const APPLE_MAPS = Platform.OS === 'ios' && !USE_GOOGLE_MAPS_ON_IOS;
 
 const TIER_RANK = { steal: 0, great: 1, good: 2, deal: 3 } as const;
 
@@ -69,27 +82,28 @@ const inNYC = (p: LatLng) => distanceMeters(p, { latitude: 40.73, longitude: -73
 function MapScreen() {
   const insets = useSafeAreaInsets();
   const mapRef = useRef<MapView>(null);
+  const { width: screenW, height: screenH } = useWindowDimensions();
 
   // ── Where you are (read while the app is open; never in the background) ──
   const [me, setMe] = useState<LatLng>();
-  const [locNote, setLocNote] = useState<string>();
+  const [locNote, setLocNote] = useState<{ text: string; settings?: boolean }>();
 
   const locate = useCallback(async (recenter: boolean) => {
     try {
       const { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== 'granted') {
-        setLocNote('Turn on location to sort deals by distance.');
+        setLocNote({ text: 'Turn on location to see the closest deals', settings: true });
         return;
       }
       const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
       const p = { latitude: pos.coords.latitude, longitude: pos.coords.longitude };
       setMe(p);
-      setLocNote(inNYC(p) ? undefined : "You're outside NYC, so travel times are from far away.");
+      setLocNote(inNYC(p) ? undefined : { text: "You're outside NYC, so travel times are long" });
       if (recenter && inNYC(p)) {
         mapRef.current?.animateToRegion({ ...p, latitudeDelta: 0.03, longitudeDelta: 0.03 }, 600);
       }
     } catch {
-      setLocNote("Couldn't get your location.");
+      setLocNote({ text: "Couldn't get your location" });
     }
   }, []);
 
@@ -151,13 +165,15 @@ function MapScreen() {
 
   // ── Neighborhood layer (from the starter app) ──
   const [showHoods, setShowHoods] = useState(false);
+  const [hoodsFailed, setHoodsFailed] = useState(false);
   const [neighborhoods, setNeighborhoods] = useState<Neighborhood[]>([]);
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
-  const [checkInMsg, setCheckInMsg] = useState<string>();
+  // Kept with the bar it's about, in case you've opened another one by then.
+  const [checkInMsg, setCheckInMsg] = useState<{ id: string; text: string }>();
 
   useEffect(() => {
     loadCheckIns().then(setCheckIns);
-    loadNeighborhoods().then(setNeighborhoods).catch(() => {});
+    loadNeighborhoods().then(setNeighborhoods).catch(() => setHoodsFailed(true));
   }, []);
 
   const levels = useMemo(() => {
@@ -173,20 +189,53 @@ function MapScreen() {
     const q = query.trim().toLowerCase();
     const out: ActiveDeal[] = [];
     for (const p of places) {
-      if (q && !matchesQuery(p, q)) continue;
       const a = activeDeal(p, at, filter, true);
-      if (a) out.push(a);
+      if (!a) continue;
+      if (!q || matchesPlace(p, q)) {
+        out.push(a);
+        continue;
+      }
+      // The search names a drink: show that drink and its price.
+      const best = itemsNamed(a.items, q).find((i) => filter === 'best' || matchesMapFilter(i, filter));
+      if (best) out.push({ ...a, best, tier: tierFor(best, categoryOf(p)) });
     }
     return out;
   }, [places, at, filter, query]);
 
+  const countAt = (d: Date) => places.filter((p) => activeDeal(p, d, filter, true)).length;
+
   // Spots with no deal on at this time still get a small grey dot, so areas
-  // never look empty late at night. Tap one to see when its deals run.
+  // never look empty late at night. The list shows which ones start next.
   const idle = useMemo(() => {
     const on = new Set(actives.map((x) => x.place.id));
     const q = query.trim().toLowerCase();
-    return places.filter((p) => !on.has(p.id) && (!q || matchesQuery(p, q)));
-  }, [places, actives, query]);
+    return places.filter(
+      (p) => !on.has(p.id) && p.items.some((i) => matchesMapFilter(i, filter)) && (!q || matchesQuery(p, q)),
+    );
+  }, [places, actives, query, filter]);
+
+  const later = useMemo(() => {
+    const out: LaterRow[] = [];
+    const q = query.trim().toLowerCase();
+    for (const place of idle) {
+      const startsAt = nextStart(place, at);
+      const day = startsAt?.getDay();
+      const named =
+        q && !matchesPlace(place, q)
+          ? itemsNamed(
+              place.items.filter((i) => !i.days || (day !== undefined && i.days.includes(day))),
+              q,
+            ).find((i) => filter === 'best' || matchesMapFilter(i, filter))
+          : undefined;
+      const best = startsAt && (named ?? bestDrinkOn(place, startsAt, filter));
+      if (!startsAt || !best) continue;
+      const t = me ? travelMinutes(me, place) : undefined;
+      out.push({ place, best, startsAt, transitMin: t?.transit, walkMin: t?.walk });
+    }
+    return out
+      .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime() || (a.transitMin ?? 0) - (b.transitMin ?? 0))
+      .slice(0, 40);
+  }, [idle, at, filter, me, query]);
 
   const rows: Row[] = useMemo(() => {
     const list = actives.map((a) => {
@@ -213,22 +262,42 @@ function MapScreen() {
   }, [places, selectedId]);
 
   const select = (place: Place) => {
+    Keyboard.dismiss();
     setCheckInMsg(undefined);
     setSelectedId(place.id);
+    // Put the pin in the middle of the strip of map between the chips and the sheet.
+    const longitudeDelta = 0.015;
+    const latitudeDelta = longitudeDelta * Math.cos((place.latitude * Math.PI) / 180) * (screenH / screenW);
+    const pinY = (insets.top + CHIPS_BOTTOM + screenH - placeSheetHeight(screenH)) / 2 + 14;
     mapRef.current?.animateToRegion(
-      { latitude: place.latitude - 0.004, longitude: place.longitude, latitudeDelta: 0.015, longitudeDelta: 0.015 },
+      {
+        latitude: place.latitude - (0.5 - pinY / screenH) * latitudeDelta,
+        longitude: place.longitude,
+        latitudeDelta,
+        longitudeDelta,
+      },
       400,
     );
   };
+
+  // ── Pins: a price where there's room, a dot where there isn't ──
+  const [region, setRegion] = useState<Region>(DEALS_REGION);
+  // Rounded, so panning (which wobbles the zoom a hair) doesn't reshuffle pins.
+  const zoomStep = Math.round(Math.log2(screenH / region.latitudeDelta) * 5);
+  const priced = useMemo(
+    () => pricePins(rows.map((r) => r.place), 2 ** (zoomStep / 5)),
+    [rows, zoomStep],
+  );
 
   // Custom pins need to redraw once after the list changes, then freeze
   // (keeps the map smooth).
   const [pinsLive, setPinsLive] = useState(true);
   useEffect(() => {
+    if (APPLE_MAPS) return; // Apple Maps redraws pins by itself
     setPinsLive(true);
     const t = setTimeout(() => setPinsLive(false), 800);
     return () => clearTimeout(t);
-  }, [actives, selectedId]);
+  }, [priced, region, selectedId, showHoods]);
 
   // ── Actions ──
   const verify = async (place: Place, answer: 'yes' | 'no', reason?: WrongReason, details?: string) => {
@@ -240,21 +309,22 @@ function MapScreen() {
   };
 
   const checkIn = async (place: Place) => {
-    setCheckInMsg(undefined);
+    const say = (text: string) => setCheckInMsg({ id: place.id, text });
+    say('Checking where you are…');
     try {
       const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') return setCheckInMsg('Location permission is needed to check in.');
+      if (status !== 'granted') return say('Location permission is needed to check in.');
       const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
       const meters = distanceMeters(pos.coords, place);
       // Dev builds skip the distance check so you can test from home.
       if (meters > CHECK_IN_RADIUS_M && !__DEV__) {
-        return setCheckInMsg(`You're about ${Math.round(meters)} m away. Get within ${CHECK_IN_RADIUS_M} m to check in.`);
+        return say(`You're about ${Math.round(meters)} m away. Get within ${CHECK_IN_RADIUS_M} m to check in.`);
       }
       const hood = findNeighborhood(place, neighborhoods);
-      if (!hood) return setCheckInMsg('Still loading neighborhoods. Try again in a moment.');
+      if (!hood) return say('Still loading neighborhoods. Try again in a moment.');
       const today = new Date().toDateString();
       if (checkIns.some((c) => c.spotId === place.id && new Date(c.at).toDateString() === today)) {
-        return setCheckInMsg('Already checked in here today.');
+        return say('Already checked in here today.');
       }
       const best = activeDeal(place, new Date(), 'best')?.best;
       const next: CheckIn[] = [
@@ -270,11 +340,11 @@ function MapScreen() {
       setCheckIns(next);
       await saveCheckIns(next);
       const lvl = levelFor(next.filter((c) => c.neighborhoodCode === hood.code));
-      setCheckInMsg(
-        `Checked in! ${hood.name} is now ${lvl}.` + (meters > CHECK_IN_RADIUS_M ? ' (Test mode: distance skipped.)' : ''),
+      say(
+        `Checked in. ${hood.name} is now ${LEVEL_LABEL[lvl]} on your map.` + (meters > CHECK_IN_RADIUS_M ? ' (Test mode: distance skipped.)' : ''),
       );
     } catch (e) {
-      setCheckInMsg(`Couldn't check in: ${e instanceof Error ? e.message : e}`);
+      say(`Couldn't check in: ${e instanceof Error ? e.message : e}`);
     }
   };
 
@@ -309,15 +379,33 @@ function MapScreen() {
   };
 
   const askBlocked = !accountsEnabled
-    ? 'Ask AI turns on once accounts are set up (Supabase + your Claude key). Your credits are already counting on this phone.'
+    ? 'Ask AI needs an account, which is coming in a later update.'
     : needsSignIn
       ? 'Sign in with Apple or Google to use your credits on Ask AI.'
       : credits !== undefined && credits < 1
         ? 'You are out of credits. Confirm a deal or two to earn more.'
         : undefined;
 
-  const peek = selected ? 250 : 130;
-  const atLabel = when ? `at ${formatTime(at)}` : 'right now';
+  // ── The sheet: a bar's profile, your map, or the list of deals ──
+  const mode = selected ? 'place' : showHoods ? 'mymap' : 'list';
+  const peek = (mode === 'place' ? 168 : mode === 'mymap' ? 128 : 154) + insets.bottom;
+  const half = Math.round(mode === 'place' ? placeSheetHeight(screenH) : screenH * 0.46);
+  // Where the list was left, so closing a bar puts you back there.
+  const listStop = useRef<Stop>('peek');
+  const [moves, setMoves] = useState(0);
+  const moveSheet = () => setMoves((n) => n + 1);
+  const goTo = {
+    key: `${mode}:${selectedId ?? ''}:${moves}`,
+    stop: mode === 'list' ? listStop.current : ('half' as const),
+  };
+  const atWords = when ? `at ${formatTime(at)}` : 'now';
+  const checkInText = checkInMsg?.id === selectedId ? checkInMsg?.text : undefined;
+  const title =
+    rows.length === 0
+      ? query
+        ? `No matches on ${atWords}`
+        : `Nothing on ${atWords}`
+      : `${rows.length} ${rows.length === 1 ? 'bar' : 'bars'} with a deal ${atWords}`;
 
   return (
     <View style={styles.container}>
@@ -325,6 +413,9 @@ function MapScreen() {
         ref={mapRef}
         style={StyleSheet.absoluteFill}
         initialRegion={DEALS_REGION}
+        onRegionChangeComplete={setRegion}
+        // Apple Maps' quieter colors, so the prices stand out.
+        mapType={APPLE_MAPS ? 'mutedStandard' : 'standard'}
         provider={USE_GOOGLE_MAPS_ON_IOS ? PROVIDER_GOOGLE : undefined}
         showsUserLocation
         showsPointsOfInterests={false}
@@ -337,137 +428,196 @@ function MapScreen() {
           neighborhoods.map((n) => (
             <NeighborhoodShape key={n.code} neighborhood={n} level={levels.get(n.code) ?? 'unvisited'} />
           ))}
-        {showHoods &&
-          SPOTS.filter((s) => isFresh(s)).map((s) => (
-            <Marker key={s.id} coordinate={s} title={s.name} description={`${s.deal} · ${s.when}`} pinColor="#9334E6" />
-          ))}
+        {!showHoods &&
+          idle.map((p) =>
+            p.id === selectedId || !nearView(p, region) ? null : (
+              <Marker
+                key={`idle-${p.id}`}
+                coordinate={p}
+                anchor={CENTER}
+                tracksViewChanges={false}
+                zIndex={1}
+                onPress={() => select(p)}
+              >
+                <Dot color={C.white} ring={C.off} size={9} />
+              </Marker>
+            ),
+          )}
 
-        {idle.map((p) =>
-          p.id === selectedId ? null : (
-            <Marker
-              key={`idle-${p.id}`}
-              coordinate={p}
-              tracksViewChanges={false}
-              zIndex={1}
-              onPress={() => select(p)}
-            >
-              <View style={styles.idleDot} />
-            </Marker>
-          ),
-        )}
-
-        {actives.map((a) => (
-          <Marker
-            key={a.place.id}
-            coordinate={a.place}
-            anchor={{ x: 0.5, y: 1 }}
-            tracksViewChanges={pinsLive}
-            zIndex={a.place.id === selectedId ? 1000 : 10 - TIER_RANK[a.tier]}
-            onPress={() => select(a.place)}
-          >
-            <DealPin label={pinLabel(a.best, categoryOf(a.place))} color={TIER_COLOR[a.tier]} selected={a.place.id === selectedId} />
-          </Marker>
-        ))}
-        {selected && !actives.some((a) => a.place.id === selected.id) && (
-          <Marker key={`off-${selected.id}`} coordinate={selected} anchor={{ x: 0.5, y: 1 }} tracksViewChanges={pinsLive}>
-            <DealPin label="Not on now" color="#80868B" selected />
+        {!showHoods &&
+          actives.map((a) => {
+            if (a.place.id === selectedId || !nearView(a.place, region)) return null;
+            const isPriced = priced.has(a.place.id);
+            const tone = TONE[a.tier === 'steal' ? 'super' : 'on'];
+            return (
+              <Marker
+                // A new key when it switches between dot and price, so the map redraws it.
+                key={`${isPriced ? 'price' : 'dot'}-${a.place.id}`}
+                coordinate={a.place}
+                anchor={isPriced ? BOTTOM : CENTER}
+                centerOffset={isPriced ? PIN_UP : undefined}
+                tracksViewChanges={pinsLive}
+                zIndex={isPriced ? 20 - TIER_RANK[a.tier] : 5}
+                onPress={() => select(a.place)}
+              >
+                {isPriced ? (
+                  <PricePin label={formatPrice(a.best)} bg={tone.bg} fg={tone.fg} />
+                ) : (
+                  <Dot color={tone.bg} ring={C.white} size={12} />
+                )}
+              </Marker>
+            );
+          })}
+        {selected && (
+          <Marker key={`picked-${selected.id}`} coordinate={selected} anchor={BOTTOM} centerOffset={BIG_PIN_UP} tracksViewChanges={pinsLive} zIndex={1000}>
+            <PricePin label={selectedActive ? pinLabel(selectedActive.best) : 'Not on now'} bg={C.ink} fg={C.white} big />
           </Marker>
         )}
       </MapView>
+
+      {/* Quiets the pins behind the status bar and search field. */}
+      <Svg style={styles.fade} width={screenW} height={insets.top + 90} pointerEvents="none">
+        <Defs>
+          <LinearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+            <GradientStop offset="0.55" stopColor="#FFFFFF" stopOpacity="0.92" />
+            <GradientStop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+          </LinearGradient>
+        </Defs>
+        <Rect width={screenW} height={insets.top + 90} fill="url(#fade)" />
+      </Svg>
 
       <SafeAreaView style={styles.top} edges={['top']} pointerEvents="box-none">
         <TopBar
           query={query}
           onQuery={setQuery}
+          onFocus={() => {
+            // Results show above the keyboard while you type.
+            setSelectedId(undefined);
+            setShowHoods(false);
+            listStop.current = 'full';
+            moveSheet();
+          }}
+          onSubmit={() => {
+            Keyboard.dismiss();
+            listStop.current = 'half';
+            moveSheet();
+          }}
           when={when}
           onPressWhen={() => setShowTime(true)}
           filter={filter}
           onFilter={setFilter}
           credits={credits}
-          signedIn={signedIn}
           onPressAccount={() => setShowAccount(true)}
           showAccount={accountsEnabled}
+          showChips={mode !== 'mymap'}
         />
-        {showHoods && neighborhoods.length > 0 && (
-          <ProgressHeader
-            neighborhoods={neighborhoods}
-            levels={levels}
-            outings={checkIns.length}
-            spent={checkIns.reduce((s, c) => s + c.pricePaid, 0)}
-          />
+        {locNote && (
+          <View style={styles.locNote}>
+            <Text
+              style={[styles.locText, locNote.settings && { color: C.blue }]}
+              onPress={locNote.settings ? () => Linking.openSettings() : undefined}
+              accessibilityRole={locNote.settings ? 'button' : undefined}
+            >
+              {locNote.text}
+            </Text>
+            <Pressable onPress={() => setLocNote(undefined)} hitSlop={10} accessibilityLabel="Dismiss">
+              <Icon name="close" size={15} color={C.muted} />
+            </Pressable>
+          </View>
         )}
-        {locNote && <Text style={styles.locNote}>{locNote}</Text>}
       </SafeAreaView>
 
-      {/* Floating buttons above the sheet */}
-      <View style={[styles.fabs, { bottom: peek + insets.bottom + 12 }]} pointerEvents="box-none">
-        <Pressable style={styles.fabSmall} onPress={() => setShowHoods((v) => !v)}>
-          <Text style={styles.fabIcon}>{showHoods ? '🗺️' : '🧩'}</Text>
-        </Pressable>
-        <Pressable style={styles.fabSmall} onPress={() => locate(true)}>
-          <Text style={styles.fabIcon}>◎</Text>
-        </Pressable>
-        {/* Ask AI needs accounts (Supabase + the Claude key on the server); hidden until then. */}
-        {accountsEnabled && (
-          <Pressable style={styles.fabAsk} onPress={() => setShowAsk(true)}>
-            <Text style={styles.fabAskText}>✨ Ask AI</Text>
-          </Pressable>
-        )}
-      </View>
-
       <BottomSheet
-        peekHeight={peek}
-        bottomInset={insets.bottom}
-        openSignal={selectedId}
+        peek={peek}
+        half={half}
+        topGap={insets.top + CHIPS_BOTTOM + 6}
+        goTo={goTo}
+        onStop={(s) => {
+          if (mode === 'list') listStop.current = s;
+        }}
+        floating={
+          <>
+            {mode === 'list' && <MapButton icon="map" label="My map" onPress={() => setShowHoods(true)} />}
+            <View style={{ flex: 1 }} />
+            {/* Ask AI needs accounts (Supabase + the Claude key on the server); hidden until then. */}
+            {accountsEnabled && mode === 'list' && (
+              <MapButton icon="chat" label="Ask" onPress={() => setShowAsk(true)} />
+            )}
+            <MapButton icon="locate" name="Go to my location" onPress={() => locate(true)} />
+          </>
+        }
         header={
-          selected ? null : (
-            <View style={styles.sheetHeader}>
-              <Text style={styles.sheetTitle}>
-                {rows.length} {rows.length === 1 ? 'deal' : 'deals'} {atLabel}
-              </Text>
-              <Text style={styles.sheetSub}>
-                {rows[0]
-                  ? `Best: ${rows[0].best.label} ${formatPrice(rows[0].best)} at ${rows[0].place.name} (${TIER_LABEL[rows[0].tier]})`
-                  : 'Try another time or filter'}
-              </Text>
-            </View>
+          selected ? (
+            <PlaceHeader place={selected} onClose={() => setSelectedId(undefined)} />
+          ) : showHoods ? (
+            <MyMapHeader onClose={() => setShowHoods(false)} />
+          ) : (
+            <Text style={styles.sheetTitle} accessibilityRole="header">
+              {title}
+            </Text>
+          )
+        }
+        footerHeight={selected ? ACTIONS_H + (checkInText ? ACTIONS_MESSAGE_H : 0) + insets.bottom : 0}
+        footer={
+          selected && (
+            <PlaceActions
+              place={selected}
+              travel={me ? travelMinutes(me, selected) : undefined}
+              onCheckIn={() => checkIn(selected)}
+              message={checkInText}
+            />
           )
         }
       >
-        {selected ? (
-          <PlaceDetails
-            place={selected}
-            active={selectedActive}
-            at={at}
-            travel={me ? travelMinutes(me, selected) : undefined}
-            stats={stats.get(selected.id)}
-            alreadyVerified={verified.has(selected.id)}
-            needsSignIn={needsSignIn}
-            onSignIn={() => setShowAccount(true)}
-            onVerify={(a, r, d) => verify(selected, a, r, d)}
-            onCheckIn={() => checkIn(selected)}
-            checkInMessage={checkInMsg}
-            onClose={() => setSelectedId(undefined)}
-          />
-        ) : (
-          <DealList
-            rows={rows}
-            now={now}
-            updatedLine={`Deals updated ${formatUpdatedAgo(feed.updatedAt, now)}`}
-            refreshing={feed.refreshing}
-            onRefresh={feed.canRefresh ? feed.refresh : undefined}
-            onSelect={(r) => select(r.place)}
-            empty={
-              query
-                ? `No deals matching "${query}" ${atLabel}.`
-                : `Nothing on ${atLabel}. Tap the time chip to pick another time.`
-            }
-          />
+        {(scroll) => (
+          <>
+            {/* Hidden, not removed, so it keeps its place while you look at a bar. */}
+            <View style={{ flex: 1, display: mode === 'list' ? 'flex' : 'none' }}>
+              <DealList
+                rows={rows}
+                later={later}
+                at={at}
+                now={now}
+                updatedLine={`Prices updated ${formatUpdatedAgo(feed.updatedAt, now)}`}
+                refreshing={feed.refreshing}
+                onRefresh={feed.canRefresh ? feed.refresh : undefined}
+                onSelect={select}
+                empty={query ? `Nothing here matches "${query}". Try a bar, a neighborhood or a drink.` : 'No bars to show.'}
+                scroll={scroll}
+              />
+            </View>
+            {selected ? (
+              <PlaceDetails
+                key={selected.id}
+                place={selected}
+                active={selectedActive}
+                at={at}
+                travel={me ? travelMinutes(me, selected) : undefined}
+                stats={stats.get(selected.id)}
+                alreadyVerified={verified.has(selected.id)}
+                needsSignIn={needsSignIn}
+                onSignIn={() => setShowAccount(true)}
+                onVerify={(a, r, d) => verify(selected, a, r, d)}
+                scroll={scroll}
+              />
+            ) : showHoods ? (
+              <MyMap
+                neighborhoods={neighborhoods}
+                checkIns={checkIns}
+                failed={hoodsFailed}
+                onPick={(n) => {
+                  moveSheet(); // down to half, so the map shows
+                  mapRef.current?.animateToRegion(regionOf(n), 500);
+                }}
+                scroll={scroll}
+              />
+            ) : null}
+          </>
         )}
       </BottomSheet>
 
       {showTime && (
-        <TimePicker visible value={when} onChange={setWhen} onClose={() => setShowTime(false)} />
+        <TimePicker visible value={when} onChange={setWhen} onClose={() => setShowTime(false)} countAt={countAt} />
       )}
       <AccountSheet
         visible={showAccount}
@@ -501,25 +651,80 @@ const CHECK_IN_CATEGORY: Record<Category, SpotCategory> = {
   'all-day': 'happy-hour',
 };
 
-function matchesQuery(p: Place, q: string) {
+/** The search names the bar itself, its neighborhood, or "happy hour". */
+function matchesPlace(p: Place, q: string) {
   return (
     p.name.toLowerCase().includes(q) ||
     AREA_LABEL[p.area].toLowerCase().includes(q) ||
-    CATEGORY_LABEL[categoryOf(p)].toLowerCase().includes(q) ||
-    p.items.some((i) => i.label.toLowerCase().includes(q) || i.kind.includes(q))
+    CATEGORY_LABEL[categoryOf(p)].toLowerCase().includes(q)
   );
 }
 
-/** Price bubble pin, like "$5 beer". */
-function DealPin({ label, color, selected }: { label: string; color: string; selected: boolean }) {
+const matchesQuery = (p: Place, q: string) => matchesPlace(p, q) || itemsNamed(p.items, q).length > 0;
+
+/** Where the search field and chips end, below the status bar. */
+const CHIPS_BOTTOM = 114;
+
+/** A bar's profile opens tall enough for its prices, and leaves its pin showing. */
+const placeSheetHeight = (screenH: number) => Math.round(Math.max(screenH * 0.56, Math.min(460, screenH - 270)));
+
+const CENTER = { x: 0.5, y: 0.5 };
+const BOTTOM = { x: 0.5, y: 1 };
+// Apple Maps ignores `anchor`: it centers the pin, so lift it by half its height.
+const PIN_UP = { x: 0, y: -14 };
+const BIG_PIN_UP = { x: 0, y: -18 };
+
+/** "$4", or "$4 beer" on the bar you picked. */
+function PricePin({ label, bg, fg, big }: { label: string; bg: string; fg: string; big?: boolean }) {
   return (
-    <View style={{ alignItems: 'center' }}>
-      <View style={[styles.pin, { backgroundColor: color }, selected && styles.pinSelected]}>
-        <Text style={[styles.pinText, selected && styles.pinTextSelected]}>{label}</Text>
+    <View style={styles.pinWrap}>
+      <View style={[styles.pin, big && styles.pinBig, { backgroundColor: bg }]}>
+        <Text style={[styles.pinText, big && { fontSize: 20, lineHeight: 24 }, { color: fg }]} allowFontScaling={false}>
+          {label}
+        </Text>
       </View>
-      <View style={[styles.pinTail, { borderTopColor: color }]} />
+      <View style={[styles.pinTail, { borderTopColor: bg }]} />
     </View>
   );
+}
+
+/** Small dot with a bigger area to tap. */
+function Dot({ color, ring, size }: { color: string; ring: string; size: number }) {
+  return (
+    <View style={styles.dotHit}>
+      <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: color, borderWidth: 1.5, borderColor: ring }} />
+    </View>
+  );
+}
+
+/** A button that floats over the map, just above the sheet. */
+function MapButton({ icon, label, name, onPress }: { icon: IconName; label?: string; name?: string; onPress: () => void }) {
+  return (
+    <Pressable
+      style={({ pressed }) => [styles.mapButton, !label && { width: 48, paddingHorizontal: 0 }, pressed && { backgroundColor: C.fill }]}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label ?? name}
+    >
+      <Icon name={icon} size={21} color={C.blue} />
+      {label && <Text style={styles.mapButtonText}>{label}</Text>}
+    </Pressable>
+  );
+}
+
+/** The part of the map that shows a whole neighborhood. */
+function regionOf(n: Neighborhood): Region {
+  const pts = n.shapes.flatMap((s) => s.outer);
+  const lat = pts.map((p) => p.latitude);
+  const lon = pts.map((p) => p.longitude);
+  const [s, t, w, e] = [Math.min(...lat), Math.max(...lat), Math.min(...lon), Math.max(...lon)];
+  const latitudeDelta = (t - s) * 2.4;
+  return {
+    latitude: (s + t) / 2 - latitudeDelta * 0.18, // above the sheet
+    longitude: (w + e) / 2,
+    latitudeDelta,
+    longitudeDelta: (e - w) * 1.4,
+  };
 }
 
 const NeighborhoodShape = memo(
@@ -531,9 +736,9 @@ const NeighborhoodShape = memo(
             key={i}
             coordinates={shape.outer}
             holes={shape.holes.length ? shape.holes : undefined}
-            fillColor={fillColor(neighborhood.borough, level)}
-            strokeColor={strokeColor(neighborhood.borough, level)}
-            strokeWidth={strokeWidth(level)}
+            fillColor={LEVEL_FILL[level]}
+            strokeColor={LEVEL_STROKE[level]}
+            strokeWidth={level === 'unvisited' ? 1 : 2}
           />
         ))}
       </>
@@ -543,75 +748,47 @@ const NeighborhoodShape = memo(
 );
 
 const styles = StyleSheet.create({
-  idleDot: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
-    backgroundColor: '#9AA0A6',
-    borderWidth: 2,
-    borderColor: '#FFFFFF',
-  },
   container: { flex: 1 },
+  fade: { position: 'absolute', top: 0, left: 0 },
   top: { position: 'absolute', left: 0, right: 0, top: 0, paddingHorizontal: 12, paddingTop: 6 },
   locNote: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
     alignSelf: 'flex-start',
-    backgroundColor: 'white',
-    color: '#5F6368',
-    fontSize: 12,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 12,
-    overflow: 'hidden',
+    backgroundColor: C.white,
+    paddingHorizontal: 12,
+    height: 36,
+    borderRadius: 10,
+    ...floating,
   },
-  fabs: { position: 'absolute', right: 12, alignItems: 'flex-end', gap: 10 },
-  fabSmall: {
-    width: 46,
-    height: 46,
-    borderRadius: 23,
-    backgroundColor: 'white',
+  locText: { color: C.text, fontSize: 14, fontWeight: '600' },
+  sheetTitle: { fontFamily: F.bold, fontSize: 26, lineHeight: 30, color: C.ink, paddingHorizontal: 16, paddingBottom: 6 },
+  mapButton: {
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOpacity: 0.2,
-    shadowRadius: 5,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 4,
-  },
-  fabIcon: { fontSize: 20, color: '#006BB6' },
-  fabAsk: {
-    backgroundColor: '#006BB6',
-    borderRadius: 24,
-    paddingHorizontal: 18,
+    gap: 8,
     height: 48,
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOpacity: 0.25,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 5,
-  },
-  fabAskText: { color: 'white', fontWeight: '800', fontSize: 16 },
-  sheetHeader: { paddingHorizontal: 16, paddingBottom: 8 },
-  sheetTitle: { fontSize: 20, fontWeight: '700', color: '#202124' },
-  sheetSub: { fontSize: 13, color: '#5F6368', marginTop: 2 },
-  pin: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
+    paddingHorizontal: 14,
     borderRadius: 12,
-    borderWidth: 1.5,
-    borderColor: 'white',
+    backgroundColor: C.white,
+    ...floating,
   },
-  pinSelected: { paddingHorizontal: 11, paddingVertical: 6, borderWidth: 2.5 },
-  pinText: { color: 'white', fontWeight: '800', fontSize: 12 },
-  pinTextSelected: { fontSize: 14 },
+  mapButtonText: { fontSize: 15, fontWeight: '600', color: C.ink },
+  pinWrap: { alignItems: 'center' },
+  pin: { minWidth: 32, alignItems: 'center', paddingHorizontal: 6, borderRadius: 7, borderWidth: 1.5, borderColor: C.white },
+  pinBig: { paddingHorizontal: 10, paddingVertical: 2, borderRadius: 9 },
+  pinText: { fontFamily: F.bold, fontSize: 17, lineHeight: 21 },
   pinTail: {
     width: 0,
     height: 0,
-    borderLeftWidth: 6,
-    borderRightWidth: 6,
-    borderTopWidth: 7,
+    borderLeftWidth: 5,
+    borderRightWidth: 5,
+    borderTopWidth: 6,
     borderLeftColor: 'transparent',
     borderRightColor: 'transparent',
-    marginTop: -1,
+    marginTop: -1.5,
   },
+  dotHit: { width: 24, height: 24, alignItems: 'center', justifyContent: 'center' },
 });

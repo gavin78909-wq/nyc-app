@@ -1,100 +1,123 @@
 // "When are you going?" sheet: pick a day and a time, or go back to Now.
 // Only spots with a deal running at that moment stay on the map.
 
-import { useState } from 'react';
+import { ComponentRef, useRef, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { formatTime } from '../lib/deals';
+import { C, F } from '../theme';
+import { Button } from './Button';
 
 type Props = {
   visible: boolean;
   value: Date | null;
   onChange: (d: Date | null) => void;
   onClose: () => void;
+  /** How many bars have a deal on at that time. */
+  countAt: (d: Date) => number;
 };
 
 // 11 AM to 2 AM, every 30 minutes. Minutes after midnight.
 const TIMES: number[] = [];
 for (let m = 11 * 60; m <= 26 * 60; m += 30) TIMES.push(m);
 
-export function TimePicker({ visible, value, onChange, onClose }: Props) {
-  const days = nextDays(7);
+export function TimePicker({ visible, value, onChange, onClose, countAt }: Props) {
+  // Before 4 AM it's still last night, so the list starts there.
+  const lateNight = new Date().getHours() < 4;
+  const days = nextDays(7, lateNight ? -1 : 0);
   const initialDay = value ? dayIndexFor(value, days) : 0;
   const initialMin = value ? minutesFor(value) : roundedNow();
   const [day, setDay] = useState(initialDay);
   const [minute, setMinute] = useState(initialMin);
 
-  const apply = (d = day, m = minute) => {
-    const date = new Date(days[d]);
-    // Times after midnight belong to the same night (Fri 1 AM = Sat 1 AM).
-    date.setHours(0, m, 0, 0);
-    onChange(date);
-  };
+  const picked = new Date(days[day]);
+  // Times after midnight belong to the same night (Fri 1 AM = Sat 1 AM).
+  picked.setHours(0, minute, 0, 0);
+  const count = countAt(picked);
+  const times = useRef<ComponentRef<typeof ScrollView>>(null);
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable style={styles.backdrop} onPress={onClose} />
+      <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="Close" />
       <View style={styles.sheet}>
-        <View style={styles.handle} />
-        <Text style={styles.title}>When are you going?</Text>
-
-        <Text style={styles.label}>Day</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
-          {days.map((d, i) => (
-            <Pill
-              key={i}
-              label={i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'long' })}
-              active={day === i}
-              onPress={() => setDay(i)}
-            />
-          ))}
-        </ScrollView>
-
-        <Text style={styles.label}>Time</Text>
-        <View style={styles.grid}>
-          {TIMES.map((m) => (
-            <Pill key={m} label={labelFor(m)} active={minute === m} onPress={() => setMinute(m)} small />
-          ))}
-        </View>
-
-        <View style={styles.buttons}>
+        <View style={styles.top}>
+          <Text style={styles.title}>When are you going?</Text>
           <Pressable
-            style={[styles.button, styles.secondary]}
+            hitSlop={12}
+            accessibilityRole="button"
             onPress={() => {
               onChange(null);
               onClose();
             }}
           >
-            <Text style={styles.secondaryText}>Use now</Text>
-          </Pressable>
-          <Pressable
-            style={[styles.button, styles.primary]}
-            onPress={() => {
-              apply();
-              onClose();
-            }}
-          >
-            <Text style={styles.primaryText}>Show deals</Text>
+            <Text style={styles.now}>Use now</Text>
           </Pressable>
         </View>
+
+        <View style={styles.days}>
+          {days.map((d, i) => (
+            <Pressable
+              key={i}
+              onPress={() => setDay(i)}
+              style={[styles.day, day === i && styles.picked]}
+              accessibilityRole="button"
+              accessibilityState={{ selected: day === i }}
+              accessibilityLabel={d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
+            >
+              <Text style={[styles.dayName, day === i && styles.pickedText]} maxFontSizeMultiplier={1.2}>
+                {i === 0 ? (lateNight ? 'Tonight' : 'Today') : d.toLocaleDateString('en-US', { weekday: 'short' })}
+              </Text>
+              <Text style={[styles.dayNumber, day === i && styles.pickedText]} maxFontSizeMultiplier={1.2}>
+                {d.getDate()}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+
+        <ScrollView
+          ref={times}
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={styles.timeRow}
+          contentContainerStyle={styles.times}
+          // Start with the picked time in view.
+          onLayout={() =>
+            times.current?.scrollTo({ x: Math.max(0, (TIMES.indexOf(minute) - 1.5) * TIME_STEP), animated: false })
+          }
+        >
+          {TIMES.map((m) => (
+            <Pressable
+              key={m}
+              onPress={() => setMinute(m)}
+              style={[styles.time, minute === m && styles.picked]}
+              accessibilityRole="button"
+              accessibilityState={{ selected: minute === m }}
+            >
+              <Text style={[styles.timeText, minute === m && styles.pickedText]} maxFontSizeMultiplier={1.2}>
+                {labelFor(m)}
+              </Text>
+            </Pressable>
+          ))}
+        </ScrollView>
+
+        <Button
+          label={count === 0 ? 'Nothing on then' : `Show ${count} ${count === 1 ? 'bar' : 'bars'}`}
+          disabled={count === 0}
+          onPress={() => {
+            onChange(picked);
+            onClose();
+          }}
+        />
       </View>
     </Modal>
   );
 }
 
-function Pill({ label, active, onPress, small }: { label: string; active: boolean; onPress: () => void; small?: boolean }) {
-  return (
-    <Pressable onPress={onPress} style={[styles.pill, small && styles.pillSmall, active && styles.pillActive]}>
-      <Text style={[styles.pillText, active && styles.pillTextActive]}>{label}</Text>
-    </Pressable>
-  );
-}
-
-function nextDays(n: number) {
+function nextDays(n: number, from: number) {
   const out: Date[] = [];
   for (let i = 0; i < n; i++) {
     const d = new Date();
     d.setHours(0, 0, 0, 0);
-    d.setDate(d.getDate() + i);
+    d.setDate(d.getDate() + from + i);
     out.push(d);
   }
   return out;
@@ -126,35 +149,37 @@ function dayIndexFor(d: Date, days: Date[]) {
   return i < 0 ? 0 : i;
 }
 
+const TIME_W = 84;
+const TIME_STEP = TIME_W + 8;
+
 const styles = StyleSheet.create({
-  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.25)' },
+  backdrop: { flex: 1, backgroundColor: 'rgba(20,32,43,0.4)' },
   sheet: {
-    backgroundColor: 'white',
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    padding: 16,
-    paddingBottom: 34,
+    backgroundColor: C.white,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+    paddingHorizontal: 16,
+    paddingTop: 18,
+    paddingBottom: 40,
   },
-  handle: { alignSelf: 'center', width: 36, height: 4, borderRadius: 2, backgroundColor: '#DADCE0', marginBottom: 12 },
-  title: { fontSize: 20, fontWeight: '700', color: '#202124' },
-  label: { fontSize: 13, color: '#5F6368', marginTop: 16, marginBottom: 8, fontWeight: '600' },
-  row: { gap: 8 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  pill: {
-    borderWidth: 1,
-    borderColor: '#DADCE0',
-    borderRadius: 18,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
+  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  title: { fontFamily: F.bold, fontSize: 28, color: C.ink },
+  now: { fontSize: 16, fontWeight: '600', color: C.blue },
+  days: { flexDirection: 'row', gap: 4, marginTop: 14 },
+  day: { flex: 1, alignItems: 'center', borderRadius: 10, paddingVertical: 8 },
+  dayName: { fontSize: 13, color: C.muted },
+  dayNumber: { fontFamily: F.semi, fontSize: 24, lineHeight: 28, color: C.ink },
+  picked: { backgroundColor: C.blue },
+  pickedText: { color: C.white },
+  timeRow: { marginHorizontal: -16, marginTop: 12, marginBottom: 20, flexGrow: 0 },
+  times: { gap: 8, paddingHorizontal: 16 },
+  time: {
+    width: TIME_W,
+    height: 44,
+    borderRadius: 10,
+    backgroundColor: C.fill,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  pillSmall: { paddingHorizontal: 10, paddingVertical: 6 },
-  pillActive: { backgroundColor: '#006BB6', borderColor: '#006BB6' },
-  pillText: { fontSize: 14, color: '#3C4043' },
-  pillTextActive: { color: 'white', fontWeight: '700' },
-  buttons: { flexDirection: 'row', gap: 10, marginTop: 20 },
-  button: { flex: 1, borderRadius: 24, paddingVertical: 12, alignItems: 'center' },
-  primary: { backgroundColor: '#006BB6' },
-  primaryText: { color: 'white', fontWeight: '700', fontSize: 16 },
-  secondary: { borderWidth: 1, borderColor: '#DADCE0' },
-  secondaryText: { color: '#006BB6', fontWeight: '700', fontSize: 16 },
+  timeText: { fontSize: 15, fontWeight: '600', color: C.ink },
 });

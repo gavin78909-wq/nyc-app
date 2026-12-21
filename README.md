@@ -10,7 +10,7 @@ them asking the deals assistant ("cheapest margarita near me?").
 First test areas: **Williamsburg, Greenpoint and the Upper East Side** (105 happy
 hours, 12 free spots and 9 cheap eats, each with a source link). Tap
 **🎟️ Free** or **🍜 Cheap eats** to see only those. The neighborhood map from the starter app is still
-there: tap 🧩 to show it, and "I'm here" at a deal spot lights up the neighborhood.
+there: tap **My map** to show it, and **Check in** at a bar lights up the neighborhood.
 
 - Built with [Expo](https://expo.dev) (React Native), so one codebase runs on iPhone and Android.
 - **No keys needed to try it.** Accounts, credits in the cloud and Ask AI switch on when you add Supabase and Claude keys (see "Turning on accounts").
@@ -83,7 +83,7 @@ To stop the app server, click in the terminal and press `Ctrl + C`. To start aga
 
 ### 5. Try the loop (neighborhood map)
 
-1. Tap 🧩 to show neighborhoods, then tap a deal spot.
+1. Tap **My map** to show neighborhoods. Close it, then tap a bar.
 2. Tap **📍 I'm here**. The app checks your location once, and only counts it if you're within 150 m of the spot.
 3. Not at the museum? Tap **Test check-in** under the button. It skips the distance check and only shows up while you're developing (it's hidden in real App Store builds).
 4. Watch the neighborhood color in and the counter at the top go up. Tap any neighborhood to see its level.
@@ -226,7 +226,7 @@ npm run collect -- --area greenpoint                         # the real thing
 | Oysters (each) | $1.50 or less | $2 | up to $3 |
 | Food | $6 or less | up to $10 | up to $15 |
 
-On "Best deals", a drink beats food of the same tier.
+With no chip picked, a drink beats food of the same tier.
 
 ### About the data
 

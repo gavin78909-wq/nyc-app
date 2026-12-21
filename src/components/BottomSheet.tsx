@@ -1,94 +1,175 @@
-// A simple pull-up sheet with two stops (peek and open), like the one at the
-// bottom of Google Maps. Drag the handle area, or tap it to toggle.
+// A pull-up sheet with three stops (peek, half, full), like Google Maps.
+// Below full, dragging anywhere moves the sheet. At full, the content scrolls.
 
 import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Dimensions, PanResponder, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, PanResponder, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { C } from '../theme';
+
+export type Stop = 'peek' | 'half' | 'full';
+
+export type SheetScroll = {
+  /** Pass to the ScrollView/FlatList inside. */
+  scrollEnabled: boolean;
+  /** Call with the scroll offset when a drag ends: pulling past the top lowers the sheet. */
+  onDragEnd: (offsetY: number) => void;
+};
 
 type Props = {
   header: ReactNode;
-  children: ReactNode;
-  /** Height visible when collapsed. */
-  peekHeight: number;
-  /** Open = this share of the screen height. */
-  openRatio?: number;
-  /** Change this to force the sheet open (e.g. when a spot is picked). */
-  openSignal?: unknown;
-  bottomInset: number;
+  children: (scroll: SheetScroll) => ReactNode;
+  /** Pinned to the bottom of the screen, over the sheet. */
+  footer?: ReactNode;
+  footerHeight?: number;
+  /** Rides on top of the sheet (map buttons). */
+  floating?: ReactNode;
+  /** Heights from the bottom of the screen, safe area included. */
+  peek: number;
+  half: number;
+  /** Space kept clear at the top when full. */
+  topGap: number;
+  /** Change `key` to send the sheet to `stop`. */
+  goTo: { key: string; stop: Stop };
+  /** Called with each stop the sheet moves to. */
+  onStop?: (stop: Stop) => void;
 };
 
-export function BottomSheet({ header, children, peekHeight, openRatio = 0.62, openSignal, bottomInset }: Props) {
-  const screenH = Dimensions.get('window').height;
-  const fullH = Math.round(screenH * openRatio);
-  const closedY = fullH - peekHeight - bottomInset;
-  const y = useRef(new Animated.Value(closedY)).current;
-  const [open, setOpen] = useState(false);
-  const current = useRef(closedY);
+export function BottomSheet({ header, children, footer, footerHeight = 0, floating, peek, half, topGap, goTo, onStop }: Props) {
+  const { height: screenH } = useWindowDimensions();
+  const fullH = screenH - topGap;
+  const heights = useMemo(
+    () => ({ peek, half: Math.min(half, fullH), full: fullH }),
+    [peek, half, fullH],
+  );
 
-  const snap = (toOpen: boolean) => {
-    const to = toOpen ? 0 : closedY;
-    current.current = to;
-    setOpen(toOpen);
-    Animated.spring(y, { toValue: to, useNativeDriver: true, bounciness: 2, speed: 16 }).start();
+  const [stop, setStop] = useState<Stop>(goTo.stop);
+  // How much of the sheet is on screen; the content is padded to match so its
+  // last row can always be reached.
+  const [visible, setVisibleState] = useState(heights[goTo.stop]);
+  const visibleRef = useRef(visible);
+  const setVisible = (h: number) => {
+    visibleRef.current = h;
+    setVisibleState(h);
+  };
+  const y = useRef(new Animated.Value(fullH - heights[goTo.stop])).current;
+  const restY = useRef(fullH - heights[goTo.stop]);
+
+  const snap = (to: Stop) => {
+    const target = fullH - heights[to];
+    restY.current = target;
+    setStop(to);
+    onStop?.(to);
+    if (heights[to] > visibleRef.current) setVisible(heights[to]);
+    Animated.spring(y, { toValue: target, useNativeDriver: true, bounciness: 0, speed: 18 }).start(({ finished }) => {
+      if (finished) setVisible(heights[to]);
+    });
   };
 
+  // Sent somewhere new, or a stop's height changed: settle on the right one.
+  const lastKey = useRef(goTo.key);
   useEffect(() => {
-    if (openSignal !== undefined && openSignal !== null) snap(true);
+    snap(lastKey.current === goTo.key ? stop : goTo.stop);
+    lastKey.current = goTo.key;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openSignal]);
-
-  useEffect(() => {
-    // Peek height changed (e.g. a spot was closed): settle to the new stop.
-    if (!open) snap(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [closedY]);
+  }, [goTo.key, heights]);
 
   const pan = useMemo(
     () =>
       PanResponder.create({
-        onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dy) > 6,
+        // Capture: a drag that starts on a list row moves the sheet too.
+        onMoveShouldSetPanResponderCapture: (_, g) => Math.abs(g.dy) > 6 && Math.abs(g.dy) > Math.abs(g.dx),
+        onPanResponderGrant: () => {
+          // Lay the content out at full height, so dragging up shows rows, not white.
+          setVisible(fullH);
+          // Caught mid-slide: carry on from where the sheet is now.
+          y.stopAnimation((v) => (restY.current = v));
+        },
         onPanResponderMove: (_, g) => {
-          const next = Math.min(Math.max(current.current + g.dy, 0), closedY);
-          y.setValue(next);
+          y.setValue(Math.min(Math.max(restY.current + g.dy, 0), fullH - heights.peek));
         },
         onPanResponderRelease: (_, g) => {
-          const pos = current.current + g.dy;
-          const goOpen = g.vy < -0.3 || (g.vy <= 0.3 && pos < closedY / 2);
-          snap(goOpen);
+          // Where the flick would carry it, then the closest stop.
+          const end = fullH - (restY.current + g.dy + g.vy * 160);
+          const stops: Stop[] = ['peek', 'half', 'full'];
+          snap(stops.reduce((a, b) => (Math.abs(heights[b] - end) < Math.abs(heights[a] - end) ? b : a)));
         },
+        onPanResponderTerminate: () => snap(stop),
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [closedY],
+    [heights, fullH, stop, goTo.key],
   );
 
+  const isFull = stop === 'full';
+  const move = { transform: [{ translateY: y }] };
+
   return (
-    <Animated.View style={[styles.sheet, { height: fullH, transform: [{ translateY: y }] }]}>
-      <View {...pan.panHandlers}>
-        <Pressable onPress={() => snap(!open)} style={styles.handleArea}>
-          <View style={styles.handle} />
-        </Pressable>
-        {header}
-      </View>
-      <View style={[styles.body, { paddingBottom: bottomInset }]}>{children}</View>
-    </Animated.View>
+    <>
+      {floating && (
+        <Animated.View
+          pointerEvents={isFull ? 'none' : 'box-none'}
+          style={[
+            styles.floating,
+            { top: topGap - 60 },
+            move,
+            { opacity: y.interpolate({ inputRange: [0, 80], outputRange: [0, 1], extrapolate: 'clamp' }) },
+          ]}
+        >
+          {floating}
+        </Animated.View>
+      )}
+      <Animated.View style={[styles.sheet, { height: fullH }, move]}>
+        <View {...pan.panHandlers}>
+          <Pressable
+            onPress={() => snap(stop === 'peek' ? 'half' : stop === 'half' ? 'full' : 'half')}
+            style={styles.handleArea}
+            accessibilityRole="button"
+            accessibilityLabel={isFull ? 'Lower the panel' : 'Raise the panel'}
+          >
+            <View style={styles.handle} />
+          </Pressable>
+          {header}
+        </View>
+        <View
+          style={[styles.body, { paddingBottom: fullH - visible + footerHeight }]}
+          {...(isFull ? undefined : pan.panHandlers)}
+        >
+          {children({
+            scrollEnabled: isFull,
+            onDragEnd: (offsetY) => offsetY < -50 && snap('half'),
+          })}
+        </View>
+      </Animated.View>
+      {footer && <View style={[styles.footer, { height: footerHeight }]}>{footer}</View>}
+    </>
   );
 }
 
 const styles = StyleSheet.create({
+  floating: { position: 'absolute', left: 12, right: 12, height: 48, flexDirection: 'row', gap: 10 },
   sheet: {
     position: 'absolute',
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'white',
-    borderTopLeftRadius: 18,
-    borderTopRightRadius: 18,
-    shadowColor: '#000',
-    shadowOpacity: 0.2,
-    shadowRadius: 10,
+    backgroundColor: C.white,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+    shadowColor: C.ink,
+    shadowOpacity: 0.14,
+    shadowRadius: 12,
     shadowOffset: { width: 0, height: -2 },
     elevation: 12,
   },
-  handleArea: { alignItems: 'center', paddingTop: 8, paddingBottom: 6 },
-  handle: { width: 36, height: 4, borderRadius: 2, backgroundColor: '#DADCE0' },
+  handleArea: { alignItems: 'center', paddingTop: 8, paddingBottom: 8 },
+  handle: { width: 36, height: 5, borderRadius: 3, backgroundColor: '#CDD3D8' },
   body: { flex: 1 },
+  footer: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: C.white,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: C.line,
+    elevation: 13,
+  },
 });

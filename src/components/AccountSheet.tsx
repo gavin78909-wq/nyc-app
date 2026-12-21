@@ -5,6 +5,7 @@ import { ActivityIndicator, Alert, Modal, Platform, Pressable, StyleSheet, Text,
 import * as AppleAuthentication from 'expo-apple-authentication';
 import { appleSignInAvailable, deleteAccount, signInWithApple, signInWithGoogle, signOut } from '../lib/auth';
 import { REWARD } from '../lib/credits';
+import { C, F } from '../theme';
 
 type Props = {
   visible: boolean;
@@ -43,7 +44,7 @@ export function AccountSheet({ visible, onClose, accountsEnabled, email, signedI
       <Pressable style={styles.backdrop} onPress={onClose} />
       <View style={styles.sheet}>
         <View style={styles.handle} />
-        <Text style={styles.credits}>✨ {credits ?? '…'} AI credits</Text>
+        <Text style={styles.credits}>{credits ?? '…'} AI credits</Text>
         <Text style={styles.how}>
           Earn {REWARD.verify} credits each time you confirm a deal (one per spot per day), or {REWARD.correction} when
           you tell us what changed. Each Ask AI question costs {REWARD.askCost}.
@@ -85,7 +86,7 @@ export function AccountSheet({ visible, onClose, accountsEnabled, email, signedI
               <AppleAuthentication.AppleAuthenticationButton
                 buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
                 buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
-                cornerRadius={24}
+                cornerRadius={12}
                 style={{ height: 48 }}
                 onPress={() => run(signInWithApple)}
               />
@@ -104,18 +105,18 @@ export function AccountSheet({ visible, onClose, accountsEnabled, email, signedI
 }
 
 const styles = StyleSheet.create({
-  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.25)' },
-  sheet: { backgroundColor: 'white', borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 20, paddingBottom: 40 },
-  handle: { alignSelf: 'center', width: 36, height: 4, borderRadius: 2, backgroundColor: '#DADCE0', marginBottom: 14 },
-  credits: { fontSize: 24, fontWeight: '800', color: '#202124' },
-  how: { fontSize: 14, color: '#5F6368', marginTop: 6, lineHeight: 20 },
+  backdrop: { flex: 1, backgroundColor: 'rgba(20,32,43,0.4)' },
+  sheet: { backgroundColor: C.white, borderTopLeftRadius: 16, borderTopRightRadius: 16, padding: 20, paddingBottom: 40 },
+  handle: { alignSelf: 'center', width: 36, height: 4, borderRadius: 2, backgroundColor: C.line, marginBottom: 14 },
+  credits: { fontFamily: F.bold, fontSize: 30, color: C.ink },
+  how: { fontSize: 14, color: C.muted, marginTop: 6, lineHeight: 20 },
   danger: { marginTop: 10, paddingVertical: 12, alignItems: 'center' },
-  dangerText: { fontSize: 15, color: '#C62828', fontWeight: '600' },
-  note: { fontSize: 13, color: '#B06000', marginTop: 14, lineHeight: 19 },
-  who: { fontSize: 15, color: '#202124', marginTop: 16 },
-  outline: { borderWidth: 1, borderColor: '#DADCE0', borderRadius: 24, paddingVertical: 12, alignItems: 'center', marginTop: 10 },
-  outlineText: { color: '#006BB6', fontWeight: '700', fontSize: 16 },
-  google: { borderWidth: 1, borderColor: '#DADCE0', borderRadius: 24, height: 48, alignItems: 'center', justifyContent: 'center' },
-  googleText: { color: '#3C4043', fontWeight: '700', fontSize: 16 },
-  error: { color: '#C5221F', marginTop: 10 },
+  dangerText: { fontSize: 15, color: C.red, fontWeight: '600' },
+  note: { fontSize: 13, color: C.warnText, marginTop: 14, lineHeight: 19 },
+  who: { fontSize: 15, color: C.ink, marginTop: 16 },
+  outline: { borderWidth: 1, borderColor: C.line, borderRadius: 12, paddingVertical: 12, alignItems: 'center', marginTop: 10 },
+  outlineText: { color: C.blue, fontWeight: '700', fontSize: 16 },
+  google: { borderWidth: 1, borderColor: C.line, borderRadius: 12, height: 48, alignItems: 'center', justifyContent: 'center' },
+  googleText: { color: C.text, fontWeight: '700', fontSize: 16 },
+  error: { color: C.red, marginTop: 10 },
 });

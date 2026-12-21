@@ -20,13 +20,6 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   'all-day': 'Cheap all day',
 };
 
-export const CATEGORY_EMOJI: Record<Category, string> = {
-  'happy-hour': '🍸',
-  free: '🎟️',
-  'cheap-eats': '🍜',
-  'all-day': '🍺',
-};
-
 // ─────────────────────────── The premise ───────────────────────────
 
 /**
@@ -60,9 +53,6 @@ export function isOnMap(place: Pick<Place, 'category' | 'items'>) {
   return MAP_CATEGORIES.includes(categoryOf(place)) && place.items.some(isCheapDrink);
 }
 
-/** "🍸 Happy hour" */
-export const categoryTag = (c: Category) => `${CATEGORY_EMOJI[c]} ${CATEGORY_LABEL[c]}`;
-
 // ─────────────────────────── Tiers ───────────────────────────
 
 export type Tier = 'steal' | 'great' | 'good' | 'deal';
@@ -72,13 +62,6 @@ export const TIER_LABEL: Record<Tier, string> = {
   great: 'Great deal',
   good: 'Good deal',
   deal: 'Deal',
-};
-
-export const TIER_COLOR: Record<Tier, string> = {
-  steal: '#FF8200', // Knicks orange
-  great: '#006BB6', // blue
-  good: '#5B9BD5', // light blue
-  deal: '#80868B', // grey
 };
 
 const TIER_ORDER: Tier[] = ['steal', 'great', 'good', 'deal'];
@@ -143,19 +126,20 @@ export function itemScore(item: DealItem, category: Category = 'happy-hour'): nu
 
 // ─────────────────────────── Filters (chips) ───────────────────────────
 
-export type Filter = 'best' | 'free' | 'cheap-eats' | 'cocktails' | 'beer' | 'wine' | 'food' | 'oysters';
+export type Filter = 'best' | 'super' | 'free' | 'cheap-eats' | 'cocktails' | 'beer' | 'wine' | 'food' | 'oysters';
 
-/** Chips on the map. Kept to the premise: cheap beer and cheap cocktails. */
+/** Chips on the map. With none picked the filter is 'best': everything, best first. */
 export const FILTERS: { key: Filter; label: string }[] = [
-  { key: 'best', label: '🏆 Best deals' },
-  { key: 'beer', label: `🍺 Beer $${MAX_BEER} or less` },
-  { key: 'cocktails', label: `🍸 Cocktails $${MAX_COCKTAIL} or less` },
+  { key: 'super', label: 'Super deals' },
+  { key: 'beer', label: 'Beer' },
+  { key: 'cocktails', label: 'Cocktails' },
 ];
 
 /** What the map chips match: only drinks under the caps. */
 export function matchesMapFilter(item: DealItem, filter: Filter) {
   if (filter === 'beer') return isCheapBeer(item);
   if (filter === 'cocktails') return isCheapCocktail(item);
+  if (filter === 'super') return isCheapDrink(item) && tierFor(item) === 'steal';
   return isCheapDrink(item);
 }
 
@@ -180,6 +164,8 @@ export function matchesFilter(item: DealItem, filter: Filter, category: Category
   switch (filter) {
     case 'best':
       return true;
+    case 'super':
+      return tierFor(item, category) === 'steal';
     case 'free':
       return category === 'free';
     case 'cheap-eats':
@@ -198,17 +184,17 @@ const toMin = (hhmm: string) => {
   return h * 60 + m;
 };
 
-/**
- * If the window covers `at`, returns the Date it ends. Handles windows that
- * run past midnight (e.g. 10 PM to 2 AM counts on the night it started).
- */
 /** Does the window run on this calendar day (weekday, and week of month if set)? */
 export function onDay(w: DealWindow, date: Date): boolean {
   if (!w.days.includes(date.getDay())) return false;
   return !w.weeks || w.weeks.includes(Math.ceil(date.getDate() / 7));
 }
 
-function windowEnd(w: DealWindow, at: Date): Date | undefined {
+/**
+ * If the window covers `at`, returns when it started and ends. Handles windows
+ * that run past midnight (e.g. 10 PM to 2 AM counts on the night it started).
+ */
+function windowSpan(w: DealWindow, at: Date): { startsAt: Date; endsAt: Date } | undefined {
   const now = at.getHours() * 60 + at.getMinutes();
   const start = toMin(w.start);
   let end = toMin(w.end);
@@ -216,13 +202,14 @@ function windowEnd(w: DealWindow, at: Date): Date | undefined {
 
   // Started today?
   if (onDay(w, at) && now >= start && now < end) {
-    return addMinutes(at, end - now);
+    return { startsAt: addMinutes(at, start - now), endsAt: addMinutes(at, end - now) };
   }
   // Started yesterday and still going after midnight?
   const yesterday = new Date(at);
   yesterday.setDate(yesterday.getDate() - 1);
   if (end > 24 * 60 && onDay(w, yesterday) && now + 24 * 60 < end) {
-    return addMinutes(at, end - (now + 24 * 60));
+    const since = now + 24 * 60;
+    return { startsAt: addMinutes(at, start - since), endsAt: addMinutes(at, end - since) };
   }
   return undefined;
 }
@@ -236,7 +223,8 @@ function addMinutes(d: Date, min: number) {
 
 export type ActiveDeal = {
   place: Place;
-  /** When the current window ends. */
+  /** When the current window started and ends. */
+  startsAt: Date;
   endsAt: Date;
   /** Items running right now, best first. */
   items: DealItem[];
@@ -256,12 +244,12 @@ export function activeDeal(
   /** true = the map's rule: only beer ≤ $5 / cocktails ≤ $10 count. */
   premise = false,
 ): ActiveDeal | undefined {
-  let endsAt: Date | undefined;
+  let span: { startsAt: Date; endsAt: Date } | undefined;
   for (const w of place.windows) {
-    const e = windowEnd(w, at);
-    if (e && (!endsAt || e > endsAt)) endsAt = e;
+    const s = windowSpan(w, at);
+    if (s && (!span || s.endsAt > span.endsAt)) span = s;
   }
-  if (!endsAt) return undefined;
+  if (!span) return undefined;
 
   const cat = categoryOf(place);
   const day = at.getDay();
@@ -276,7 +264,32 @@ export function activeDeal(
   const penalty = (i: DealItem) => (filter === 'best' && cat === 'happy-hour' && i.kind === 'food' ? 1.5 : 0);
   const pick = (i: DealItem) => itemScore(i, cat) + penalty(i);
   const best = [...matching].sort((a, b) => pick(a) - pick(b))[0];
-  return { place, endsAt, items, best, tier: tierFor(best, cat) };
+  return { place, ...span, items, best, tier: tierFor(best, cat) };
+}
+
+/**
+ * The drinks (or food) on `items` that a search names, best first. Searching
+ * "margarita" should show the margarita and its price, not the bar's cheapest beer.
+ */
+export function itemsNamed(items: DealItem[], query: string, category: Category = 'happy-hour'): DealItem[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  return items
+    .filter((i) => i.price !== undefined && (i.label.toLowerCase().includes(q) || i.kind.includes(q)))
+    .sort((a, b) => itemScore(a, category) - itemScore(b, category));
+}
+
+/** How much of the current window is left, 1 = just started, 0 = over. */
+export function shareLeft(a: Pick<ActiveDeal, 'startsAt' | 'endsAt'>, at: Date) {
+  const total = a.endsAt.getTime() - a.startsAt.getTime();
+  return total <= 0 ? 0 : Math.max(0, Math.min(1, (a.endsAt.getTime() - at.getTime()) / total));
+}
+
+/** The drink to show for a place that isn't on yet: its best one on that day. */
+export function bestDrinkOn(place: Place, day: Date, filter: Filter = 'best'): DealItem | undefined {
+  return place.items
+    .filter((i) => matchesMapFilter(i, filter) && (!i.days || i.days.includes(day.getDay())))
+    .sort((a, b) => itemScore(a) - itemScore(b))[0];
 }
 
 /** Next time this place's window starts, within about 5 weeks (monthly windows). */
@@ -355,6 +368,9 @@ function describeDays(days: number[]) {
   return s.map((d) => DAY_NAMES[d]).join(', ');
 }
 
+/** "4 PM to 7 PM" for one window. */
+export const windowHours = (w: DealWindow) => `${prettyHHMM(w.start)} to ${prettyHHMM(w.end)}`;
+
 function prettyHHMM(hhmm: string) {
   const m = toMin(hhmm) % (24 * 60);
   const d = new Date(2000, 0, 1, Math.floor(m / 60), m % 60);
@@ -371,7 +387,7 @@ export function formatPrice(item: DealItem) {
 
 const NOUN: Record<DealKind, string> = {
   cocktail: 'cocktail',
-  well: 'drinks',
+  well: 'mixed drink',
   beer: 'beer',
   wine: 'wine',
   combo: 'combo',
@@ -380,12 +396,8 @@ const NOUN: Record<DealKind, string> = {
   admission: 'entry',
 };
 
-/** Short pin label like "$5 beer", "🎟️ Free", "🎟️ PWYW" or "🍜 $6". */
-export function pinLabel(item: DealItem, category: Category = 'happy-hour') {
+/** Label for the picked pin, like "$5 beer". */
+export function pinLabel(item: DealItem) {
   const p = formatPrice(item);
-  if (item.kind === 'admission' && (item.price ?? 0) === 0) return `${CATEGORY_EMOJI.free} ${p}`;
-  if (category === 'cheap-eats' && p) return `${CATEGORY_EMOJI['cheap-eats']} ${p}`;
-  if (p) return `${p} ${NOUN[item.kind]}`;
-  // No final price, e.g. "$2 off beer": show the label if it's short.
-  return item.label.length <= 14 ? item.label : 'Deal';
+  return p ? `${p} ${NOUN[item.kind]}` : 'Deal';
 }

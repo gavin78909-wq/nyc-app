@@ -9,6 +9,9 @@ import {
   formatPrice,
   isOnMap,
   itemScore,
+  itemsNamed,
+  matchesMapFilter,
+  shareLeft,
   matchesFilter,
   offText,
   pinLabel,
@@ -91,10 +94,10 @@ test('labels: Free / PWYW', () => {
   assert.equal(formatPrice(admission(0)), 'Free');
   assert.equal(formatPrice(admission(undefined)), 'PWYW');
   assert.equal(formatPrice({ label: '$2 off beer', kind: 'beer' }), '');
-  assert.equal(pinLabel(admission(0), 'free'), '🎟️ Free');
-  assert.equal(pinLabel(admission(undefined), 'free'), '🎟️ PWYW');
-  assert.equal(pinLabel(admission(8), 'free'), '$8 entry');
-  assert.equal(pinLabel(food(3), 'cheap-eats'), '🍜 $3');
+  assert.equal(pinLabel(admission(0)), 'Free entry');
+  assert.equal(pinLabel(admission(undefined)), 'PWYW entry');
+  assert.equal(pinLabel(admission(8)), '$8 entry');
+  assert.equal(pinLabel(food(3)), '$3 food');
   assert.equal(pinLabel({ label: 'Beer', kind: 'beer', price: 5 }), '$5 beer');
 });
 
@@ -195,4 +198,31 @@ test("premise: the map's best item is the cheap drink, never food", () => {
 test('all-day bars read as opening hours', () => {
   assert.equal(untilText('all-day', fri(23)), 'Open until 11 PM');
   assert.equal(offText('all-day', fri(9)), 'Closed at 9 AM');
+});
+
+test('knows how much of the deal is left, also past midnight', () => {
+  const late: Place = { ...happyHour, windows: [{ days: [5], start: '22:00', end: '02:00' }] };
+  const at = new Date(2026, 11, 12, 1, 0); // Sat 1 AM, still Friday's window
+  const a = activeDeal(late, at)!;
+  assert.equal(a.startsAt.getHours(), 22);
+  assert.equal(a.endsAt.getHours(), 2);
+  assert.equal(shareLeft(a, at), 0.25);
+});
+
+test('the Super deals chip keeps only drinks under the super price', () => {
+  const beer = (price: number) => ({ label: 'Beer', kind: 'beer' as const, price });
+  assert.equal(matchesMapFilter(beer(4), 'super'), true);
+  assert.equal(matchesMapFilter(beer(5), 'super'), false);
+  assert.equal(matchesMapFilter({ label: 'Fries', kind: 'food', price: 3 }, 'super'), false);
+});
+
+test('a drink search finds that drink, cheapest first', () => {
+  const items: DealItem[] = [
+    { label: 'Tecate', kind: 'beer', price: 4 },
+    { label: 'Frozen margarita', kind: 'cocktail', price: 9 },
+    { label: 'Margarita', kind: 'cocktail', price: 7 },
+    { label: '$2 off margaritas', kind: 'cocktail' },
+  ];
+  assert.deepEqual(itemsNamed(items, ' MARG ').map((i) => i.price), [7, 9]);
+  assert.deepEqual(itemsNamed(items, ''), []);
 });
