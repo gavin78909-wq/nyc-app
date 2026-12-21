@@ -24,7 +24,7 @@ import argparse, math, os, random
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-NAVY, NAVY_LINE, YELLOW, WHITE = (0x00, 0x3A, 0x7D), (0x0A, 0x4E, 0x9A), (0xF5, 0x84, 0x26), (255, 255, 255)
+NAVY, NAVY_LINE, YELLOW, WHITE = (0x00, 0x6B, 0xB6), (0x1A, 0x7E, 0xC6), (0xF5, 0x84, 0x26), (255, 255, 255)
 FONT = os.path.join(HERE, "Anton-Regular.ttf")
 
 PLACEMENTS = {

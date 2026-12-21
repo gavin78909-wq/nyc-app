@@ -30,9 +30,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 W, H = 1320, 2868
 SMALL_W, SMALL_H = 1206, 2622
 # Knicks-style palette: royal blue + orange (colours only, no team marks).
-BG, BG_TOP = (0x00, 0x3A, 0x7D), (0x00, 0x6B, 0xB6)
-YELLOW, WHITE, NAVY = (0xF5, 0x84, 0x26), (255, 255, 255), (0x00, 0x2A, 0x5C)  # YELLOW = accent (orange)
-CARD, CARD_LINE, MUTED = (0x00, 0x2F, 0x66), (0x1F, 0x5A, 0x9E), (0xBE, 0xC0, 0xC2)
+BG, BG_TOP = (0x00, 0x6B, 0xB6), (0x1F, 0x86, 0xD1)
+YELLOW, WHITE, NAVY = (0xF5, 0x84, 0x26), (255, 255, 255), (0x00, 0x3E, 0x7E)  # YELLOW = accent (orange)
+CARD, CARD_LINE, MUTED = (0x00, 0x52, 0x96), (0x4A, 0x9A, 0xDE), (0xD6, 0xE4, 0xF2)
 BAND_TOP = 2066                      # yellow band: bottom 28%, as in PO's set
 MARGIN = 90
 HEAD_SIZE = 178                      # one headline size for the whole set

@@ -51,13 +51,13 @@ export function AgeGate() {
 }
 
 const styles = StyleSheet.create({
-  wrap: { flex: 1, backgroundColor: '#142846', alignItems: 'center', justifyContent: 'center', padding: 32 },
+  wrap: { flex: 1, backgroundColor: '#006BB6', alignItems: 'center', justifyContent: 'center', padding: 32 },
   emoji: { fontSize: 56, marginBottom: 16 },
   title: { fontSize: 26, fontWeight: '700', color: '#fff', textAlign: 'center' },
   body: { fontSize: 16, color: '#D6DEEA', textAlign: 'center', marginTop: 12, lineHeight: 22 },
-  primary: { marginTop: 32, backgroundColor: '#FFC400', borderRadius: 26, paddingVertical: 14, alignSelf: 'stretch', alignItems: 'center' },
-  primaryText: { fontSize: 17, fontWeight: '700', color: '#142846' },
+  primary: { marginTop: 32, backgroundColor: '#F58426', borderRadius: 26, paddingVertical: 14, alignSelf: 'stretch', alignItems: 'center' },
+  primaryText: { fontSize: 17, fontWeight: '700', color: '#FFFFFF' },
   secondary: { marginTop: 12, paddingVertical: 12, alignSelf: 'stretch', alignItems: 'center' },
   secondaryText: { fontSize: 16, color: '#D6DEEA' },
-  small: { position: 'absolute', bottom: 48, fontSize: 13, color: '#8FA0B8' },
+  small: { position: 'absolute', bottom: 48, fontSize: 13, color: '#D6DEEA' },
 });
