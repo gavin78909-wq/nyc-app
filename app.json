@@ -31,7 +31,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "NYC App uses your location while the app is open to show the happy hour deals closest to you and to confirm check-ins. It never tracks you in the background.",
+          "locationWhenInUsePermission": "Five Dollar Pint uses your location while the app is open to show the cheap drink deals closest to you and to confirm check-ins. It never tracks you in the background.",
           "isIosBackgroundLocationEnabled": false,
           "isAndroidBackgroundLocationEnabled": false
         }
