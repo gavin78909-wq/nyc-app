@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
   big: { flex: 1, borderRadius: 24, paddingVertical: 12, alignItems: 'center', marginTop: 12 },
   yes: { backgroundColor: '#0B8043', marginTop: 0 },
   no: { backgroundColor: 'white', borderWidth: 1, borderColor: '#DADCE0', marginTop: 0 },
-  blue: { backgroundColor: '#1A73E8', flex: 0 },
+  blue: { backgroundColor: '#006BB6', flex: 0 },
   bigTextWhite: { color: 'white', fontWeight: '700', fontSize: 16 },
   bigTextDark: { color: '#202124', fontWeight: '700', fontSize: 16 },
   option: {
@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: '#202124',
   },
-  back: { color: '#1A73E8', textAlign: 'center', marginTop: 10, fontWeight: '600' },
+  back: { color: '#006BB6', textAlign: 'center', marginTop: 10, fontWeight: '600' },
   doneText: { fontSize: 15, color: '#0B8043', fontWeight: '600' },
   error: { color: '#C5221F', marginTop: 8 },
 });

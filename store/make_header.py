@@ -24,7 +24,7 @@ import argparse, math, os, random
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-NAVY, NAVY_LINE, YELLOW, WHITE = (0x0B, 0x14, 0x24), (0x1A, 0x27, 0x3E), (0xFF, 0xC4, 0x00), (255, 255, 255)
+NAVY, NAVY_LINE, YELLOW, WHITE = (0x00, 0x6B, 0xB6), (0x1A, 0x7E, 0xC6), (0xF5, 0x84, 0x26), (255, 255, 255)
 FONT = os.path.join(HERE, "Anton-Regular.ttf")
 
 PLACEMENTS = {
@@ -130,7 +130,7 @@ def make(name, W, H, safe, icon_path, shots, guides, outdir):
         if sx - r0 * 3 < x < sx + sw + r0 * 3 and sy - r0 * 4 < y < sy + sh + r0 * 4:
             continue  # keep the safe area clean
         r = int(r0 * rnd.uniform(0.6, 1.15))
-        col = YELLOW if rnd.random() < 0.55 else (0x8A, 0x6E, 0x12)
+        col = YELLOW if rnd.random() < 0.55 else (0x9A, 0x55, 0x1C)
         pin(c, x, y, r, col)
         placed += 1
 

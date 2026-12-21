@@ -180,6 +180,14 @@ function MapScreen() {
     return out;
   }, [places, at, filter, query]);
 
+  // Spots with no deal on at this time still get a small grey dot, so areas
+  // never look empty late at night. Tap one to see when its deals run.
+  const idle = useMemo(() => {
+    const on = new Set(actives.map((x) => x.place.id));
+    const q = query.trim().toLowerCase();
+    return places.filter((p) => !on.has(p.id) && (!q || matchesQuery(p, q)));
+  }, [places, actives, query]);
+
   const rows: Row[] = useMemo(() => {
     const list = actives.map((a) => {
       const t = me ? travelMinutes(me, a.place) : undefined;
@@ -333,6 +341,20 @@ function MapScreen() {
           SPOTS.filter((s) => isFresh(s)).map((s) => (
             <Marker key={s.id} coordinate={s} title={s.name} description={`${s.deal} · ${s.when}`} pinColor="#9334E6" />
           ))}
+
+        {idle.map((p) =>
+          p.id === selectedId ? null : (
+            <Marker
+              key={`idle-${p.id}`}
+              coordinate={p}
+              tracksViewChanges={false}
+              zIndex={1}
+              onPress={() => select(p)}
+            >
+              <View style={styles.idleDot} />
+            </Marker>
+          ),
+        )}
 
         {actives.map((a) => (
           <Marker
@@ -521,6 +543,14 @@ const NeighborhoodShape = memo(
 );
 
 const styles = StyleSheet.create({
+  idleDot: {
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    backgroundColor: '#9AA0A6',
+    borderWidth: 2,
+    borderColor: '#FFFFFF',
+  },
   container: { flex: 1 },
   top: { position: 'absolute', left: 0, right: 0, top: 0, paddingHorizontal: 12, paddingTop: 6 },
   locNote: {
@@ -547,9 +577,9 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     elevation: 4,
   },
-  fabIcon: { fontSize: 20, color: '#1A73E8' },
+  fabIcon: { fontSize: 20, color: '#006BB6' },
   fabAsk: {
-    backgroundColor: '#1A73E8',
+    backgroundColor: '#006BB6',
     borderRadius: 24,
     paddingHorizontal: 18,
     height: 48,

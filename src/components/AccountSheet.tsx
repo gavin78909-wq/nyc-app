@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
   note: { fontSize: 13, color: '#B06000', marginTop: 14, lineHeight: 19 },
   who: { fontSize: 15, color: '#202124', marginTop: 16 },
   outline: { borderWidth: 1, borderColor: '#DADCE0', borderRadius: 24, paddingVertical: 12, alignItems: 'center', marginTop: 10 },
-  outlineText: { color: '#1A73E8', fontWeight: '700', fontSize: 16 },
+  outlineText: { color: '#006BB6', fontWeight: '700', fontSize: 16 },
   google: { borderWidth: 1, borderColor: '#DADCE0', borderRadius: 24, height: 48, alignItems: 'center', justifyContent: 'center' },
   googleText: { color: '#3C4043', fontWeight: '700', fontSize: 16 },
   error: { color: '#C5221F', marginTop: 10 },

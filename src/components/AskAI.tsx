@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
   wrap: { flex: 1, padding: 16, paddingBottom: 30, backgroundColor: 'white' },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   title: { fontSize: 22, fontWeight: '800', color: '#202124' },
-  done: { color: '#1A73E8', fontWeight: '700', fontSize: 16 },
+  done: { color: '#006BB6', fontWeight: '700', fontSize: 16 },
   sub: { fontSize: 13, color: '#5F6368', marginTop: 4 },
   example: { backgroundColor: '#F1F3F4', borderRadius: 16, padding: 12 },
   exampleText: { fontSize: 15, color: '#202124' },
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
   error: { color: '#C5221F', marginTop: 12 },
   blocked: { backgroundColor: '#FEF7E0', borderRadius: 12, padding: 14 },
   blockedText: { fontSize: 15, color: '#3C4043', lineHeight: 21 },
-  button: { backgroundColor: '#1A73E8', borderRadius: 22, paddingVertical: 10, alignItems: 'center', marginTop: 12 },
+  button: { backgroundColor: '#006BB6', borderRadius: 22, paddingVertical: 10, alignItems: 'center', marginTop: 12 },
   buttonText: { color: 'white', fontWeight: '700', fontSize: 15 },
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   input: {
@@ -142,6 +142,6 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: '#202124',
   },
-  send: { width: 46, height: 46, borderRadius: 23, backgroundColor: '#1A73E8', alignItems: 'center', justifyContent: 'center' },
+  send: { width: 46, height: 46, borderRadius: 23, backgroundColor: '#006BB6', alignItems: 'center', justifyContent: 'center' },
   sendText: { color: 'white', fontSize: 20, fontWeight: '800' },
 });
