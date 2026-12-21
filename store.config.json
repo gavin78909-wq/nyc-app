@@ -55,7 +55,7 @@
     "review": {
       "firstName": "Gavin",
       "lastName": "O'Brien",
-      "email": "REPLACE",
+      "email": "gavin78909@gmail.com",
       "phone": "+1 504 908 1436",
       "demoRequired": false,
       "notes": "Five Dollar Pint shows bar deals (beer $5 or less, cocktails $10 or less) in New York City on a map. No sign-in is needed: every feature works without an account. The first screen asks the user to confirm they are 21 or older. Location is requested only while the app is in use, to sort deals by distance and to confirm check-ins; there is no background location. Deal data is researched from public sources, and each deal links to its source. The app does not sell alcohol or take payments."
