@@ -107,8 +107,9 @@ def compose(shot_path, n, out_path):
         gap = int(size * 0.14)
         y = 140
         h1 = draw_centered(d, l1, font, y, WHITE)   # actual ink height incl. comma
-        draw_centered(d, l2, font, y + max(h1, ch) + int(size * 0.10), YELLOW)
-        phone_top = 640
+        y2 = y + max(h1, ch) + int(size * 0.10)
+        h2 = draw_centered(d, l2, font, y2, YELLOW)
+        phone_top = max(640, y2 + max(h2, ch) + 70)
 
     shot = Image.open(shot_path).convert("RGB")
     sw = PHONE_W - 2 * BEZEL
