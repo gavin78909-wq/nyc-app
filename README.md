@@ -84,9 +84,9 @@ To stop the app server, click in the terminal and press `Ctrl + C`. To start aga
 ### 5. Try the loop (neighborhood map)
 
 1. Tap **My map** to show neighborhoods. Close it, then tap a bar.
-2. Tap **📍 I'm here**. The app checks your location once, and only counts it if you're within 150 m of the spot.
-3. Not at the museum? Tap **Test check-in** under the button. It skips the distance check and only shows up while you're developing (it's hidden in real App Store builds).
-4. Watch the neighborhood color in and the counter at the top go up. Tap any neighborhood to see its level.
+2. Tap **Check in**. The app checks your location once, and only counts it if you're within 150 m of the spot.
+3. Not at the bar? While you're developing, the distance check is skipped, so it counts anyway (real App Store builds do check).
+4. Open **My map** again: the neighborhood is colored in, and the list shows its level.
 
 ### If something goes wrong
 
