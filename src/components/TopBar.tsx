@@ -13,6 +13,7 @@ type Props = {
   credits?: number;
   signedIn: boolean;
   onPressAccount: () => void;
+  showAccount?: boolean; // false hides the account button (v1 ships without accounts)
 };
 
 export function TopBar(p: Props) {
@@ -30,6 +31,7 @@ export function TopBar(p: Props) {
           autoCorrect={false}
           clearButtonMode="while-editing"
         />
+        {p.showAccount !== false && (
         <Pressable onPress={p.onPressAccount} style={styles.avatar} hitSlop={8}>
           <Text style={styles.avatarText}>{p.signedIn ? '🙂' : '👤'}</Text>
           {p.credits !== undefined && (
@@ -38,6 +40,7 @@ export function TopBar(p: Props) {
             </View>
           )}
         </Pressable>
+        )}
       </View>
 
       <ScrollView

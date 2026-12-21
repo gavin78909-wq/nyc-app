@@ -364,6 +364,7 @@ function MapScreen() {
           credits={credits}
           signedIn={signedIn}
           onPressAccount={() => setShowAccount(true)}
+          showAccount={accountsEnabled}
         />
         {showHoods && neighborhoods.length > 0 && (
           <ProgressHeader

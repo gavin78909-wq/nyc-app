@@ -4,6 +4,10 @@
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { REWARD, WRONG_REASONS, WrongReason, rewardFor } from '../lib/credits';
+import { accountsEnabled } from '../lib/supabase';
+
+// Credits only matter once accounts and Ask AI are on, so v1 doesn't mention them.
+const showCredits = accountsEnabled;
 
 type Props = {
   alreadyToday: boolean;
@@ -33,7 +37,7 @@ export function VerifyCard({ alreadyToday, needsSignIn, onSignIn, onSubmit }: Pr
   if (alreadyToday && step !== 'done') {
     return (
       <View style={styles.card}>
-        <Text style={styles.doneText}>✓ You checked this spot today. Come back tomorrow for more credits.</Text>
+        <Text style={styles.doneText}>✓ You checked this spot today. Thanks!</Text>
       </View>
     );
   }
@@ -43,7 +47,7 @@ export function VerifyCard({ alreadyToday, needsSignIn, onSignIn, onSubmit }: Pr
     setError(undefined);
     try {
       const { earned } = await onSubmit(answer, r, d);
-      setResult(`Thanks! +${earned} credits`);
+      setResult(showCredits ? `Thanks! +${earned} credits` : 'Thanks! Saved on this phone.');
       setStep('done');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -57,7 +61,9 @@ export function VerifyCard({ alreadyToday, needsSignIn, onSignIn, onSubmit }: Pr
       {step === 'ask' && (
         <>
           <Text style={styles.title}>Is this deal still right?</Text>
-          <Text style={styles.sub}>Earn {REWARD.verify} AI credits for answering.</Text>
+          <Text style={styles.sub}>
+            {showCredits ? `Earn ${REWARD.verify} AI credits for answering.` : 'Your answer is saved on this phone.'}
+          </Text>
           {needsSignIn ? (
             <Pressable style={[styles.big, styles.blue]} onPress={onSignIn}>
               <Text style={styles.bigTextWhite}>Sign in to answer and earn credits</Text>
@@ -101,7 +107,9 @@ export function VerifyCard({ alreadyToday, needsSignIn, onSignIn, onSubmit }: Pr
         <>
           <Text style={styles.title}>{WRONG_REASONS.find((r) => r.key === reason)?.label}</Text>
           <Text style={styles.sub}>
-            Add the new details for {REWARD.correction} credits instead of {REWARD.verify}.
+            {showCredits
+              ? `Add the new details for ${REWARD.correction} credits instead of ${REWARD.verify}.`
+              : 'Add the new details (optional).'}
           </Text>
           <TextInput
             style={styles.input}
@@ -114,7 +122,7 @@ export function VerifyCard({ alreadyToday, needsSignIn, onSignIn, onSubmit }: Pr
           />
           <Pressable style={[styles.big, styles.blue]} disabled={busy} onPress={() => send('no', reason, details)}>
             <Text style={styles.bigTextWhite}>
-              Send · +{rewardFor({ answer: 'no', details })} credits
+              {showCredits ? `Send · +${rewardFor({ answer: 'no', details })} credits` : 'Save'}
             </Text>
           </Pressable>
           <Pressable onPress={() => setStep('reason')}>

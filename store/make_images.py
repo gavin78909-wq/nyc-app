@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
-"""Turn raw iPhone screenshots into App Store marketing images (1320x2868, RGB, no alpha).
+"""Turn raw iPhone screenshots into App Store marketing images (RGB PNG, no alpha).
+
 Usage: python3 make_images.py <input_dir> <output_dir>
+
+Input: <input_dir>/screen1.png ... screen5.png (raw simulator/device screenshots,
+any 19.5:9 size, e.g. 1320x2868 or 1206x2622).
+Output:
+  <output_dir>/screenN.png          1320x2868  iPhone 6.9" (Dynamic Island, large display)
+  <output_dir>/6.3-inch/screenN.png 1206x2622  iPhone 6.3" (Dynamic Island, medium display),
+                                               the size App Store Connect now lists as REQUIRED.
 """
 import os, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -27,7 +35,9 @@ HEADLINES = {
     5: ("LIGHT UP", "YOUR CITY"),
 }
 HERO_LINES = [("CHEAP BEERS", WHITE), ("& COCKTAILS", YELLOW), ("NEAR YOU", WHITE)]
-PILL_TEXT = "FREE \u00b7 NO ADS \u00b7 NO SIGN-UP"
+# No "FREE" here: Guideline 2.3.7 says screenshots should not include pricing information.
+PILL_TEXT = "NO ADS \u00b7 NO SIGN-UP \u00b7 21+"
+SMALL_W, SMALL_H = 1206, 2622
 USED_FONT = [None]
 
 def load_font(size):
@@ -101,7 +111,8 @@ def compose(shot_path, n, out_path):
         phone_top = max(900, py_ + ph_ + 70)
     else:
         l1, l2 = HEADLINES[n]
-        size = fit_size([l1, l2], maxw, 340, d)
+        # One size for screens 2-5 so the set reads as a series (headlines and phones line up).
+        size = fit_size([t for pair in HEADLINES.values() for t in pair], maxw, 340, d)
         font = load_font(size)
         ch = d.textbbox((0, 0), "H", font=font)[3] - d.textbbox((0, 0), "H", font=font)[1]
         gap = int(size * 0.14)
@@ -130,21 +141,28 @@ def compose(shot_path, n, out_path):
     phone.paste(shot, (BEZEL, BEZEL), body_mask((sw, sh), RADIUS - BEZEL))
     canvas.paste(phone, (px, phone_top), body_mask((pw, ph), RADIUS))
 
-    canvas.convert("RGB").save(out_path, "PNG", optimize=True)
+    canvas = canvas.convert("RGB")
+    canvas.save(out_path, "PNG", optimize=True)
+    return canvas
 
 def main():
     if len(sys.argv) != 3:
         sys.exit("Usage: python3 make_images.py <input_dir> <output_dir>")
     indir, outdir = sys.argv[1:]
     os.makedirs(outdir, exist_ok=True)
+    small_dir = os.path.join(outdir, "6.3-inch")
+    os.makedirs(small_dir, exist_ok=True)
     for n in range(1, 6):
         src = os.path.join(indir, f"screen{n}.png")
         if not os.path.exists(src):
             print(f"skip screen{n}.png (missing)")
             continue
         out = os.path.join(outdir, f"screen{n}.png")
-        compose(src, n, out)
-        print("wrote", out, "font:", USED_FONT[0])
+        img = compose(src, n, out)
+        small = os.path.join(small_dir, f"screen{n}.png")
+        # Same 19.5:9 shape (0.07% difference), so a straight resize is fine.
+        img.resize((SMALL_W, SMALL_H), Image.LANCZOS).save(small, "PNG", optimize=True)
+        print("wrote", out, "and", small, "font:", USED_FONT[0])
 
 if __name__ == "__main__":
     main()
