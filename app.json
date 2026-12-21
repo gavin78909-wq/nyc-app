@@ -1,19 +1,22 @@
 {
   "expo": {
-    "name": "NYC App",
+    "name": "Cheap Drinks NYC",
     "slug": "nyc-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true,
+      "supportsTablet": false,
       "bundleIdentifier": "com.gavin78909.nycapp",
-      "usesAppleSignIn": true
+      "usesAppleSignIn": true,
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#142846",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -36,6 +39,12 @@
       "expo-web-browser",
       "expo-apple-authentication"
     ],
-    "scheme": "nycapp"
+    "scheme": "nycapp",
+    "owner": "gavinpobrien",
+    "extra": {
+      "eas": {
+        "projectId": "b0c84ee4-339f-4b5c-91ae-4e7051c6c2f6"
+      }
+    }
   }
 }

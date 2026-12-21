@@ -54,3 +54,11 @@ export async function signInWithGoogle() {
 export async function signOut() {
   await supabase?.auth.signOut();
 }
+
+/** Permanently deletes the signed-in account (and its verifications and credits). */
+export async function deleteAccount() {
+  if (!supabase) return;
+  const { error } = await supabase.functions.invoke('delete-account');
+  if (error) throw new Error('Could not delete your account. Please try again.');
+  await supabase.auth.signOut();
+}

@@ -1,9 +1,9 @@
 // Account + credits sheet: sign in with Apple or Google, see your credits.
 
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import * as AppleAuthentication from 'expo-apple-authentication';
-import { appleSignInAvailable, signInWithApple, signInWithGoogle, signOut } from '../lib/auth';
+import { appleSignInAvailable, deleteAccount, signInWithApple, signInWithGoogle, signOut } from '../lib/auth';
 import { REWARD } from '../lib/credits';
 
 type Props = {
@@ -51,8 +51,7 @@ export function AccountSheet({ visible, onClose, accountsEnabled, email, signedI
 
         {!accountsEnabled && (
           <Text style={styles.note}>
-            Accounts aren't switched on yet, so credits are saved on this phone for now. Sign-in with Apple and Google
-            appears here once Supabase keys are added.
+            Your credits are saved on this phone. Sign-in and Ask AI are coming in a later update.
           </Text>
         )}
 
@@ -61,6 +60,21 @@ export function AccountSheet({ visible, onClose, accountsEnabled, email, signedI
             <Text style={styles.who}>Signed in{email ? ` as ${email}` : ''}</Text>
             <Pressable style={styles.outline} onPress={() => run(signOut)}>
               <Text style={styles.outlineText}>Sign out</Text>
+            </Pressable>
+            <Pressable
+              style={styles.danger}
+              onPress={() =>
+                Alert.alert(
+                  'Delete your account?',
+                  'This permanently deletes your account, credits and verifications. It cannot be undone.',
+                  [
+                    { text: 'Cancel', style: 'cancel' },
+                    { text: 'Delete', style: 'destructive', onPress: () => run(deleteAccount) },
+                  ],
+                )
+              }
+            >
+              <Text style={styles.dangerText}>Delete account</Text>
             </Pressable>
           </>
         )}
@@ -95,6 +109,8 @@ const styles = StyleSheet.create({
   handle: { alignSelf: 'center', width: 36, height: 4, borderRadius: 2, backgroundColor: '#DADCE0', marginBottom: 14 },
   credits: { fontSize: 24, fontWeight: '800', color: '#202124' },
   how: { fontSize: 14, color: '#5F6368', marginTop: 6, lineHeight: 20 },
+  danger: { marginTop: 10, paddingVertical: 12, alignItems: 'center' },
+  dangerText: { fontSize: 15, color: '#C62828', fontWeight: '600' },
   note: { fontSize: 13, color: '#B06000', marginTop: 14, lineHeight: 19 },
   who: { fontSize: 15, color: '#202124', marginTop: 16 },
   outline: { borderWidth: 1, borderColor: '#DADCE0', borderRadius: 24, paddingVertical: 12, alignItems: 'center', marginTop: 10 },

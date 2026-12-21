@@ -49,12 +49,14 @@ import { DealList, Row } from './src/components/DealList';
 import { PlaceDetails } from './src/components/PlaceDetails';
 import { AccountSheet } from './src/components/AccountSheet';
 import { AskAI } from './src/components/AskAI';
+import { AgeGate } from './src/components/AgeGate';
 import { ProgressHeader } from './src/components/ProgressHeader';
 
 export default function App() {
   return (
     <SafeAreaProvider>
       <MapScreen />
+      <AgeGate />
     </SafeAreaProvider>
   );
 }
@@ -382,9 +384,12 @@ function MapScreen() {
         <Pressable style={styles.fabSmall} onPress={() => locate(true)}>
           <Text style={styles.fabIcon}>◎</Text>
         </Pressable>
-        <Pressable style={styles.fabAsk} onPress={() => setShowAsk(true)}>
-          <Text style={styles.fabAskText}>✨ Ask AI</Text>
-        </Pressable>
+        {/* Ask AI needs accounts (Supabase + the Claude key on the server); hidden until then. */}
+        {accountsEnabled && (
+          <Pressable style={styles.fabAsk} onPress={() => setShowAsk(true)}>
+            <Text style={styles.fabAskText}>✨ Ask AI</Text>
+          </Pressable>
+        )}
       </View>
 
       <BottomSheet
