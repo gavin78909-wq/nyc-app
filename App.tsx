@@ -20,6 +20,7 @@ import {
   TIER_LABEL,
   activeDeal,
   isOnMap,
+  matchesMapFilter,
   CATEGORY_LABEL,
   categoryOf,
   describeWindows,
@@ -180,6 +181,21 @@ function MapScreen() {
     return out;
   }, [places, at, filter, query]);
 
+  // Spots that match but aren't on right now: small grey pins with their next
+  // start time, so no neighborhood looks empty late at night.
+  const laters = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const on = new Set(actives.map((a) => a.place.id));
+    const out: { place: Place; label: string }[] = [];
+    for (const p of places) {
+      if (on.has(p.id) || (q && !matchesQuery(p, q))) continue;
+      if (!p.items.some((i) => matchesMapFilter(i, filter))) continue;
+      const next = nextStart(p, at);
+      if (next) out.push({ place: p, label: laterLabel(next, at) });
+    }
+    return out;
+  }, [places, actives, at, filter, query]);
+
   const rows: Row[] = useMemo(() => {
     const list = actives.map((a) => {
       const t = me ? travelMinutes(me, a.place) : undefined;
@@ -220,7 +236,7 @@ function MapScreen() {
     setPinsLive(true);
     const t = setTimeout(() => setPinsLive(false), 800);
     return () => clearTimeout(t);
-  }, [actives, selectedId]);
+  }, [actives, laters, selectedId]);
 
   // ── Actions ──
   const verify = async (place: Place, answer: 'yes' | 'no', reason?: WrongReason, details?: string) => {
@@ -346,6 +362,20 @@ function MapScreen() {
             <DealPin label={pinLabel(a.best, categoryOf(a.place))} color={TIER_COLOR[a.tier]} selected={a.place.id === selectedId} />
           </Marker>
         ))}
+        {laters.map((l) =>
+          l.place.id === selectedId ? null : (
+            <Marker
+              key={`later-${l.place.id}`}
+              coordinate={l.place}
+              anchor={{ x: 0.5, y: 1 }}
+              tracksViewChanges={pinsLive}
+              zIndex={1}
+              onPress={() => select(l.place)}
+            >
+              <LaterPin label={l.label} />
+            </Marker>
+          ),
+        )}
         {selected && !actives.some((a) => a.place.id === selected.id) && (
           <Marker key={`off-${selected.id}`} coordinate={selected} anchor={{ x: 0.5, y: 1 }} tracksViewChanges={pinsLive}>
             <DealPin label="Not on now" color="#80868B" selected />
@@ -488,6 +518,24 @@ function matchesQuery(p: Place, q: string) {
   );
 }
 
+/** "4 PM" if it starts later today, else "Tue 4 PM". */
+function laterLabel(next: Date, at: Date) {
+  const sameDay = next.toDateString() === at.toDateString();
+  return sameDay ? formatTime(next) : `${next.toLocaleDateString('en-US', { weekday: 'short' })} ${formatTime(next)}`;
+}
+
+/** Small grey pin for a spot that isn't on yet: shows when it starts. */
+function LaterPin({ label }: { label: string }) {
+  return (
+    <View style={{ alignItems: 'center', opacity: 0.85 }}>
+      <View style={styles.laterPin}>
+        <Text style={styles.laterPinText}>{label}</Text>
+      </View>
+      <View style={[styles.pinTail, { borderTopColor: '#9AA0A6' }]} />
+    </View>
+  );
+}
+
 /** Price bubble pin, like "$5 beer". */
 function DealPin({ label, color, selected }: { label: string; color: string; selected: boolean }) {
   return (
@@ -571,6 +619,15 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: 'white',
   },
+  laterPin: {
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: 'white',
+    backgroundColor: '#9AA0A6',
+  },
+  laterPinText: { color: 'white', fontWeight: '700', fontSize: 10 },
   pinSelected: { paddingHorizontal: 11, paddingVertical: 6, borderWidth: 2.5 },
   pinText: { color: 'white', fontWeight: '800', fontSize: 12 },
   pinTextSelected: { fontSize: 14 },
