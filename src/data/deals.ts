@@ -146,6 +146,8 @@ export type Place = {
   longitude: number;
   windows: DealWindow[];
   items: DealItem[];
+  /** Google's id for this bar, for its photo (scripts/match-places.mjs). */
+  googlePlaceId?: string;
   /** Fine print, like "bar seats only". */
   note?: string;
   sourceName: string;

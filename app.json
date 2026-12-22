@@ -28,6 +28,7 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
+      "expo-router",
       [
         "expo-location",
         {
@@ -37,7 +38,15 @@
         }
       ],
       "expo-web-browser",
-      "expo-apple-authentication"
+      "expo-apple-authentication",
+      [
+        "expo-notifications",
+        {
+          "color": "#006BB6",
+          "defaultChannel": "deals",
+          "enableRemoteNotifications": false
+        }
+      ]
     ],
     "scheme": "nycapp",
     "owner": "gavinpobrien",
@@ -45,6 +54,9 @@
       "eas": {
         "projectId": "b0c84ee4-339f-4b5c-91ae-4e7051c6c2f6"
       }
+    },
+    "experiments": {
+      "typedRoutes": true
     }
   }
 }

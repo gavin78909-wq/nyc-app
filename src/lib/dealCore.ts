@@ -126,20 +126,23 @@ export function itemScore(item: DealItem, category: Category = 'happy-hour'): nu
 
 // ─────────────────────────── Filters (chips) ───────────────────────────
 
-export type Filter = 'best' | 'super' | 'free' | 'cheap-eats' | 'cocktails' | 'beer' | 'wine' | 'food' | 'oysters';
+export type Filter = 'best' | 'free' | 'cheap-eats' | 'cocktails' | 'beer' | 'wine' | 'food' | 'oysters';
 
-/** Chips on the map. With none picked the filter is 'best': everything, best first. */
-export const FILTERS: { key: Filter; label: string }[] = [
-  { key: 'super', label: 'Super deals' },
-  { key: 'beer', label: 'Beer' },
-  { key: 'cocktails', label: 'Cocktails' },
-];
+/** The Filters sheet. */
+export type Filters = {
+  drink: 'best' | 'beer' | 'cocktails'; // 'best' = both
+  superOnly: boolean;
+  sort: 'best' | 'near' | 'ending';
+};
+export const NO_FILTERS: Filters = { drink: 'best', superOnly: false, sort: 'best' };
+
+/** How many filters are on, for the button. */
+export const filterCount = (f: Filters) => Number(f.drink !== 'best') + Number(f.superOnly) + Number(f.sort !== 'best');
 
 /** What the map chips match: only drinks under the caps. */
 export function matchesMapFilter(item: DealItem, filter: Filter) {
   if (filter === 'beer') return isCheapBeer(item);
   if (filter === 'cocktails') return isCheapCocktail(item);
-  if (filter === 'super') return isCheapDrink(item) && tierFor(item) === 'steal';
   return isCheapDrink(item);
 }
 
@@ -164,8 +167,6 @@ export function matchesFilter(item: DealItem, filter: Filter, category: Category
   switch (filter) {
     case 'best':
       return true;
-    case 'super':
-      return tierFor(item, category) === 'steal';
     case 'free':
       return category === 'free';
     case 'cheap-eats':
@@ -285,11 +286,45 @@ export function shareLeft(a: Pick<ActiveDeal, 'startsAt' | 'endsAt'>, at: Date) 
   return total <= 0 ? 0 : Math.max(0, Math.min(1, (a.endsAt.getTime() - at.getTime()) / total));
 }
 
-/** The drink to show for a place that isn't on yet: its best one on that day. */
-export function bestDrinkOn(place: Place, day: Date, filter: Filter = 'best'): DealItem | undefined {
-  return place.items
-    .filter((i) => matchesMapFilter(i, filter) && (!i.days || i.days.includes(day.getDay())))
+/** Items sold on this weekday. */
+export const itemsOn = (place: Place, day: Date) =>
+  place.items.filter((i) => !i.days || i.days.includes(day.getDay()));
+
+/**
+ * The drink to show for a place: the best one that passes the filters. If the
+ * search named a drink (and not the bar), it has to be that drink.
+ */
+export function bestMatch(items: DealItem[], f: Pick<Filters, 'drink' | 'superOnly'>, query = ''): DealItem | undefined {
+  const pool = query ? itemsNamed(items, query) : items.filter(isCheapDrink);
+  return pool
+    .filter((i) => (f.drink === 'best' || matchesMapFilter(i, f.drink)) && (!f.superOnly || tierFor(i) === 'steal'))
     .sort((a, b) => itemScore(a) - itemScore(b))[0];
+}
+
+export type NightDeal = { place: Place; startsAt: Date; endsAt: Date; best: DealItem };
+
+/** A night runs from 6 AM to 6 AM, so a 2 AM deal belongs to the night before. */
+const NIGHT_START_MIN = 6 * 60;
+
+/**
+ * The deal a place has on that night (`day` is any time that day), if any.
+ * With more than one, it's the first that isn't over by `now`.
+ */
+export function dealOnNight(place: Place, day: Date, now: Date): NightDeal | undefined {
+  const deals: NightDeal[] = [];
+  for (const offset of [0, 1]) {
+    const date = new Date(day.getFullYear(), day.getMonth(), day.getDate() + offset);
+    const best = bestMatch(itemsOn(place, date), NO_FILTERS);
+    if (!best) continue;
+    for (const w of place.windows) {
+      const [start, end] = [toMin(w.start), toMin(w.end)];
+      if (!onDay(w, date) || start < NIGHT_START_MIN !== (offset === 1)) continue;
+      const at = (min: number) => new Date(date.getFullYear(), date.getMonth(), date.getDate(), 0, min);
+      deals.push({ place, best, startsAt: at(start), endsAt: at(end <= start ? end + 24 * 60 : end) });
+    }
+  }
+  deals.sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime());
+  return deals.find((d) => d.endsAt > now) ?? deals.at(-1);
 }
 
 /** Next time this place's window starts, within about 5 weeks (monthly windows). */

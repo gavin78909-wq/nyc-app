@@ -2,8 +2,9 @@
 //   Unvisited: 0 check-ins
 //   Spark:     1 check-in
 //   Regular:   3 check-ins at 3 different spots
-//   Local:     6 check-ins at 3 or more spots (the doc also asked for 2
-//              categories, but the map now only has cheap drinks)
+//   Local:     check-ins at 6 different spots, so going back to the same bar
+//              doesn't count (the doc also asked for 2 categories, but the
+//              map now only has cheap drinks)
 
 import type { CheckIn } from './checkins';
 
@@ -19,7 +20,7 @@ export const LEVEL_LABEL: Record<Level, string> = {
 export function levelFor(checkIns: CheckIn[]): Level {
   if (checkIns.length === 0) return 'unvisited';
   const spots = new Set(checkIns.map((c) => c.spotId)).size;
-  if (spots >= 3 && checkIns.length >= 6) return 'local';
+  if (spots >= 6) return 'local';
   if (spots >= 3) return 'regular';
   return 'spark';
 }
@@ -29,7 +30,7 @@ export function toNextLevel(checkIns: CheckIn[]): string | undefined {
   const level = levelFor(checkIns);
   if (level === 'local') return undefined;
   const spots = new Set(checkIns.map((c) => c.spotId)).size;
-  if (level === 'regular') return `${plural(6 - checkIns.length, 'more check-in')} to Local`;
+  if (level === 'regular') return `${plural(6 - spots, 'more bar')} to Local`;
   return `${plural(3 - spots, 'more bar')} to Regular`;
 }
 

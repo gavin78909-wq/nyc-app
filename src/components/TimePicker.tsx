@@ -156,8 +156,8 @@ const styles = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(20,32,43,0.4)' },
   sheet: {
     backgroundColor: C.white,
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
     paddingHorizontal: 16,
     paddingTop: 18,
     paddingBottom: 40,

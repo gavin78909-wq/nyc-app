@@ -1,16 +1,14 @@
 // "Is this deal still right?" Yes / No. A No asks what changed.
-// Every answer earns AI credits.
+// Every answer earns points.
 
 import { ReactNode, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { REWARD, WRONG_REASONS, WrongReason, rewardFor } from '../lib/credits';
+import { WRONG_REASONS, WrongReason } from '../lib/credits';
+import { POINTS } from '../lib/points';
 import { accountsEnabled } from '../lib/supabase';
 import { C } from '../theme';
 import { Button } from './Button';
 import { Icon } from './Icon';
-
-// Credits only matter once accounts and Ask AI are on, so v1 doesn't mention them.
-const showCredits = accountsEnabled;
 
 type Props = {
   alreadyToday: boolean;
@@ -52,7 +50,7 @@ export function VerifyCard({ alreadyToday, needsSignIn, onSignIn, onSubmit, chil
     setError(undefined);
     try {
       const { earned } = await onSubmit(answer, r, d);
-      setResult(showCredits ? `Thanks! +${earned} credits` : 'Thanks! Saved on this phone.');
+      setResult(`Thanks! +${earned} points${accountsEnabled ? '' : ', saved on this phone'}`);
       setStep('done');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -67,7 +65,7 @@ export function VerifyCard({ alreadyToday, needsSignIn, onSignIn, onSubmit, chil
         <>
           <Text style={styles.title}>Is this deal still right?</Text>
           {children}
-          {showCredits && <Text style={styles.sub}>Earn {REWARD.verify} credits for answering.</Text>}
+          <Text style={styles.sub}>Your answer earns {POINTS.confirm} points.</Text>
           {needsSignIn ? (
             <Button label="Sign in to answer" onPress={onSignIn} style={styles.gap} />
           ) : (
@@ -111,9 +109,7 @@ export function VerifyCard({ alreadyToday, needsSignIn, onSignIn, onSubmit, chil
         <>
           <Text style={styles.title}>{WRONG_REASONS.find((r) => r.key === reason)?.label}</Text>
           <Text style={styles.sub}>
-            {showCredits
-              ? `Add the new details for ${REWARD.correction} credits instead of ${REWARD.verify}.`
-              : 'Add the new details (optional).'}
+            Say what's new for {POINTS.correct} points instead of {POINTS.confirm}.
           </Text>
           <TextInput
             style={styles.input}
@@ -125,7 +121,7 @@ export function VerifyCard({ alreadyToday, needsSignIn, onSignIn, onSubmit, chil
             maxLength={500}
           />
           <Button
-            label={showCredits ? `Send for ${rewardFor({ answer: 'no', details })} credits` : 'Save'}
+            label={`Send for ${details.trim() ? POINTS.correct : POINTS.confirm} points`}
             disabled={busy}
             onPress={() => send('no', reason, details)}
             style={styles.gap}
@@ -145,10 +141,11 @@ export function VerifyCard({ alreadyToday, needsSignIn, onSignIn, onSubmit, chil
 
 const styles = StyleSheet.create({
   card: {
-    marginTop: 24,
-    paddingVertical: 16,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderBottomWidth: StyleSheet.hairlineWidth,
+    marginTop: 12,
+    padding: 16,
+    borderRadius: 18,
+    backgroundColor: C.white,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: C.line,
   },
   title: { fontSize: 17, fontWeight: '700', color: C.ink },

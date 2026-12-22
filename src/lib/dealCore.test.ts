@@ -10,7 +10,8 @@ import {
   isOnMap,
   itemScore,
   itemsNamed,
-  matchesMapFilter,
+  bestMatch,
+  dealOnNight,
   shareLeft,
   matchesFilter,
   offText,
@@ -209,11 +210,18 @@ test('knows how much of the deal is left, also past midnight', () => {
   assert.equal(shareLeft(a, at), 0.25);
 });
 
-test('the Super deals chip keeps only drinks under the super price', () => {
-  const beer = (price: number) => ({ label: 'Beer', kind: 'beer' as const, price });
-  assert.equal(matchesMapFilter(beer(4), 'super'), true);
-  assert.equal(matchesMapFilter(beer(5), 'super'), false);
-  assert.equal(matchesMapFilter({ label: 'Fries', kind: 'food', price: 3 }, 'super'), false);
+test('filters pick the drink to show', () => {
+  const items: DealItem[] = [
+    { label: 'Tecate', kind: 'beer', price: 4 },
+    { label: 'Margarita', kind: 'cocktail', price: 9 },
+    { label: 'Fries', kind: 'food', price: 3 },
+  ];
+  const f = { drink: 'best' as const, superOnly: false };
+  assert.equal(bestMatch(items, f)?.label, 'Tecate');
+  assert.equal(bestMatch(items, { ...f, drink: 'cocktails' })?.label, 'Margarita');
+  assert.equal(bestMatch(items, { drink: 'cocktails', superOnly: true }), undefined);
+  assert.equal(bestMatch(items, f, 'marg')?.price, 9);
+  assert.equal(bestMatch(items, { ...f, drink: 'beer' }, 'marg'), undefined);
 });
 
 test('a drink search finds that drink, cheapest first', () => {
@@ -225,4 +233,19 @@ test('a drink search finds that drink, cheapest first', () => {
   ];
   assert.deepEqual(itemsNamed(items, ' MARG ').map((i) => i.price), [7, 9]);
   assert.deepEqual(itemsNamed(items, ''), []);
+});
+
+test('the deal on a night: 2 AM belongs to the night before', () => {
+  const bar = place('late', {
+    windows: [
+      { days: [2], start: '02:00', end: '04:00' },
+      { days: [1], start: '15:00', end: '19:00' },
+    ],
+  });
+  const monday = new Date(2026, 11, 21, 12);
+  const start = (now: Date) => dealOnNight(bar, monday, now)?.startsAt;
+  assert.deepEqual(start(new Date(2026, 11, 21, 17)), new Date(2026, 11, 21, 15));
+  // Once the first is over, the late one is next.
+  assert.deepEqual(start(new Date(2026, 11, 21, 20)), new Date(2026, 11, 22, 2));
+  assert.equal(dealOnNight(place('weekdays'), new Date(2026, 11, 26, 12), monday), undefined);
 });

@@ -16,12 +16,13 @@ test('levels go Spark, Regular, Local with drink spots alone', () => {
   assert.equal(levelFor(visits('a')), 'spark');
   assert.equal(levelFor(visits('a', 'a', 'a', 'a', 'a', 'a')), 'spark');
   assert.equal(levelFor(visits('a', 'b', 'c')), 'regular');
-  assert.equal(levelFor(visits('a', 'b', 'c', 'a', 'b', 'c')), 'local');
+  assert.equal(levelFor(visits('a', 'b', 'c', 'a', 'b', 'c')), 'regular');
+  assert.equal(levelFor(visits('a', 'b', 'c', 'd', 'e', 'f')), 'local');
 });
 
 test('says what the next level takes', () => {
   assert.equal(toNextLevel(visits('a')), '2 more bars to Regular');
   assert.equal(toNextLevel(visits('a', 'b')), '1 more bar to Regular');
-  assert.equal(toNextLevel(visits('a', 'b', 'c')), '3 more check-ins to Local');
-  assert.equal(toNextLevel(visits('a', 'b', 'c', 'a', 'b', 'c')), undefined);
+  assert.equal(toNextLevel(visits('a', 'b', 'c')), '3 more bars to Local');
+  assert.equal(toNextLevel(visits('a', 'b', 'c', 'd', 'e', 'f')), undefined);
 });

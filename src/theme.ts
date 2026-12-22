@@ -22,6 +22,8 @@ export const C = {
   muted: '#5C6873',
   line: '#E3E7EA',
   fill: '#F2F4F6',
+  /** Behind white cards. */
+  page: '#F1F4F7',
   off: '#8A949D',
   white: '#FFFFFF',
   warnText: '#7A4100',

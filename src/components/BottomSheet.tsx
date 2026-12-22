@@ -17,11 +17,9 @@ export type SheetScroll = {
 type Props = {
   header: ReactNode;
   children: (scroll: SheetScroll) => ReactNode;
-  /** Pinned to the bottom of the screen, over the sheet. */
-  footer?: ReactNode;
-  footerHeight?: number;
   /** Rides on top of the sheet (map buttons). */
   floating?: ReactNode;
+  floatingHeight?: number;
   /** Heights from the bottom of the screen, safe area included. */
   peek: number;
   half: number;
@@ -33,7 +31,7 @@ type Props = {
   onStop?: (stop: Stop) => void;
 };
 
-export function BottomSheet({ header, children, footer, footerHeight = 0, floating, peek, half, topGap, goTo, onStop }: Props) {
+export function BottomSheet({ header, children, floating, floatingHeight = 48, peek, half, topGap, goTo, onStop }: Props) {
   const { height: screenH } = useWindowDimensions();
   const fullH = screenH - topGap;
   const heights = useMemo(
@@ -108,7 +106,7 @@ export function BottomSheet({ header, children, footer, footerHeight = 0, floati
           pointerEvents={isFull ? 'none' : 'box-none'}
           style={[
             styles.floating,
-            { top: topGap - 60 },
+            { top: topGap - floatingHeight - 12, height: floatingHeight },
             move,
             { opacity: y.interpolate({ inputRange: [0, 80], outputRange: [0, 1], extrapolate: 'clamp' }) },
           ]}
@@ -129,7 +127,7 @@ export function BottomSheet({ header, children, footer, footerHeight = 0, floati
           {header}
         </View>
         <View
-          style={[styles.body, { paddingBottom: fullH - visible + footerHeight }]}
+          style={[styles.body, { paddingBottom: fullH - visible }]}
           {...(isFull ? undefined : pan.panHandlers)}
         >
           {children({
@@ -138,21 +136,20 @@ export function BottomSheet({ header, children, footer, footerHeight = 0, floati
           })}
         </View>
       </Animated.View>
-      {footer && <View style={[styles.footer, { height: footerHeight }]}>{footer}</View>}
     </>
   );
 }
 
 const styles = StyleSheet.create({
-  floating: { position: 'absolute', left: 12, right: 12, height: 48, flexDirection: 'row', gap: 10 },
+  floating: { position: 'absolute', left: 12, right: 12, flexDirection: 'row', alignItems: 'flex-end', gap: 10 },
   sheet: {
     position: 'absolute',
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: C.white,
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
+    backgroundColor: C.page,
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
     shadowColor: C.ink,
     shadowOpacity: 0.14,
     shadowRadius: 12,
@@ -162,14 +159,4 @@ const styles = StyleSheet.create({
   handleArea: { alignItems: 'center', paddingTop: 8, paddingBottom: 8 },
   handle: { width: 36, height: 5, borderRadius: 3, backgroundColor: '#CDD3D8' },
   body: { flex: 1 },
-  footer: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: C.white,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: C.line,
-    elevation: 13,
-  },
 });

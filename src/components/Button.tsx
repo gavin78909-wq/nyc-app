@@ -36,8 +36,8 @@ export function Button({ label, onPress, kind = 'primary', icon, disabled, style
 
 const styles = StyleSheet.create({
   base: {
-    minHeight: 48,
-    borderRadius: 12,
+    minHeight: 50,
+    borderRadius: 14,
     paddingHorizontal: 16,
     flexDirection: 'row',
     gap: 8,
