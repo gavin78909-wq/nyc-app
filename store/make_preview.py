@@ -85,7 +85,7 @@ def rounded_icon(icon, tmp, size=360):
 
 
 INTRO_LEN = 2.5
-INTRO_LINES = [("NO ADS.", (255, 255, 255)), ("NO SIGN-UP.", (255, 255, 255)), ("JUST CHEAP DRINKS.", (0xFF, 0xC4, 0x00))]
+INTRO_LINES = [("NO ADS.", (255, 255, 255)), ("NO SIGN-UP.", (255, 255, 255)), ("JUST CHEAP DRINKS.", (0xFF, 0x82, 0x00))]
 SANS_CANDIDATES = ["/System/Library/Fonts/Helvetica.ttc", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
 
 
@@ -111,7 +111,7 @@ def intro_card(icon, font_path, tmp):
     """Full-frame RGBA title card: navy dim layer (footage shows through), icon,
     three lines of big text, opaque yellow band at the bottom with name + tagline."""
     from PIL import Image, ImageDraw, ImageFont
-    navy, yellow = (0x0B, 0x14, 0x24), (0xFF, 0xC4, 0x00)
+    navy, yellow = (0x00, 0x3A, 0x63), (0xFF, 0x82, 0x00)
     im = Image.new("RGBA", (W, H), navy + (int(255 * 0.80),))
     d = ImageDraw.Draw(im)
     band_top = int(H * 0.80)
@@ -146,8 +146,8 @@ def intro_card(icon, font_path, tmp):
     _, nh = cap(name)
     _, th = cap(tag)
     by = band_top + ((H - band_top) - (nh + 30 + th)) // 2
-    centred("FIVE DOLLAR PINT", name, by, navy + (255,))
-    centred("THE CHEAP DRINK MAP FOR NYC", tag, by + nh + 30, navy + (255,))
+    centred("FIVE DOLLAR PINT", name, by, (255, 255, 255, 255))
+    centred("THE CHEAP DRINK MAP FOR NYC", tag, by + nh + 30, (255, 255, 255, 255))
     out = os.path.join(tmp, "intro.png")
     im.save(out)
     return out
