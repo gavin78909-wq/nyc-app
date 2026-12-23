@@ -2,12 +2,20 @@
 // credit per question.
 //
 // Deploy (one time, from the nyc-app folder):
-//   npx supabase functions deploy ask-deals
+//   npx supabase functions deploy ask-deals --no-verify-jwt
 //   npx supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
 // The key stays on Supabase's servers. It is never put in the app.
 
 import Anthropic from 'npm:@anthropic-ai/sdk';
 import { createClient } from 'npm:@supabase/supabase-js@2';
+
+// Supabase puts these here. The older names stop working in early 2027.
+const keyFor = (name: string, old: string) => {
+  const keys = Deno.env.get(name);
+  return keys ? JSON.parse(keys).default : Deno.env.get(old)!;
+};
+const SECRET_KEY = keyFor('SUPABASE_SECRET_KEYS', 'SUPABASE_SERVICE_ROLE_KEY');
+const PUBLIC_KEY = keyFor('SUPABASE_PUBLISHABLE_KEYS', 'SUPABASE_ANON_KEY');
 
 const SYSTEM = `You help people in New York City find cheap drinks: beer for $5 or less and cocktails for $10 or less.
 Answer only from the deals JSON you are given. Never invent a bar, price or time.
@@ -32,13 +40,10 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
 
   const url = Deno.env.get('SUPABASE_URL')!;
-  const authHeader = req.headers.get('Authorization') ?? '';
+  const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer /i, '');
 
   // Who is asking?
-  const asUser = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!, {
-    global: { headers: { Authorization: authHeader } },
-  });
-  const { data: userData } = await asUser.auth.getUser();
+  const { data: userData } = await createClient(url, PUBLIC_KEY).auth.getUser(token);
   const user = userData.user;
   if (!user) return json({ error: 'Sign in to use Ask AI.' }, 401);
 
@@ -53,7 +58,7 @@ Deno.serve(async (req) => {
   }
 
   // Spend the credit first, so a failed payment can't get a free answer.
-  const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+  const admin = createClient(url, SECRET_KEY);
   const { data: balance, error: spendError } = await admin.rpc('spend_credit', { p_user: user.id });
   if (spendError) {
     return json({ error: 'You are out of credits. Confirm a deal or two to earn more.' }, 402);

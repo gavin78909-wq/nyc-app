@@ -13,9 +13,8 @@ What's set up in the repo, and the few steps only the Apple account owner can do
 - `store.config.json`: the App Store listing (description, keywords, category,
   age rating, review notes). Push it with `npx eas-cli@latest metadata:push`.
 - 21+ check on first launch (`src/components/Onboarding.tsx`).
-- Sign-in only shows when the Supabase keys are in the build. EAS can't see your
-  `.env`, so add `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`
-  as EAS environment variables (production) before a build with accounts. "Delete
+- Sign-in only shows when the Supabase address and public key are in the build.
+  They're in `eas.json` (both are meant to be public; secret keys never go there). "Delete
   account" is on the Profile tab (Apple requires it), backed by
   `supabase/functions/delete-account`.
 

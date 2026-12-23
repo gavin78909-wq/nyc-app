@@ -125,7 +125,7 @@ Until you do this, everything is saved on the phone so you can test the rest. Ab
 ### 1. Supabase project
 
 1. At [supabase.com](https://supabase.com), create a new project (e.g. `nyc-app`).
-2. **SQL Editor → New query**: paste and **Run** each file in [`supabase/migrations/`](supabase/migrations), in order (0001 to 0004). They make the price checks and points, the live deals feed, each account's saved bars and plan, suggestions, and the photo limit.
+2. **SQL Editor → New query**: paste and **Run** each file in [`supabase/migrations/`](supabase/migrations), in order (0001 to 0005). They make the price checks and points, the live deals feed, each account's saved bars and plan, suggestions, the photo limit, and who may read what.
 3. **Project Settings → API**: copy the **Project URL** and the **anon public** key into `.env` (copy `.env.example` to `.env` first):
    ```
    EXPO_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
@@ -138,9 +138,9 @@ Until you do this, everything is saved on the phone so you can test the rest. Ab
 
 In Supabase: **Authentication → Sign In / Providers**.
 
-- **Apple:** turn it on. Under "Client IDs", add `host.exp.Exponent` (that's Expo Go, for testing) and `com.gavin78909.nycapp` (the real app). Reuse the Apple keys from your other app if Supabase asks for a secret key (only needed for web sign-in).
+- **Apple:** turn it on. Under "Client IDs", add `com.gavin78909.nycapp`. (`host.exp.Exponent` makes it work in Expo Go too, but any Expo Go project could then sign in as your users, so don't leave it on.) Reuse the Apple keys from your other app if Supabase asks for a secret key (only needed for web sign-in).
 - **Google:** turn it on and paste the Client ID and Secret from your other app's Google Cloud **Web** OAuth client. In Google Cloud, add `https://xxxx.supabase.co/auth/v1/callback` to that client's authorized redirect URIs.
-- **Authentication → URL Configuration → Redirect URLs:** add `nycapp://**` and `exp://**`, so Google sign-in can come back to the app.
+- **Authentication → URL Configuration → Redirect URLs:** add `nycapp://**` (and `exp://**` only while testing in Expo Go), so Google sign-in can come back to the app.
 
 ### 3. Deleting an account
 
@@ -149,7 +149,7 @@ Apple requires this to work in the app. From the `nyc-app` folder (Replit Shell 
 ```bash
 npx supabase login
 npx supabase link --project-ref xxxx          # xxxx = the id in your Supabase URL
-npx supabase functions deploy delete-account
+npx supabase functions deploy delete-account --no-verify-jwt
 ```
 
 Apple also asks apps to unlink "Sign in with Apple" when someone deletes their account. For that, make a key at [developer.apple.com](https://developer.apple.com/account/resources/authkeys/list) with **Sign in with Apple** ticked, download the `.p8` file (you can only do that once), and add three secrets:
@@ -175,7 +175,7 @@ The function stops at 1,000 photos a month, and cards go back to showing the pri
 ### 5. Ask AI (your Claude key stays on the server)
 
 ```bash
-npx supabase functions deploy ask-deals
+npx supabase functions deploy ask-deals --no-verify-jwt
 npx supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
 ```
 
