@@ -1,0 +1,45 @@
+# Finds the Google place id of each bar that has none yet, so the app can show
+# its photo, and commits the ids to data/deals.json. Runs when bars change, or
+# from the Actions tab. Needs the GOOGLE_PLACES_API_KEY secret; does nothing
+# without it. See README, "Photos of the bars".
+
+name: Match bar photos
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'claude/**']
+    paths: [data/deals.json, .github/workflows/match-photos.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: match-photos-${{ github.ref }}
+
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Match
+        if: env.GOOGLE_PLACES_API_KEY != ''
+        run: node scripts/match-places.mjs
+
+      - name: Save the ids
+        if: ${{ !cancelled() }}
+        run: |
+          git diff --quiet data/deals.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Match bars to their Google places' data/deals.json
+          git pull --rebase
+          git push
