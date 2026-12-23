@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T08:16:40.862Z",
+  "updatedAt": "2026-12-23T20:55:37.949Z",
   "places": [
     {
       "id": "hole-in-the-wall-wburg",
@@ -14438,7 +14438,8 @@
       ],
       "sourceName": "5pm.nyc: Williamsburg",
       "sourceUrl": "https://5pm.nyc/williamsburg/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJv6BWj19ZwokRISnmtQh0HTQ"
     },
     {
       "id": "fiction-bar-wburg",
@@ -14515,7 +14516,8 @@
       ],
       "sourceName": "5pm.nyc: Williamsburg",
       "sourceUrl": "https://5pm.nyc/williamsburg/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJwW2hRvJZwokR2SJYVjP97v8"
     },
     {
       "id": "the-sparrow-wburg",
@@ -14576,7 +14578,8 @@
       ],
       "sourceName": "5pm.nyc: Williamsburg",
       "sourceUrl": "https://5pm.nyc/williamsburg/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJfdGyB_lbwokRhM-HQp-h2b4"
     },
     {
       "id": "the-woods-wburg",
@@ -14617,7 +14620,8 @@
       ],
       "sourceName": "5pm.nyc: Williamsburg",
       "sourceUrl": "https://5pm.nyc/williamsburg/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJNaaqo9hbwokRhf0e1A8UyYQ"
     },
     {
       "id": "ore-wburg",
@@ -14659,7 +14663,8 @@
       "note": "Monday runs until close",
       "sourceName": "5pm.nyc: Williamsburg",
       "sourceUrl": "https://5pm.nyc/williamsburg/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJMesbUFZZwokR3Hebyyzzld0"
     },
     {
       "id": "the-charleston-wburg",
@@ -14706,7 +14711,8 @@
       "note": "5pm.nyc lists Mon-Fri 12-8pm, but the bar's site says it opens at 3pm weekdays",
       "sourceName": "5pm.nyc: Cheapest Happy Hours NYC",
       "sourceUrl": "https://5pm.nyc/cheapest-happy-hours-nyc/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJA6tWv11ZwokRcLSGvY7aKYE"
     },
     {
       "id": "dollys-swing-and-dive-wburg",
@@ -14737,7 +14743,8 @@
       ],
       "sourceName": "5pm.nyc: Greenpoint",
       "sourceUrl": "https://5pm.nyc/greenpoint/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ2aYxV11ZwokRiEEXin5ux4U"
     },
     {
       "id": "chino-grande-wburg",
@@ -14768,7 +14775,8 @@
       ],
       "sourceName": "Stoop: Chino Grande",
       "sourceUrl": "https://www.stoop.bar/happy-hour/williamsburg/chino-grande",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJn2Dw_ctZwokR2D6QhavjGmM"
     },
     {
       "id": "bright-side-wburg",
@@ -14804,7 +14812,8 @@
       ],
       "sourceName": "Stoop: Bright Side",
       "sourceUrl": "https://www.stoop.bar/happy-hour/williamsburg/bright-side",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJA8fPSJ9ZwokRDQyUg27HU2I"
     },
     {
       "id": "super-burrito-wburg",
@@ -14840,7 +14849,8 @@
       ],
       "sourceName": "Stoop: Super Burrito",
       "sourceUrl": "https://www.stoop.bar/happy-hour/williamsburg/super-burrito",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJt_4pzH5ZwokRjeIDpsTgNBA"
     },
     {
       "id": "monarch-izakaya-wburg",
@@ -14902,7 +14912,8 @@
       ],
       "sourceName": "Stoop: TABÚ Williamsburg",
       "sourceUrl": "https://www.stoop.bar/happy-hour/williamsburg/tabu-williamsburg",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ7Tic54tZwokREeoJef4z9Dg"
     },
     {
       "id": "beco-wburg",
@@ -14933,7 +14944,8 @@
       ],
       "sourceName": "The Local Plate: 30 Best Happy Hours in Williamsburg & Greenpoint",
       "sourceUrl": "https://thelocalplate.substack.com/p/7-the-30-best-happy-hours-in-williamsburg",
-      "lastChecked": "2025-06-20"
+      "lastChecked": "2025-06-20",
+      "googlePlaceId": "ChIJz8yUVVpZwokRZOUIXfXtbV8"
     },
     {
       "id": "surf-bar-wburg",
@@ -14960,7 +14972,8 @@
       "note": "Also $1 off featured drinks",
       "sourceName": "The Local Plate: 30 Best Happy Hours in Williamsburg & Greenpoint",
       "sourceUrl": "https://thelocalplate.substack.com/p/7-the-30-best-happy-hours-in-williamsburg",
-      "lastChecked": "2025-06-20"
+      "lastChecked": "2025-06-20",
+      "googlePlaceId": "ChIJtce4711ZwokRYrxdYP7sJk4"
     },
     {
       "id": "dar525-wburg",
@@ -15027,7 +15040,8 @@
       ],
       "sourceName": "The Local Plate: 30 Best Happy Hours in Williamsburg & Greenpoint",
       "sourceUrl": "https://thelocalplate.substack.com/p/7-the-30-best-happy-hours-in-williamsburg",
-      "lastChecked": "2025-06-20"
+      "lastChecked": "2025-06-20",
+      "googlePlaceId": "ChIJYzGsnstZwokRkcK34hMLbV0"
     },
     {
       "id": "breeze-gp",
@@ -15094,7 +15108,8 @@
       "note": "Except holidays; Tequila Tuesday all day: $9.99 Juju, $10 tequila soda",
       "sourceName": "Breeze: Happy Hour",
       "sourceUrl": "https://breezebk.com/happy-hour/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJayMXxXBZwokRq41Uj462dS0"
     },
     {
       "id": "nerina-gp",
@@ -15136,7 +15151,8 @@
       "note": "Bar only",
       "sourceName": "Nerina: Happy Hour menu",
       "sourceUrl": "https://nerinanyc.com/menus/happy-hour/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJtzHzeUFZwokRVrZjWJ3tlwY"
     },
     {
       "id": "brooklyn-safehouse-gp",
@@ -15168,7 +15184,8 @@
       "note": "Regular price, open until 4am daily; beer from $4. Free pool and daily happy hour (5pm.nyc: 4-7pm)",
       "sourceName": "Brooklyn Safehouse",
       "sourceUrl": "http://www.brooklynsafehouse.com/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJcTP9sUFZwokRDMgFnqWAqgI"
     },
     {
       "id": "leroys-gp",
@@ -15200,7 +15217,8 @@
       "note": "Also weekends until 6pm",
       "sourceName": "5pm.nyc: Greenpoint",
       "sourceUrl": "https://5pm.nyc/greenpoint/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJbfyMKL9ZwokRNaAxnXt-zs0"
     },
     {
       "id": "rays-hometown-bar-gp",
@@ -15257,7 +15275,8 @@
       "note": "All night Sun-Tue (until 1am)",
       "sourceName": "Stoop: Ray's Hometown Bar",
       "sourceUrl": "https://www.stoop.bar/happy-hour/greenpoint/rays-hometown-bar",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJY5xKpl1ZwokR-CYLp7KTZOg"
     },
     {
       "id": "pierozek-gp",
@@ -15288,7 +15307,8 @@
       ],
       "sourceName": "Stoop: Pierozek",
       "sourceUrl": "https://www.stoop.bar/happy-hour/greenpoint/pierozek",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJl-l0rSdZwokReqiZ7S2yx0A"
     },
     {
       "id": "lovebirds-gp",
@@ -15320,7 +15340,8 @@
       "note": "Also Wed-Fri afternoons (source lists both 3-6pm and 4-7pm)",
       "sourceName": "Stoop: Lovebirds Wine Bar + Bistro",
       "sourceUrl": "https://www.stoop.bar/happy-hour/greenpoint/lovebirds-wine-bar-bistro",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJF7ZQJwhZwokRQ1NMKWeeF1E"
     },
     {
       "id": "good-bar-gp",
@@ -15367,7 +15388,8 @@
       "note": "The Local Plate (2025) lists weekdays only",
       "sourceName": "5pm.nyc: Greenpoint",
       "sourceUrl": "https://5pm.nyc/greenpoint/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJYZJAInZZwokR-egDr2ZzHvk"
     },
     {
       "id": "casanova-gp",
@@ -15430,7 +15452,8 @@
       "note": "Same building as Sereneco and Greenpoint Fish",
       "sourceName": "5pm.nyc: Greenpoint",
       "sourceUrl": "https://5pm.nyc/greenpoint/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJE6U0R0BZwokRqbil1N5FfAM"
     },
     {
       "id": "brew-inn-gp",
@@ -15504,7 +15527,8 @@
       "note": "Free hot dog with any beer or wine",
       "sourceName": "happy-hour.nyc: The Rabbit Hole",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-rabbit-hole-astoria",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ_TMNcG1fwokRlh5tmuT06g0"
     },
     {
       "id": "the-ditty-ast",
@@ -15545,7 +15569,8 @@
       ],
       "sourceName": "happy-hour.nyc: The Ditty",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-ditty",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ72J3O2ZfwokRKcyw_siw980"
     },
     {
       "id": "la-vecina-ast",
@@ -15581,7 +15606,8 @@
       ],
       "sourceName": "happy-hour.nyc: La Vecina",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/la-vecina-astoria",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ89r45T5fwokR5f2XdUI3-kE"
     },
     {
       "id": "sweet-afton-ast",
@@ -15618,7 +15644,8 @@
       "note": "Starred cocktails only (e.g. Dirty Pickle Martini, Espresso Martini)",
       "sourceName": "happy-hour.nyc: Sweet Afton",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/sweet-afton",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJWx0TrzhfwokRjlhD_Yop39c"
     },
     {
       "id": "deja-vu-ast",
@@ -15660,7 +15687,8 @@
       "note": "Closed Mondays. Venue's own pages conflict on hours (profile lists Tue-Thu all day, Fri-Sun 4-9pm); confirm.",
       "sourceName": "happy-hour.nyc: Astoria",
       "sourceUrl": "https://happy-hour.nyc/queens/astoria-happy-hour",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-14",
+      "googlePlaceId": "ChIJS2UuzkBfwokRgeoJPClbPOk"
     },
     {
       "id": "jack-jones-ast",
@@ -15706,7 +15734,8 @@
       ],
       "sourceName": "happy-hour.nyc: Jack Jones",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/jack-jones",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJE7kgU29fwokR5iqrSYA3aXQ"
     },
     {
       "id": "hutch-ast",
@@ -15732,7 +15761,8 @@
       ],
       "sourceName": "happy-hour.nyc: Hutch Astoria",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/hutch-astoria",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJZ30p1aFfwokRNqTe7W7ymfg"
     },
     {
       "id": "moms-kitchen-ast",
@@ -15779,7 +15809,8 @@
       "note": "Sunday from 4pm until close. Flavored margaritas $1 more.",
       "sourceName": "happy-hour.nyc: Mom's Kitchen & Bar",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/moms-kitchen-and-bar",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJg3PSVDhfwokR24ybwNy-9Ho"
     },
     {
       "id": "olivers-ast",
@@ -15836,7 +15867,8 @@
       "note": "Also nightly 10pm to close",
       "sourceName": "happy-hour.nyc: Oliver's Astoria",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/olivers-astoria",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ92yHlTtfwokRbNk2Xo2iVQE"
     },
     {
       "id": "parlay-ast",
@@ -15893,7 +15925,8 @@
       "note": "Excludes holidays and special events",
       "sourceName": "happy-hour.nyc: Parlay Astoria",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/parlay-astoria",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJhXSA8wxfwokRD_AZ3ztYmM8"
     },
     {
       "id": "sacs-place-ast",
@@ -15930,7 +15963,8 @@
       "note": "Dine-in only; closed Tuesdays",
       "sourceName": "happy-hour.nyc: Sac's Place",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/sacs-place",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ9yi_ITdfwokR-NlVT6D9tMw"
     },
     {
       "id": "spanglish-ast",
@@ -16052,7 +16086,8 @@
       ],
       "sourceName": "happy-hour.nyc: Sweet Spot",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/sweet-spot-sporting-lounge-and-restaurant",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJKSgcVV1fwokRZsrIa2XnIKM"
     },
     {
       "id": "the-wolfhound-ast",
@@ -16088,7 +16123,8 @@
       ],
       "sourceName": "happy-hour.nyc: The Wolfhound",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-wolfhound-queens",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ4auICj9fwokROuSvcJQMppw"
     },
     {
       "id": "wylies-ast",
@@ -16144,7 +16180,8 @@
       ],
       "sourceName": "happy-hour.nyc: Wylie's Astoria",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/wylies-astoria",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJoV6HUABfwokRzyOhCyDpd1o"
     },
     {
       "id": "ruta-oaxaca-ast",
@@ -16186,7 +16223,8 @@
       "note": "Bar and outdoor seating only. Also $10 margaritas all day Sunday.",
       "sourceName": "happy-hour.nyc: Ruta Oaxaca",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/ruta-oaxaca",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJl_vq3odfwokRa-8QKSQI3Ys"
     },
     {
       "id": "ritmos-60-ast",
@@ -16227,7 +16265,8 @@
       ],
       "sourceName": "happy-hour.nyc: Ritmos 60",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/ritmos-60",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJM4vjdztfwokRI92V6X8wHXo"
     },
     {
       "id": "sala-astoria-ast",
@@ -16290,7 +16329,8 @@
       "note": "Bar only except Monday (whole restaurant)",
       "sourceName": "happy-hour.nyc: Sala Astoria",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/sala-astoria",
-      "lastChecked": "2026-10-23"
+      "lastChecked": "2026-10-23",
+      "googlePlaceId": "ChIJAbsLZZVfwokRaPB3n0fqHuI"
     },
     {
       "id": "lilys-ast",
@@ -16352,7 +16392,8 @@
       "note": "Deals all day, every day",
       "sourceName": "happy-hour.nyc: Lily's",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/lilys",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ29akrDlfwokRcKncf-SQ7bU"
     },
     {
       "id": "the-bonnie-ast",
@@ -16394,7 +16435,8 @@
       "note": "'$10 After 10' late-night deal. Earlier HH (Mon-Thu 4-7, Fri noon-7) is $2 off select drafts, wine, wells.",
       "sourceName": "happy-hour.nyc: The Bonnie",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-bonnie",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJIXxptEJfwokRRzu3bQietPo"
     },
     {
       "id": "la-cevicheria-de-mole-ast",
@@ -16540,7 +16582,8 @@
       ],
       "sourceName": "5pm.nyc: Astoria",
       "sourceUrl": "https://5pm.nyc/astoria/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ_dOjmQZfwokR5e4P-7RVujI"
     },
     {
       "id": "honey-fitz-ast",
@@ -16567,7 +16610,8 @@
       "note": "Also $2 off beers and house wine",
       "sourceName": "5pm.nyc: Astoria",
       "sourceUrl": "https://5pm.nyc/astoria/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJv1yKTgBfwokRVJnykiW945I"
     },
     {
       "id": "drinkology-ast",
@@ -16598,7 +16642,8 @@
       ],
       "sourceName": "5pm.nyc: Astoria",
       "sourceUrl": "https://5pm.nyc/astoria/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJUSvTeP9fwokR2KFysbirIn4"
     },
     {
       "id": "the-last-word-ast",
@@ -16630,7 +16675,8 @@
       "note": "'Margarita Madness'; happy-hour.nyc lists Tue-Thu 6-8pm, confirm times",
       "sourceName": "5pm.nyc: Astoria",
       "sourceUrl": "https://5pm.nyc/astoria/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJl_wjyWdfwokRf_bKcACVHS4"
     },
     {
       "id": "murphys-sports-bar-ast",
@@ -16676,7 +16722,8 @@
       ],
       "sourceName": "5pm.nyc: Astoria",
       "sourceUrl": "https://5pm.nyc/astoria/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ-7Y_5PdfwokRsdFnAUvtjsw"
     },
     {
       "id": "mad-donkey-ast",
@@ -16702,7 +16749,8 @@
       ],
       "sourceName": "5pm.nyc: Astoria",
       "sourceUrl": "https://5pm.nyc/astoria/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJXwfMPy5fwokRuz6hCTUpZ9o"
     },
     {
       "id": "truth-restaurant-ast",
@@ -16728,7 +16776,8 @@
       ],
       "sourceName": "5pm.nyc: Astoria",
       "sourceUrl": "https://5pm.nyc/astoria/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJx9TFWhBfwokRjqfzfLhojJo"
     },
     {
       "id": "the-pomeroy-ast",
@@ -16769,7 +16818,8 @@
       ],
       "sourceName": "5pm.nyc: Astoria",
       "sourceUrl": "https://5pm.nyc/astoria/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ0-b5H2ZfwokRtFGurZEYQpw"
     },
     {
       "id": "psari-ast",
@@ -16806,7 +16856,8 @@
       "note": "happy-hour.nyc lists Mon-Thu only; confirm Friday",
       "sourceName": "5pm.nyc: Astoria",
       "sourceUrl": "https://5pm.nyc/astoria/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJqe-Kai5fwokRo43jYIv3-DM"
     },
     {
       "id": "break-bar-billiards-ast",
@@ -16843,7 +16894,8 @@
       "note": "Free pool while drinking and eating",
       "sourceName": "5pm.nyc: Astoria",
       "sourceUrl": "https://5pm.nyc/astoria/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJzS1uqTBfwokRxgpnsic0XwE"
     },
     {
       "id": "dive-bar-lic-ast",
@@ -16895,7 +16947,8 @@
       "note": "Listed under LIC but address is 36th Ave/33rd St (11106, Astoria side)",
       "sourceName": "happy-hour.nyc: Dive Bar LIC",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/dive-bar-lic",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJgW6HQC5fwokR42jmVsRBi_g"
     },
     {
       "id": "lost-in-paradise-rooftop-lic",
@@ -16939,7 +16992,8 @@
       "note": "Thursday only; call ahead for late round. Taco Tuesday times not posted.",
       "sourceName": "happy-hour.nyc: Lost in Paradise Rooftop",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/lost-in-paradise-rooftop",
-      "lastChecked": "2026-08-29"
+      "lastChecked": "2026-08-29",
+      "googlePlaceId": "ChIJjQjGfpJZwokRRMofQubPDec"
     },
     {
       "id": "gyu-kaku-lic",
@@ -17001,7 +17055,8 @@
       "note": "Late session 10pm until close. No HH Dec 24, 25, 31, Jan 1.",
       "sourceName": "happy-hour.nyc: Gyu-Kaku LIC",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/gyu-kaku-long-island-city",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJXzT_agBZwokRFMNizm5i-ZE"
     },
     {
       "id": "five-iron-golf-lic",
@@ -17033,7 +17088,8 @@
       "note": "Also discounted simulator rates",
       "sourceName": "5pm.nyc: Long Island City",
       "sourceUrl": "https://5pm.nyc/long-island-city/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJyV6JFPBZwokRwBU4jsuoiFc"
     },
     {
       "id": "the-infamous-lic",
@@ -17074,7 +17130,8 @@
       ],
       "sourceName": "5pm.nyc: Long Island City",
       "sourceUrl": "https://5pm.nyc/long-island-city/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJxfjfELFZwokRG9ph1Hy6gpI"
     },
     {
       "id": "superfine-db",
@@ -17106,7 +17163,8 @@
       "note": "OpenTable listing also shows $3 Tecate cans, $6 well cocktails, $6 house wine",
       "sourceName": "5pm.nyc: Dumbo",
       "sourceUrl": "https://5pm.nyc/dumbo/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJYSFd6zNawokRpLteYhPEu_A"
     },
     {
       "id": "social-cues-the-gallery-db",
@@ -17137,7 +17195,8 @@
       ],
       "sourceName": "5pm.nyc: Dumbo",
       "sourceUrl": "https://5pm.nyc/dumbo/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJrWD-O_FbwokRfBbFTVSr8NI"
     },
     {
       "id": "the-ten-bells-bwk",
@@ -17194,7 +17253,8 @@
       "note": "Happy hour runs from opening until 7pm",
       "sourceName": "happy-hour.nyc: The Ten Bells",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-ten-bells-brooklyn",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJv5QvLQddwokR8sH0Q-NHt5Q"
     },
     {
       "id": "sea-wolf-bwk",
@@ -17235,7 +17295,8 @@
       ],
       "sourceName": "happy-hour.nyc: Bushwick",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/bushwick-happy-hour",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-14",
+      "googlePlaceId": "ChIJO_MlXh1cwokR1YDm45sn_Wo"
     },
     {
       "id": "dive-bar-bk-bwk",
@@ -17302,7 +17363,8 @@
       "note": "The bar's own happy-hour.nyc page lists different windows (Mon all day, Tue-Fri 5-8pm, Sat 3-8pm); confirm with bar",
       "sourceName": "happy-hour.nyc: Bushwick",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/bushwick-happy-hour",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-14",
+      "googlePlaceId": "ChIJveb2kM1dwokRarRC2O_SCGY"
     },
     {
       "id": "witching-hour-bwk",
@@ -17400,7 +17462,8 @@
       "note": "Monday runs until close",
       "sourceName": "happy-hour.nyc: Bushwick",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/bushwick-happy-hour",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-14",
+      "googlePlaceId": "ChIJ1Ut5AQRcwokRuujclzPdv3Q"
     },
     {
       "id": "233-starr-karaoke-bwk",
@@ -17447,7 +17510,8 @@
       "note": "Private karaoke room $6/person/hour until 8pm",
       "sourceName": "happy-hour.nyc: 233 Starr Karaoke & Eats",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/233-starr-karaoke-and-eats",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJL4RFVwBdwokRqeA9lzZquC8"
     },
     {
       "id": "yours-sincerely-bwk",
@@ -17473,7 +17537,8 @@
       ],
       "sourceName": "happy-hour.nyc: Yours Sincerely",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/yours-sincerely",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJI9-wCQRcwokRqolZj7FIsG8"
     },
     {
       "id": "kcbc-bwk",
@@ -17512,7 +17577,8 @@
       "note": "$10 flights on Wednesdays",
       "sourceName": "happy-hour.nyc: Bushwick",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/bushwick-happy-hour",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-14",
+      "googlePlaceId": "ChIJb6ZVSB1cwokRES6FZ2WAMAA"
     },
     {
       "id": "juke-bar-bwk",
@@ -17553,7 +17619,8 @@
       ],
       "sourceName": "happy-hour.nyc: Juke Bar",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/juke-bar",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ-TUONC1dwokRMqaawUL5hto"
     },
     {
       "id": "mervs-bar-bwk",
@@ -17585,7 +17652,8 @@
       "note": "Espresso martini $10 (regular menu); $1 wings Wednesdays",
       "sourceName": "happy-hour.nyc: Merv's Bar",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/mervs-bar",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ561dGRlcwokRtRw8jZpJh5M"
     },
     {
       "id": "talon-bar-bwk",
@@ -17633,7 +17701,8 @@
       "note": "$1 off drafts during happy hour; prices plus tax",
       "sourceName": "happy-hour.nyc: Talon Bar",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/talon-bar",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJofiaMx9cwokRj1ATioLrre0"
     },
     {
       "id": "double-bwk",
@@ -17680,7 +17749,8 @@
       "note": "Source doesn't list days; shown as daily",
       "sourceName": "happy-hour.nyc: Doublé",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/double",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJpdaiQ11dwokRLbXltYYrj2I"
     },
     {
       "id": "lot-45-bwk",
@@ -17758,7 +17828,8 @@
       "note": "$5 Terra lager only in the 10pm-midnight window",
       "sourceName": "happy-hour.nyc: Orion Bar",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/orion-bar",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJC1atdQBdwokRejQU9sh24yQ"
     },
     {
       "id": "santa-panza-bwk",
@@ -17795,7 +17866,8 @@
       "note": "Dine-in only. $3 off drafts, wines and pizza",
       "sourceName": "happy-hour.nyc: Santa Panza",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/santa-panza",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJg26lNwlcwokRdVx1qWCCGIc"
     },
     {
       "id": "syndicated-bwk",
@@ -17842,7 +17914,8 @@
       "note": "Bar only",
       "sourceName": "happy-hour.nyc: Syndicated",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/syndicated-bar-theater-kitchen",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ72jC4QBcwokRjFRMAxCm770"
     },
     {
       "id": "three-diamond-door-bwk",
@@ -17869,7 +17942,8 @@
       "note": "Bar opens 2pm; happy hour until 6pm",
       "sourceName": "happy-hour.nyc: The Three Diamond Door",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-three-diamond-door",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJISYWbANcwokRmIgRQBVszdA"
     },
     {
       "id": "heavy-woods-bwk",
@@ -17906,7 +17980,8 @@
       "note": "3% off for cash",
       "sourceName": "happy-hour.nyc: Heavy Woods",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/heavy-woods",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJpwu_dB1cwokRB_7Vq9WZDh0"
     },
     {
       "id": "mesa-azteca-bwk",
@@ -17938,7 +18013,8 @@
       ],
       "sourceName": "happy-hour.nyc: Mesa Azteca",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/mesa-azteca",
-      "lastChecked": "2026-08-29"
+      "lastChecked": "2026-08-29",
+      "googlePlaceId": "ChIJ3_W_vh1cwokRLsYOX4qAx3Y"
     },
     {
       "id": "turbo-pizza-bar-bwk",
@@ -17970,7 +18046,8 @@
       "note": "Infatuation says 'before 7pm'; 4pm start per happy-hour.nyc",
       "sourceName": "The Infatuation: Best Brooklyn Happy Hours",
       "sourceUrl": "https://www.theinfatuation.com/new-york/guides/the-best-brooklyn-happy-hours",
-      "lastChecked": "2026-06-30"
+      "lastChecked": "2026-06-30",
+      "googlePlaceId": "ChIJ__cHXQBdwokRLRSCRFYpY1s"
     },
     {
       "id": "julias-rdg",
@@ -18031,7 +18108,8 @@
       ],
       "sourceName": "happy-hour.nyc: Julia's",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/julias",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJdeS2mydcwokRRhTrtCgbGYs"
     },
     {
       "id": "the-seneca-rdg",
@@ -18115,7 +18193,8 @@
       "note": "Closed Tuesdays",
       "sourceName": "happy-hour.nyc: Hellbender",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/hellbender",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJG4RMPa1dwokRBET-URZXZJU"
     },
     {
       "id": "the-bad-old-days-rdg",
@@ -18167,7 +18246,8 @@
       "note": "$2 off all drafts",
       "sourceName": "happy-hour.nyc: The Bad Old Days",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-bad-old-days",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJCdCsbiFcwokR5RsdxpF54EE"
     },
     {
       "id": "bar-freda-rdg",
@@ -18285,7 +18365,8 @@
       ],
       "sourceName": "happy-hour.nyc: Decades Pizza",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/decades-pizza",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJy-XYyNtfwokRnFoJaxU7k0A"
     },
     {
       "id": "luckys-cocktail-lounge-bedstuy",
@@ -18327,7 +18408,8 @@
       "note": "Monday happy hour runs 4pm until close. Cocktails listed as $9-19; discounted small plates.",
       "sourceName": "The Infatuation: The Best Brooklyn Happy Hours",
       "sourceUrl": "https://www.theinfatuation.com/new-york/guides/the-best-brooklyn-happy-hours",
-      "lastChecked": "2026-06-30"
+      "lastChecked": "2026-06-30",
+      "googlePlaceId": "ChIJCUfXfutbwokRzyykPcEaFLw"
     },
     {
       "id": "bar-lunatico-bedstuy",
@@ -18400,7 +18482,8 @@
       ],
       "sourceName": "The Infatuation: The Best Brooklyn Happy Hours",
       "sourceUrl": "https://www.theinfatuation.com/new-york/guides/the-best-brooklyn-happy-hours",
-      "lastChecked": "2026-06-30"
+      "lastChecked": "2026-06-30",
+      "googlePlaceId": "ChIJ7-MrkwlbwokRuAegavWfwrg"
     },
     {
       "id": "therapy-wine-bar-bedstuy",
@@ -18442,7 +18525,8 @@
       "note": "Daily until 7pm; page notes a noon start on weekends.",
       "sourceName": "happy-hour.nyc: Bed-Stuy",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/bed-stuy-happy-hour",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJWXQwRIhdwokR39YYT6anQ7M"
     },
     {
       "id": "selune-bedstuy",
@@ -18479,7 +18563,8 @@
       "note": "Bar only. Half-dozen oyster minimum. Closed Sundays.",
       "sourceName": "happy-hour.nyc: Bed-Stuy",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/bed-stuy-happy-hour",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJP0b_VmpdwokR4nwDWhoc_WI"
     },
     {
       "id": "lavender-room-bedstuy",
@@ -18516,7 +18601,8 @@
       "note": "Also half-price appetizers.",
       "sourceName": "happy-hour.nyc: Bed-Stuy",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/bed-stuy-happy-hour",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJT3nmPctbwokRf74RMnP6KiY"
     },
     {
       "id": "tulum-brooklyn-bedstuy",
@@ -18553,7 +18639,8 @@
       "note": "OpenTable lists opening at 4pm most days (3pm Fri), so the 3pm start may only apply Fridays.",
       "sourceName": "happy-hour.nyc: Bed-Stuy",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/bed-stuy-happy-hour",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJbStcPQBdwokRLhjQMj2bH0o"
     },
     {
       "id": "the-swan-bedstuy",
@@ -18584,7 +18671,8 @@
       ],
       "sourceName": "happy-hour.nyc: Bed-Stuy",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/bed-stuy-happy-hour",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJj9p6lqpbwokRmO68jseSpsY"
     },
     {
       "id": "chavelas-crownheights",
@@ -18626,7 +18714,8 @@
       "note": "Weekdays only; waits at peak.",
       "sourceName": "happy-hour.nyc: Crown Heights",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/crown-heights-happy-hour",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-14",
+      "googlePlaceId": "ChIJJ5J8yJ9bwokRjpOkpYgii5k"
     },
     {
       "id": "the-canary-crownheights",
@@ -18668,7 +18757,8 @@
       "note": "Prices reported, not confirmed by the venue.",
       "sourceName": "happy-hour.nyc: Crown Heights",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/crown-heights-happy-hour",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-14",
+      "googlePlaceId": "ChIJ6QUKUXRbwokRYn1IeT8kWls"
     },
     {
       "id": "altar-crownheights",
@@ -18700,7 +18790,8 @@
       "note": "Price reported, not confirmed by the venue.",
       "sourceName": "happy-hour.nyc: Crown Heights",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/crown-heights-happy-hour",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-14",
+      "googlePlaceId": "ChIJT9haiIpbwokRl7ht-SrB7lo"
     },
     {
       "id": "putnams-pub-cooker-clintonhill",
@@ -18746,7 +18837,8 @@
       ],
       "sourceName": "happy-hour.nyc: Clinton Hill",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/clinton-hill-happy-hour",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJeXCwerhbwokRtUOhu4zzZzs"
     },
     {
       "id": "izzy-rose-clintonhill",
@@ -18783,7 +18875,8 @@
       "note": "happy-hour.nyc lists $5 well drinks; The Infatuation (June 2026) lists $8.",
       "sourceName": "The Infatuation: The Best Brooklyn Happy Hours",
       "sourceUrl": "https://www.theinfatuation.com/new-york/guides/the-best-brooklyn-happy-hours",
-      "lastChecked": "2026-06-30"
+      "lastChecked": "2026-06-30",
+      "googlePlaceId": "ChIJ5bk_nwVbwokR80FBMQFhoVI"
     },
     {
       "id": "the-holler-clintonhill",
@@ -18810,7 +18903,8 @@
       "note": "Also $1 off daiquiris and drafts.",
       "sourceName": "happy-hour.nyc: Clinton Hill",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/clinton-hill-happy-hour",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJL0_J15VbwokRCbLff8or3Yw"
     },
     {
       "id": "washington-commons-prospectheights",
@@ -18837,7 +18931,8 @@
       "note": "Weekend Bloody Mary deal. Also a reported $1 off drinks on weekdays (unconfirmed).",
       "sourceName": "happy-hour.nyc: Prospect Heights",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/prospect-heights-happy-hour",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ1bc14aBbwokRMWyQJ0Gbp8A"
     },
     {
       "id": "tooker-alley-prospectheights",
@@ -18864,7 +18959,8 @@
       "note": "Reported, unconfirmed; the bar may open at 5pm, so the deal likely starts at opening.",
       "sourceName": "happy-hour.nyc: Prospect Heights",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/prospect-heights-happy-hour",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJfWsxfApbwokRoeneq1jrv3o"
     },
     {
       "id": "walters-fg",
@@ -18906,7 +19002,8 @@
       "note": "Guide also mentions $10 spritzes",
       "sourceName": "happy-hour.nyc: Fort Greene",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/fort-greene-happy-hour",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ8ccnM7dbwokRy-pTMsdgvS4"
     },
     {
       "id": "fancyfree-fg",
@@ -18957,7 +19054,8 @@
       ],
       "sourceName": "happy-hour.nyc: FancyFree",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/fancyfree",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJdfVkBtNbwokRuI-mVI3_ZcU"
     },
     {
       "id": "fulton-hall-fg",
@@ -18994,7 +19092,8 @@
       "note": "Happy hour also runs all day Monday (hours not posted). $1 off select drafts.",
       "sourceName": "happy-hour.nyc: Fulton Hall",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/fulton-hall",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJhfCnIC9bwokRHWScDWwdeCQ"
     },
     {
       "id": "brooklyn-public-house-fg",
@@ -19050,7 +19149,8 @@
       ],
       "sourceName": "happy-hour.nyc: Brooklyn Public House",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/brooklyn-public-house",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJT2yDkblbwokRF8WHI6PUQ3M"
     },
     {
       "id": "gage-and-tollner-dtbk",
@@ -19091,7 +19191,8 @@
       ],
       "sourceName": "happy-hour.nyc: Gage & Tollner",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/gage-and-tollner",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJwZz-LWlbwokR_hshOuzdrkw"
     },
     {
       "id": "leles-roman-dtbk",
@@ -19138,7 +19239,8 @@
       "note": "Baby Negronis are 3 for $15. Inside the Ace Hotel.",
       "sourceName": "happy-hour.nyc: Lele's Roman",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/leles-roman",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ__CJJwJbwokRj_bp4d16M5I"
     },
     {
       "id": "fogo-de-chao-dtbk",
@@ -19212,7 +19314,8 @@
       "note": "25% off shareables. Venue page lists the deal as daily with no set window.",
       "sourceName": "happy-hour.nyc: Downtown Brooklyn",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/downtown-brooklyn-happy-hour",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ3U6nv29bwokRqNqk_YUruD8"
     },
     {
       "id": "dave-and-busters-dtbk",
@@ -19244,7 +19347,8 @@
       "note": "Also Sun-Thu from 10pm until close. Named pours $6-$8. Atlantic Terminal.",
       "sourceName": "happy-hour.nyc: Downtown Brooklyn",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/downtown-brooklyn-happy-hour",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJZekLo5BbwokRdzl18pFelxo"
     },
     {
       "id": "botte-dtbk",
@@ -19291,7 +19395,8 @@
       "note": "Bar area only. Neighborhood guide lists 4-7pm instead.",
       "sourceName": "happy-hour.nyc: Botte",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/botte-brooklyn",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ1U-nemFbwokRLVb7ULwu3B0"
     },
     {
       "id": "somethin-else-dtbk",
@@ -19323,7 +19428,8 @@
       "note": "Inside DeKalb Market Hall",
       "sourceName": "happy-hour.nyc: Somethin' Else",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/somethin-else",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJXfF3nrJbwokRwxvkXJKsVJ0"
     },
     {
       "id": "tutt-heights-cafe-bkh",
@@ -19359,7 +19465,8 @@
       ],
       "sourceName": "happy-hour.nyc: Tutt Heights Cafe",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/tutt-heights-cafe",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJAQAsDTdawokRbXcJnQ55gBM"
     },
     {
       "id": "vineapple-bkh",
@@ -19421,7 +19528,8 @@
       "note": "$3 off signature cocktails. Neighborhood guide lists 4:30-6:30pm in one place.",
       "sourceName": "happy-hour.nyc: Vineapple",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/vineapple",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJkdevwDdawokR0j_3ECiQ8rE"
     },
     {
       "id": "high-dive-ps",
@@ -19453,7 +19561,8 @@
       "note": "$1 off other drinks",
       "sourceName": "happy-hour.nyc: Park Slope",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/park-slope-happy-hour",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJO-zmbABbwokRoqY4AA13eME"
     },
     {
       "id": "commonwealth-ps",
@@ -19480,7 +19589,8 @@
       "note": "Everything else $1 off",
       "sourceName": "happy-hour.nyc: Commonwealth",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/commonwealth-bar",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJXayMtvxawokR_HJ-nSxIY_g"
     },
     {
       "id": "the-owl-farm-ps",
@@ -19516,7 +19626,8 @@
       ],
       "sourceName": "happy-hour.nyc: Park Slope",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/park-slope-happy-hour",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ0TSDUPxawokRzztVZ-IDHKA"
     },
     {
       "id": "union-hall-ps",
@@ -19552,7 +19663,8 @@
       ],
       "sourceName": "happy-hour.nyc: Union Hall",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/union-hall",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ43tYfapbwokRnkJq38aBk_M"
     },
     {
       "id": "freddys-bar-ps",
@@ -19604,7 +19716,8 @@
       "note": "Regular prices, no happy hour. South Slope.",
       "sourceName": "happy-hour.nyc: Freddy's Bar",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/freddys-bar",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJnU0pN-RawokRip1CSum_Dcg"
     },
     {
       "id": "chela-ps",
@@ -19666,7 +19779,8 @@
       "note": "No happy hour on Christmas Eve, New Year's Eve, Valentine's Day or Cinco de Mayo",
       "sourceName": "happy-hour.nyc: Chela",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/chela",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ3Vkgyv1awokRa95N29fo1DY"
     },
     {
       "id": "miatzil-ps",
@@ -19717,7 +19831,8 @@
       ],
       "sourceName": "happy-hour.nyc: Miatzil",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/miatzil",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJSUOcawBbwokRxKRRff1ecFE"
     },
     {
       "id": "the-commissioner-ps",
@@ -19762,7 +19877,8 @@
       "note": "$1 off all drafts (Bud Light regularly $5). Tuesday tacos & margaritas, Wednesday wings are day specials.",
       "sourceName": "happy-hour.nyc: The Commissioner",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-commissioner",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ-4iBawBbwokRpV1sAEg9Oaw"
     },
     {
       "id": "le-mistral-ps",
@@ -19793,7 +19909,8 @@
       ],
       "sourceName": "happy-hour.nyc: Le Mistral",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/le-mistral",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ8_1XpthbwokRWDha6w59gdI"
     },
     {
       "id": "the-alibi-club-ch",
@@ -19835,7 +19952,8 @@
       "note": "Regular dive-bar prices; Time Out lists beer at ~$4-6.",
       "sourceName": "Time Out: The best dive bars in NYC",
       "sourceUrl": "https://www.timeout.com/newyork/bars/best-dive-bars-in-nyc",
-      "lastChecked": "2026-02-19"
+      "lastChecked": "2026-02-19",
+      "googlePlaceId": "ChIJ92wJjLlbwokR_fBkYGaPfcA"
     },
     {
       "id": "aunt-ginnys-rw",
@@ -19882,7 +20000,8 @@
       "note": "Regular prices; Time Out lists ~$4-9 beer and $9-12 cocktails.",
       "sourceName": "Time Out: The best dive bars in NYC",
       "sourceUrl": "https://www.timeout.com/newyork/bars/best-dive-bars-in-nyc",
-      "lastChecked": "2026-02-19"
+      "lastChecked": "2026-02-19",
+      "googlePlaceId": "ChIJGcruDp5ewokRJvxMEhBZw-k"
     },
     {
       "id": "frescos-cantina-as",
@@ -19922,7 +20041,8 @@
       "note": "Only Tuesday drink prices are published.",
       "sourceName": "happy-hour.nyc: Fresco's Cantina",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/frescos-cantina",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-01",
+      "googlePlaceId": "ChIJV6S_YkpfwokR_gAO4h4ro5A"
     },
     {
       "id": "medusa-the-greek-ps",
@@ -19979,7 +20099,8 @@
       "note": "Not on holidays.",
       "sourceName": "happy-hour.nyc: Medusa The Greek",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/medusa-the-greek",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-01",
+      "googlePlaceId": "ChIJY8TuNwhbwokRLtjOoNBKL-Y"
     },
     {
       "id": "sharlenes-ph",
@@ -20006,7 +20127,8 @@
       "note": "All other drinks $1 off. Bar open 1pm-4am daily.",
       "sourceName": "happy-hour.nyc: Sharlene's",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/sharlenes",
-      "lastChecked": "2026-06-01"
+      "lastChecked": "2026-06-01",
+      "googlePlaceId": "ChIJo900iKhbwokRFzOhgNv1EdA"
     },
     {
       "id": "tile-bar-ev",
@@ -20043,7 +20165,8 @@
       "note": "Source says '$5 drinks' without naming which drinks; it describes Tile Bar as a beer-and-shots bar.",
       "sourceName": "happy-hour.nyc: Tile Bar",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/tile-bar",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJPSrqH51ZwokRdjrmphePWEw"
     },
     {
       "id": "downtown-social-ev",
@@ -20112,7 +20235,8 @@
       "note": "Nightly specials from 7pm until close. Weekday 3-7pm happy hour is half off the bar (no final prices). Saturday $5 bottles/cans and $7 spritzes run until 7pm and Sunday $5 bottles/cans all day, but opening hours aren't given.",
       "sourceName": "happy-hour.nyc: Downtown Social",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/downtown-social",
-      "lastChecked": "2026-10-01"
+      "lastChecked": "2026-10-01",
+      "googlePlaceId": "ChIJf0AsgTxZwokRiE7wZTUENp0"
     },
     {
       "id": "juke-bar-ev",
@@ -20139,7 +20263,8 @@
       "note": "House spirits, beer and wine also discounted (no prices given). Source says the bar sometimes changes its happy hour.",
       "sourceName": "happy-hour.nyc: Juke Bar",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/juke-bar-east-village",
-      "lastChecked": "2026-10-01"
+      "lastChecked": "2026-10-01",
+      "googlePlaceId": "ChIJD28DfJ5ZwokRpyv9AXrO6no"
     },
     {
       "id": "phoenix-bar-ev",
@@ -20176,7 +20301,8 @@
       "note": "Source also says happy hour runs all day Monday (hours not given).",
       "sourceName": "happy-hour.nyc: Phoenix Bar",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/phoenix-bar",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-01",
+      "googlePlaceId": "ChIJjcdLdHZZwokRAUBQoPz63oY"
     },
     {
       "id": "the-lions-ev",
@@ -20233,7 +20359,8 @@
       "note": "Well cocktails and wine by the glass $2 off.",
       "sourceName": "happy-hour.nyc: The Lions",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-lions-bar-and-grill",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJMSlMGQBZwokREv99TZ_uyAo"
     },
     {
       "id": "h-and-h-cantina-ev",
@@ -20279,7 +20406,8 @@
       ],
       "sourceName": "happy-hour.nyc: H&H Cantina",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/h-and-h-cantina",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-01",
+      "googlePlaceId": "ChIJh_aRQHJZwokRUwOFiLymiZI"
     },
     {
       "id": "sing-sing-ave-a-ev",
@@ -20331,7 +20459,8 @@
       "note": "Karaoke bar.",
       "sourceName": "happy-hour.nyc: Sing Sing Ave A",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/sing-sing-ave-a",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-01",
+      "googlePlaceId": "ChIJnefAt4JZwokRRvgwpTkPssA"
     },
     {
       "id": "royale-abc",
@@ -20388,7 +20517,8 @@
       ],
       "sourceName": "happy-hour.nyc: Royale",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/royale",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-01",
+      "googlePlaceId": "ChIJ8UwiNndZwokRdRVevqF6DWw"
     },
     {
       "id": "coopers-craft-cocktails-ev",
@@ -20420,7 +20550,8 @@
       "note": "Other happy hour prices not published.",
       "sourceName": "happy-hour.nyc: Cooper's Craft & Cocktails",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/coopers-craft-cocktails",
-      "lastChecked": "2026-10-01"
+      "lastChecked": "2026-10-01",
+      "googlePlaceId": "ChIJGSGOWZtZwokRlIEcbFo4FjE"
     },
     {
       "id": "drop-off-service-ev",
@@ -20457,7 +20588,8 @@
       "note": "Runs from opening until about 7pm; some sources say 8pm.",
       "sourceName": "happy-hour.nyc: Drop Off Service",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/drop-off-service",
-      "lastChecked": "2026-06-01"
+      "lastChecked": "2026-06-01",
+      "googlePlaceId": "ChIJi_kJd3ZZwokRM_zyMUig-pE"
     },
     {
       "id": "goodnight-sonny-ev",
@@ -20503,7 +20635,8 @@
       ],
       "sourceName": "happy-hour.nyc: Goodnight Sonny",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/goodnight-sonny",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJm8vZD51ZwokR-5pyz5U7Omg"
     },
     {
       "id": "maya-mezcal-ev",
@@ -20582,7 +20715,8 @@
       "note": "Also half-price oysters. Deals rotate.",
       "sourceName": "happy-hour.nyc: The Summit Bar & Cafe",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-summit-bar-cafe",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJG4L6XndZwokR7CIyJVdM4CI"
     },
     {
       "id": "empellon-al-pastor-ev",
@@ -20623,7 +20757,8 @@
       ],
       "sourceName": "happy-hour.nyc: Empellón Al Pastor",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/empellon-al-pastor",
-      "lastChecked": "2026-08-29"
+      "lastChecked": "2026-08-29",
+      "googlePlaceId": "ChIJB2LbXZ1ZwokRl3A5sr1DsCE"
     },
     {
       "id": "kazuza-ev",
@@ -20679,7 +20814,8 @@
       ],
       "sourceName": "happy-hour.nyc: Kazuza",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/kazuza",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJg3MwTp1ZwokRR09egp9Xo-c"
     },
     {
       "id": "hanoi-house-ev",
@@ -20730,7 +20866,8 @@
       ],
       "sourceName": "happy-hour.nyc: Hanoi House",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/hanoi-vietnamese-restaurant",
-      "lastChecked": "2026-08-29"
+      "lastChecked": "2026-08-29",
+      "googlePlaceId": "ChIJBWyKZp1ZwokRHhnug4zTch4"
     },
     {
       "id": "saint-restaurant-ev",
@@ -20771,7 +20908,8 @@
       ],
       "sourceName": "happy-hour.nyc: Saint Restaurant Bar & Speakeasy",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/saint-restaurant-bar-and-speakeasy",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-01",
+      "googlePlaceId": "ChIJ6atD-WRZwokRULgcZ4TWin8"
     },
     {
       "id": "bua-ev",
@@ -20813,7 +20951,8 @@
       "note": "Draft beer $2 off.",
       "sourceName": "happy-hour.nyc: Bua",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/bua-bar",
-      "lastChecked": "2026-10-01"
+      "lastChecked": "2026-10-01",
+      "googlePlaceId": "ChIJ3XASaJ1ZwokR4zn6EyjizVM"
     },
     {
       "id": "lucky-on-b-abc",
@@ -20850,7 +20989,8 @@
       "note": "Menu line reads '$5 Drinks, Shots, Wine & White Claw' without saying which drinks. $2 off all drafts (regular PBR $6).",
       "sourceName": "happy-hour.nyc: Lucky on B",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/lucky",
-      "lastChecked": "2026-10-01"
+      "lastChecked": "2026-10-01",
+      "googlePlaceId": "ChIJe74ZAXdZwokR3qXA9irhjio"
     },
     {
       "id": "eastpoint-abc",
@@ -20897,7 +21037,8 @@
       "note": "Half off all drinks. Tuesday $3 Tecates and $3 tacos (no times given). 3.95% card surcharge.",
       "sourceName": "happy-hour.nyc: Eastpoint",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/eastpoint-bar",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-01",
+      "googlePlaceId": "ChIJgepJtkFZwokRHIlYWIZvMZo"
     },
     {
       "id": "poco-abc",
@@ -20997,7 +21138,8 @@
       ],
       "sourceName": "happy-hour.nyc: San Loco",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/san-loco",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJCTxms91ZwokR8xHpCYsE_4Y"
     },
     {
       "id": "the-hairy-lemon-abc",
@@ -21054,7 +21196,8 @@
       "note": "$1 off drafts, $2 off cocktails.",
       "sourceName": "happy-hour.nyc: The Hairy Lemon",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-hairy-lemon",
-      "lastChecked": "2026-10-01"
+      "lastChecked": "2026-10-01",
+      "googlePlaceId": "ChIJz-geeoJZwokR7IawjoknIfs"
     },
     {
       "id": "a10-kitchen-abc",
@@ -21175,7 +21318,8 @@
       "note": "Weekday noon-7pm: half off all drinks plus $3 slider (exclusions apply). Tue/Thu/Fri specials from 7pm until close.",
       "sourceName": "happy-hour.nyc: Hair of the Dog",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/hair-of-the-dog",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-01",
+      "googlePlaceId": "ChIJc0b3_YNZwokRGriDTkdbTss"
     },
     {
       "id": "arlenes-grocery-les",
@@ -21207,7 +21351,8 @@
       "note": "Prices are review-sourced; confirm at the bar.",
       "sourceName": "happy-hour.nyc: Arlene's Grocery",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/arlenes-grocery",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJJU9H_YNZwokRraufOH6MCfM"
     },
     {
       "id": "dudleys-les",
@@ -21243,7 +21388,8 @@
       ],
       "sourceName": "happy-hour.nyc: Dudleys",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/dudleys",
-      "lastChecked": "2026-06-01"
+      "lastChecked": "2026-06-01",
+      "googlePlaceId": "ChIJWQs914ZZwokRl55uI6owqC4"
     },
     {
       "id": "joey-roses-les",
@@ -21279,7 +21425,8 @@
       ],
       "sourceName": "happy-hour.nyc: Joey Roses",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/joey-roses",
-      "lastChecked": "2026-08-29"
+      "lastChecked": "2026-08-29",
+      "googlePlaceId": "ChIJyRRi4bpZwokR03CRX3x-RHc"
     },
     {
       "id": "rays-les",
@@ -21335,7 +21482,8 @@
       ],
       "sourceName": "happy-hour.nyc: Ray's",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/rays-hometown-bar",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-01",
+      "googlePlaceId": "ChIJKavF4jxZwokRph6HhofCKJY"
     },
     {
       "id": "the-magician-les",
@@ -21371,7 +21519,8 @@
       ],
       "sourceName": "happy-hour.nyc: The Magician",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-magician",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-01",
+      "googlePlaceId": "ChIJIxGjE4FZwokRbIKYbuEwRxg"
     },
     {
       "id": "sour-mouse-les",
@@ -21412,7 +21561,8 @@
       ],
       "sourceName": "happy-hour.nyc: Sour Mouse",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/sour-mouse",
-      "lastChecked": "2026-06-01"
+      "lastChecked": "2026-06-01",
+      "googlePlaceId": "ChIJeel1edNZwokRj6nwmwLrrTg"
     },
     {
       "id": "antler-les",
@@ -21443,7 +21593,8 @@
       ],
       "sourceName": "happy-hour.nyc: Antler",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/antler",
-      "lastChecked": "2026-08-29"
+      "lastChecked": "2026-08-29",
+      "googlePlaceId": "ChIJ_ZiGwoZZwokRpErfYOCjAL0"
     },
     {
       "id": "bonnie-vee-les",
@@ -21509,7 +21660,8 @@
       ],
       "sourceName": "happy-hour.nyc: Bonnie Vee",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/bonnie-vee",
-      "lastChecked": "2026-08-29"
+      "lastChecked": "2026-08-29",
+      "googlePlaceId": "ChIJ8xsd0oVZwokR4xG-3Q5lBX4"
     },
     {
       "id": "grey-lady-les",
@@ -21551,7 +21703,8 @@
       "note": "Also all day Monday. Seasonal window sometimes shifts to 4-6pm.",
       "sourceName": "happy-hour.nyc: Grey Lady",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/grey-lady",
-      "lastChecked": "2026-08-30"
+      "lastChecked": "2026-08-30",
+      "googlePlaceId": "ChIJQyCvIYdZwokR4VhLVyJt15Y"
     },
     {
       "id": "la-contenta-les",
@@ -21588,7 +21741,8 @@
       "note": "Cocktail prices range $9-$11; the listed price is the low end.",
       "sourceName": "happy-hour.nyc: La Contenta",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/la-contenta",
-      "lastChecked": "2026-06-01"
+      "lastChecked": "2026-06-01",
+      "googlePlaceId": "ChIJdZGxHYFZwokRj85WGKuKF2k"
     },
     {
       "id": "after-eden-les",
@@ -21635,7 +21789,8 @@
       "note": "'Paradise Hour'. Tue-Wed runs until close.",
       "sourceName": "happy-hour.nyc: After Eden",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/after-eden",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJ1UOyDwBZwokRCJEzJyWHio4"
     },
     {
       "id": "la-esquina-nolita",
@@ -21671,7 +21826,8 @@
       ],
       "sourceName": "happy-hour.nyc: La Esquina",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/la-esquina",
-      "lastChecked": "2026-06-01"
+      "lastChecked": "2026-06-01",
+      "googlePlaceId": "ChIJibtT3ohZwokR7tX0gp0nG8U"
     },
     {
       "id": "cafe-habana-nolita",
@@ -21702,7 +21858,8 @@
       ],
       "sourceName": "happy-hour.nyc: Café Habana",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/caf-habana",
-      "lastChecked": "2026-08-29"
+      "lastChecked": "2026-08-29",
+      "googlePlaceId": "ChIJPQOh8YVZwokRE2WsbZI4tOk"
     },
     {
       "id": "emporio-nolita",
@@ -21739,7 +21896,8 @@
       "note": "Complimentary appetizers.",
       "sourceName": "happy-hour.nyc: Emporio",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/emporio",
-      "lastChecked": "2026-06-01"
+      "lastChecked": "2026-06-01",
+      "googlePlaceId": "ChIJh1RcUY9ZwokRBdN4jArsv20"
     },
     {
       "id": "off-the-wagon-gv",
@@ -21818,7 +21976,8 @@
       "note": "Nightly specials 7pm-4am (Mon wells, Tue Tito's, Wed spritzes, Thu mules, Sun drafts). Also $2 off the entire bar Mon-Fri noon-7pm. Specials subject to change.",
       "sourceName": "happy-hour.nyc: Off the Wagon",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/off-the-wagon",
-      "lastChecked": "2026-10-01"
+      "lastChecked": "2026-10-01",
+      "googlePlaceId": "ChIJjz4VKJJZwokROQSktDtYo9k"
     },
     {
       "id": "3-sheets-saloon-gv",
@@ -21885,7 +22044,8 @@
       "note": "Evening specials from 7pm until close; Sunday from noon. Half-price bar Mon-Fri 2-7pm (no itemized prices). Top-shelf exclusions apply.",
       "sourceName": "happy-hour.nyc: 3 Sheets Saloon",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/3-sheets-saloon",
-      "lastChecked": "2026-10-01"
+      "lastChecked": "2026-10-01",
+      "googlePlaceId": "ChIJvz4F1JNZwokRN-_0V6iwxpY"
     },
     {
       "id": "peculier-pub-gv",
@@ -21927,7 +22087,8 @@
       "note": "Bottle-list beers and imports are full price. Card minimum.",
       "sourceName": "happy-hour.nyc: Peculier Pub",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/peculier-pub",
-      "lastChecked": "2026-06-01"
+      "lastChecked": "2026-06-01",
+      "googlePlaceId": "ChIJA31e3ZFZwokR_4EFUNEvAQ0"
     },
     {
       "id": "reservoir-gv",
@@ -21958,7 +22119,8 @@
       ],
       "sourceName": "happy-hour.nyc: Reservoir",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/reservoir",
-      "lastChecked": "2026-06-01"
+      "lastChecked": "2026-06-01",
+      "googlePlaceId": "ChIJ74XgwZlZwokRsIJX2ywmd3s"
     },
     {
       "id": "comedy-shop-gv",
@@ -22000,7 +22162,8 @@
       "note": "Martini Power Hour 6-8pm only. Shows have a two-item minimum.",
       "sourceName": "happy-hour.nyc: The Comedy Shop",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-comedy-shop",
-      "lastChecked": "2026-08-29"
+      "lastChecked": "2026-08-29",
+      "googlePlaceId": "ChIJj6cM8ZFZwokREXSH5bbSWZs"
     },
     {
       "id": "groove-nyc-gv",
@@ -22047,7 +22210,8 @@
       "note": "Live music venue; closed Mon-Tue.",
       "sourceName": "happy-hour.nyc: Groove NYC",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/groove-nyc",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-01",
+      "googlePlaceId": "ChIJkUHgeJFZwokRQXNa_wrBAqA"
     },
     {
       "id": "barrow-street-ale-house-wv",
@@ -22088,7 +22252,8 @@
       ],
       "sourceName": "happy-hour.nyc: Barrow Street Ale House",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/barrow-street-ale-house",
-      "lastChecked": "2026-07-01"
+      "lastChecked": "2026-07-01",
+      "googlePlaceId": "ChIJuSb7kZNZwokRyFL7gpKQbfA"
     },
     {
       "id": "cowgirl-wv",
@@ -22115,7 +22280,8 @@
       "note": "Also half-off frozen margaritas (base price not published).",
       "sourceName": "happy-hour.nyc: Cowgirl",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/cowgirl",
-      "lastChecked": "2026-07-01"
+      "lastChecked": "2026-07-01",
+      "googlePlaceId": "ChIJLefnVOtZwokRN2j6XKEj8EU"
     },
     {
       "id": "cubbyhole-wv",
@@ -22142,7 +22308,8 @@
       "note": "Wells reported around $4; specials rotate. Bring cash.",
       "sourceName": "happy-hour.nyc: Cubbyhole",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/cubbyhole",
-      "lastChecked": "2026-06-01"
+      "lastChecked": "2026-06-01",
+      "googlePlaceId": "ChIJAc17d5VZwokRFRZJneeCMww"
     },
     {
       "id": "houston-hall-wv",
@@ -22184,7 +22351,8 @@
       "note": "Also all day Sunday per the source.",
       "sourceName": "happy-hour.nyc: Houston Hall",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/houston-hall",
-      "lastChecked": "2026-08-29"
+      "lastChecked": "2026-08-29",
+      "googlePlaceId": "ChIJkYlCnpJZwokRuQzFWh0dgRE"
     },
     {
       "id": "pieces-bar-wv",
@@ -22211,7 +22379,8 @@
       "note": "Most beers reported from around $3. Mostly cash.",
       "sourceName": "happy-hour.nyc: Pieces Bar",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/pieces-bar",
-      "lastChecked": "2026-08-29"
+      "lastChecked": "2026-08-29",
+      "googlePlaceId": "ChIJ_YhXopZZwokRAlsPWL2btI0"
     },
     {
       "id": "village-tavern-wv",
@@ -22248,7 +22417,8 @@
       "note": "Cocktails not included. $15 pitchers.",
       "sourceName": "happy-hour.nyc: The Village Tavern",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-village-tavern",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJp7R4-5JZwokRS3nnFAgJwJg"
     },
     {
       "id": "automatic-slims-wv",
@@ -22353,7 +22523,8 @@
       ],
       "sourceName": "happy-hour.nyc: Foursome",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/foursome-restaurant-and-bar",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJpwziPABZwokRSbS8krTax2s"
     },
     {
       "id": "mi-garba-wv",
@@ -22441,7 +22612,8 @@
       ],
       "sourceName": "happy-hour.nyc: North Fork",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/north-fork",
-      "lastChecked": "2026-10-01"
+      "lastChecked": "2026-10-01",
+      "googlePlaceId": "ChIJTb3nqbVZwokRSxHi96bv17U"
     },
     {
       "id": "rosemarys-wv",
@@ -22483,7 +22655,8 @@
       "note": "Indoors only.",
       "sourceName": "happy-hour.nyc: Rosemary's",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/rosemarys",
-      "lastChecked": "2026-07-01"
+      "lastChecked": "2026-07-01",
+      "googlePlaceId": "ChIJCW5gj5ZZwokRtfK4UZxkcr4"
     },
     {
       "id": "61-grove-street-wv",
@@ -22571,7 +22744,8 @@
       ],
       "sourceName": "happy-hour.nyc: The Grey Dog Chelsea",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-grey-dog-chelsea",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJ-aj4gb5ZwokR381vclpBwI0"
     },
     {
       "id": "copper-still-chelsea",
@@ -22617,7 +22791,8 @@
       ],
       "sourceName": "happy-hour.nyc: The Copper Still",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-copper-still-chelsea",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJn5II_-JZwokRik2w2DuChmw"
     },
     {
       "id": "crompton-ale-house-chelsea",
@@ -22648,7 +22823,8 @@
       ],
       "sourceName": "happy-hour.nyc: Crompton Ale House",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/crompton-ale-house",
-      "lastChecked": "2026-06-01"
+      "lastChecked": "2026-06-01",
+      "googlePlaceId": "ChIJY2mhaaVZwokREl-Qs_zLY_Y"
     },
     {
       "id": "maggie-reillys-chelsea",
@@ -22684,7 +22860,8 @@
       ],
       "sourceName": "happy-hour.nyc: Maggie Reilly's",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/maggie-reilly-s",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJG3adBbFZwokRquCbZzAAfdc"
     },
     {
       "id": "gym-sportsbar-chelsea",
@@ -22735,7 +22912,8 @@
       "note": "Sunday $4 Bud/Bud Light runs open to close; late specials 9pm until close. Also 2-for-1 drinks Mon-Fri 4-8pm (prices not published).",
       "sourceName": "happy-hour.nyc: GYM Sportsbar",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/gym-sportsbar",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJX-P_qr5ZwokR7pssvk2V9b0"
     },
     {
       "id": "the-celly-chelsea",
@@ -22771,7 +22949,8 @@
       ],
       "sourceName": "happy-hour.nyc: The Celly",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-celly",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJN2i7RhVZwokRKJaXdfjjNSk"
     },
     {
       "id": "smithfield-hall-chelsea",
@@ -22832,7 +23011,8 @@
       ],
       "sourceName": "happy-hour.nyc: Smithfield Hall",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/smithfield-hall-nyc",
-      "lastChecked": "2026-10-01"
+      "lastChecked": "2026-10-01",
+      "googlePlaceId": "ChIJkzk9I6VZwokRJpievwzdRu0"
     },
     {
       "id": "el-bar-chelsea",
@@ -22869,7 +23049,8 @@
       "note": "Tacos half price. Tequila/mezcal list not included.",
       "sourceName": "happy-hour.nyc: El Bar",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/el-bar",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJZ-TqD3pZwokRUBTTgzKjTk4"
     },
     {
       "id": "counter-bodega-chelsea",
@@ -22910,7 +23091,8 @@
       ],
       "sourceName": "happy-hour.nyc: Counter & Bodega",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/counter-bodega",
-      "lastChecked": "2026-06-01"
+      "lastChecked": "2026-06-01",
+      "googlePlaceId": "ChIJVah64uNZwokRCaAhIhZRc3s"
     },
     {
       "id": "coppelia-chelsea",
@@ -22947,7 +23129,8 @@
       "note": "Flavored margaritas/mojitos +$2.",
       "sourceName": "happy-hour.nyc: Coppelia",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/coppelia",
-      "lastChecked": "2026-06-01"
+      "lastChecked": "2026-06-01",
+      "googlePlaceId": "ChIJZ66u571ZwokRnGWVfoiFiCA"
     },
     {
       "id": "bar-bonobo-chelsea",
@@ -22973,7 +23156,8 @@
       ],
       "sourceName": "happy-hour.nyc: Bar Bonobo",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/bar-bonobo",
-      "lastChecked": "2026-10-01"
+      "lastChecked": "2026-10-01",
+      "googlePlaceId": "ChIJE0PoGPVZwokRN29jAbqSvjU"
     },
     {
       "id": "cafeteria-chelsea",
@@ -23024,7 +23208,8 @@
       ],
       "sourceName": "happy-hour.nyc: Cafeteria",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/cafeteria",
-      "lastChecked": "2026-10-21"
+      "lastChecked": "2026-10-21",
+      "googlePlaceId": "ChIJ329uV7xZwokRfM6dcDcOtKY"
     },
     {
       "id": "fleur-room-chelsea",
@@ -23066,7 +23251,8 @@
       "note": "21+, dress code; reservations recommended.",
       "sourceName": "happy-hour.nyc: The Fleur Room",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-fleur-room",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJ2S4en71ZwokRSWZ6udftCGQ"
     },
     {
       "id": "westville-chelsea",
@@ -23102,7 +23288,8 @@
       ],
       "sourceName": "happy-hour.nyc: Westville Chelsea",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/westville-chelsea",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJfVFqGrxZwokRqva56HtwbRs"
     },
     {
       "id": "bar-avant-chelsea",
@@ -23144,7 +23331,8 @@
       "note": "Inside Olly Olly Market; closed Sundays.",
       "sourceName": "happy-hour.nyc: Bar Avant",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/bar-avant",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJt7Y_GZFZwokRAJSJoE7cUG8"
     },
     {
       "id": "everythings-jake-union-square",
@@ -23176,7 +23364,8 @@
       "note": "Spritz deal ends 6pm; martini deal ends 7pm.",
       "sourceName": "happy-hour.nyc: Everything's Jake",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/everything-s-jake-nyc-bar-lounge",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-01",
+      "googlePlaceId": "ChIJM0VMwFVZwokRwkNE8e6JcTY"
     },
     {
       "id": "the-belfry-union-square",
@@ -23208,7 +23397,8 @@
       "note": "Also $2 off beer and wine by the glass, 50% off wine bottles.",
       "sourceName": "happy-hour.nyc: The Belfry",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-belfry",
-      "lastChecked": "2026-06-01"
+      "lastChecked": "2026-06-01",
+      "googlePlaceId": "ChIJMbSU-Z5ZwokR3-m6TX-z8uQ"
     },
     {
       "id": "cibar-union-square",
@@ -23301,7 +23491,8 @@
       ],
       "sourceName": "happy-hour.nyc: Javelina",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/javelina",
-      "lastChecked": "2026-08-29"
+      "lastChecked": "2026-08-29",
+      "googlePlaceId": "ChIJQYXk6aFZwokR4HgRvh-uhek"
     },
     {
       "id": "pasta-eater-union-square",
@@ -23332,7 +23523,8 @@
       ],
       "sourceName": "happy-hour.nyc: Pasta Eater",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/pasta-eater",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-01",
+      "googlePlaceId": "ChIJ0cnn-0xZwokRuVsKHV6GCCQ"
     },
     {
       "id": "bar-milano-flatiron",
@@ -23373,7 +23565,8 @@
       ],
       "sourceName": "happy-hour.nyc: Bar Milano",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/bar-milano",
-      "lastChecked": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "googlePlaceId": "ChIJ23deYK5ZwokRE4FE5IMo_qM"
     },
     {
       "id": "goldies-tavern-penn",
@@ -23405,7 +23598,8 @@
       "note": "Bar bites also discounted (no price posted). No weekend happy hour.",
       "sourceName": "happy-hour.nyc: Goldie's Tavern",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/goldies-tavern",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ277esglZwokRaR3P6oIBXqY"
     },
     {
       "id": "st-pats-bar-grill-midtown",
@@ -23462,7 +23656,8 @@
       "note": "Mondays the happy hour ends at 7pm.",
       "sourceName": "happy-hour.nyc: St. Pat's Bar & Grill",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/st-pat-s-bar-grill-nyc",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJe17bs_9YwokR0GbUTLcSawE"
     },
     {
       "id": "the-keg-room-gd",
@@ -23509,7 +23704,8 @@
       "note": "No weekend happy hour.",
       "sourceName": "happy-hour.nyc: The Keg Room",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-keg-room",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ8e_e1KtZwokRG1khy16JxDo"
     },
     {
       "id": "the-crooked-knife-kips",
@@ -23555,7 +23751,8 @@
       ],
       "sourceName": "happy-hour.nyc: Kips Bay",
       "sourceUrl": "https://happy-hour.nyc/manhattan/kips-bay-happy-hour",
-      "lastChecked": "2026-12-15"
+      "lastChecked": "2026-12-15",
+      "googlePlaceId": "ChIJa6JHraVZwokRdwKVe0vd72M"
     },
     {
       "id": "bella-union-kips",
@@ -23603,7 +23800,8 @@
       "note": "Dine-in only. Tuesday $5 espresso martini not valid on the rooftop. 5pm.nyc lists the window as Tue-Fri.",
       "sourceName": "happy-hour.nyc: Kips Bay",
       "sourceUrl": "https://happy-hour.nyc/manhattan/kips-bay-happy-hour",
-      "lastChecked": "2026-12-15"
+      "lastChecked": "2026-12-15",
+      "googlePlaceId": "ChIJhWLyL1FZwokRq5e_w2IWYx0"
     },
     {
       "id": "the-factory-380-kips",
@@ -23665,7 +23863,8 @@
       "note": "Sunday runs 4pm until close.",
       "sourceName": "happy-hour.nyc: Kips Bay",
       "sourceUrl": "https://happy-hour.nyc/manhattan/kips-bay-happy-hour",
-      "lastChecked": "2026-12-15"
+      "lastChecked": "2026-12-15",
+      "googlePlaceId": "ChIJKfsjh59ZwokRQoGp6O9W588"
     },
     {
       "id": "ernie-omalleys-kips",
@@ -23707,7 +23906,8 @@
       "note": "Prices can change; check the board.",
       "sourceName": "happy-hour.nyc: Ernie O'Malley's",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/ernie-omalleys",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJUR477dFZwokRql0EHkcA38M"
     },
     {
       "id": "fitzgeralds-pub-kips",
@@ -23754,7 +23954,8 @@
       "note": "No happy hour; these are regular prices. Open daily 11am-4am.",
       "sourceName": "happy-hour.nyc: Kips Bay",
       "sourceUrl": "https://happy-hour.nyc/manhattan/kips-bay-happy-hour",
-      "lastChecked": "2026-12-15"
+      "lastChecked": "2026-12-15",
+      "googlePlaceId": "ChIJ3eQDAwpZwokR6Ped46wInWE"
     },
     {
       "id": "hole-in-the-wall-mhill",
@@ -23780,7 +23981,8 @@
       ],
       "sourceName": "happy-hour.nyc: Hole In The Wall - Murray Hill",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/hole-in-the-wall-murray-hill",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJoecSE4VZwokRPZG_RdDVXNs"
     },
     {
       "id": "mason-jar-nomad",
@@ -23831,7 +24033,8 @@
       ],
       "sourceName": "happy-hour.nyc: Mason Jar",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/mason-jar-nyc",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ29Qy5adZwokRKW4wwh6-Opw"
     },
     {
       "id": "the-long-hall-pub-mhill",
@@ -23888,7 +24091,8 @@
       "note": "Window is roughly 4-7pm; sources disagree, confirm at the bar.",
       "sourceName": "happy-hour.nyc: The Long Hall Pub & Grocery",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-long-hall-pub-grocery",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJqULNhAdZwokRIjaumHxF6os"
     },
     {
       "id": "juniper-penn",
@@ -23934,7 +24138,8 @@
       ],
       "sourceName": "happy-hour.nyc: Penn Station",
       "sourceUrl": "https://happy-hour.nyc/manhattan/penn-station-happy-hour",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ5Z-4NaxZwokRF98-wGsCVDM"
     },
     {
       "id": "legasea-bar-grill-gd",
@@ -23981,7 +24186,8 @@
       "note": "Bar only. $10 martinis also all night on Tuesdays.",
       "sourceName": "happy-hour.nyc: Penn Station",
       "sourceUrl": "https://happy-hour.nyc/manhattan/penn-station-happy-hour",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJl5pBc6xZwokRyba8gBQv0F8"
     },
     {
       "id": "isla-and-co-midtown",
@@ -24022,7 +24228,8 @@
       ],
       "sourceName": "5pm.nyc: Midtown",
       "sourceUrl": "https://5pm.nyc/midtown/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJIYq6WtZZwokRdqduboSbRU8"
     },
     {
       "id": "aperibar-midtown",
@@ -24068,7 +24275,8 @@
       ],
       "sourceName": "5pm.nyc: Midtown",
       "sourceUrl": "https://5pm.nyc/midtown/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJZTInQIhZwokR8GBPDoHJMok"
     },
     {
       "id": "rocco-steakhouse-mideast",
@@ -24104,7 +24312,8 @@
       ],
       "sourceName": "5pm.nyc: Midtown",
       "sourceUrl": "https://5pm.nyc/midtown/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJt5H0JOVYwokRdXOSWJ4FXM8"
     },
     {
       "id": "backstage-midtown",
@@ -24141,7 +24350,8 @@
       "note": "Also all day Monday (hours not posted).",
       "sourceName": "5pm.nyc: Midtown",
       "sourceUrl": "https://5pm.nyc/midtown/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ-VYrgo1ZwokRP0Cg6qdNZ8o"
     },
     {
       "id": "tipsy-turtle-mideast",
@@ -24173,7 +24383,8 @@
       "note": "Canned items only.",
       "sourceName": "5pm.nyc: Midtown",
       "sourceUrl": "https://5pm.nyc/midtown/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJDy4L6mlZwokRbhE9a3E43M8"
     },
     {
       "id": "murphys-pub-mideast",
@@ -24199,7 +24410,8 @@
       ],
       "sourceName": "5pm.nyc: Midtown",
       "sourceUrl": "https://5pm.nyc/midtown/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ8c21yn9ZwokRJRNnZMZghNs"
     },
     {
       "id": "del-friscos-grille-rock-midtown",
@@ -24231,7 +24443,8 @@
       "note": "Only some cocktails are $9; range runs to $12.",
       "sourceName": "5pm.nyc: Midtown",
       "sourceUrl": "https://5pm.nyc/midtown/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ55dWS_lYwokRDVs8xyL3uDo"
     },
     {
       "id": "vida-verde-midtown",
@@ -24267,7 +24480,8 @@
       ],
       "sourceName": "5pm.nyc: Midtown",
       "sourceUrl": "https://5pm.nyc/midtown/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJlwif_1dYwokR9-Yo1aECAxk"
     },
     {
       "id": "the-naked-pig-mideast",
@@ -24329,7 +24543,8 @@
       "note": "Late window 10pm until close. All shares $3 off.",
       "sourceName": "5pm.nyc: Midtown",
       "sourceUrl": "https://5pm.nyc/midtown/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJu3ll2yNZwokRPSQ9DAKRFV4"
     },
     {
       "id": "blooms-tavern-mideast",
@@ -24370,7 +24585,8 @@
       ],
       "sourceName": "5pm.nyc: Midtown",
       "sourceUrl": "https://5pm.nyc/midtown/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ2wjfy-VYwokRFCDXmpP1rH4"
     },
     {
       "id": "flute-champagne-bar-midtown",
@@ -24412,7 +24628,8 @@
       "note": "happy-hour.nyc lists only Tue 4-8pm for this bar; confirm days.",
       "sourceName": "5pm.nyc: Midtown",
       "sourceUrl": "https://5pm.nyc/midtown/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJtXbbE_hYwokRVKra_u0D18s"
     },
     {
       "id": "jane-doe-midtown",
@@ -24448,7 +24665,8 @@
       ],
       "sourceName": "5pm.nyc: Midtown",
       "sourceUrl": "https://5pm.nyc/midtown/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJMT4J9YxZwokRdsL4E3FCm4o"
     },
     {
       "id": "castell-rooftop-gd",
@@ -24531,7 +24749,8 @@
       ],
       "sourceName": "5pm.nyc: Midtown",
       "sourceUrl": "https://5pm.nyc/midtown/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJm-vmZ5ZZwokR7AGwkewhZjY"
     },
     {
       "id": "the-randolph-at-broome-midtown",
@@ -24644,7 +24863,8 @@
       ],
       "sourceName": "5pm.nyc: Midtown",
       "sourceUrl": "https://5pm.nyc/midtown/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJGUO64qlZwokR95_j_oQ2pp0"
     },
     {
       "id": "five-iron-golf-park-ave-mhill",
@@ -24676,7 +24896,8 @@
       "note": "Simulator rates also discounted.",
       "sourceName": "5pm.nyc: Murray Hill",
       "sourceUrl": "https://5pm.nyc/murray-hill/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJZe_LCEFZwokRmBtUdFidzVk"
     },
     {
       "id": "el-parador-cafe-mhill",
@@ -24713,7 +24934,8 @@
       "note": "$5 beer and sangria at the bar only. happy-hour.nyc lists a 4-6pm Cocktail Hour; confirm times.",
       "sourceName": "5pm.nyc: Murray Hill",
       "sourceUrl": "https://5pm.nyc/murray-hill/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJszmlhQVZwokR8mgnTKrfsiw"
     },
     {
       "id": "black-sheep-sports-bar-mhill",
@@ -24744,7 +24966,8 @@
       ],
       "sourceName": "5pm.nyc: Murray Hill",
       "sourceUrl": "https://5pm.nyc/murray-hill/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJaXqVFQRZwokRUltXpIRuMg8"
     },
     {
       "id": "arties-backroom-rooftop-mhill",
@@ -24775,7 +24998,8 @@
       ],
       "sourceName": "5pm.nyc: Murray Hill",
       "sourceUrl": "https://5pm.nyc/murray-hill/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJaSDr-ANZwokR_Ae8YjX2UwA"
     },
     {
       "id": "fumo-kips-bay-kips",
@@ -24816,7 +25040,8 @@
       ],
       "sourceName": "5pm.nyc: Kips Bay",
       "sourceUrl": "https://5pm.nyc/kips-bay/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJR0DxVQhZwokRY4vlDg_TZMI"
     },
     {
       "id": "the-globe-bar-gramercy",
@@ -24852,7 +25077,8 @@
       ],
       "sourceName": "5pm.nyc: Kips Bay",
       "sourceUrl": "https://5pm.nyc/kips-bay/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJiUxll6BZwokRgDgDzwAscN0"
     },
     {
       "id": "pongal-kips",
@@ -24893,7 +25119,8 @@
       ],
       "sourceName": "5pm.nyc: Kips Bay",
       "sourceUrl": "https://5pm.nyc/kips-bay/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJE5Ex1AlZwokRvFG2E-cZIVM"
     },
     {
       "id": "dog-and-bone-kips",
@@ -24924,7 +25151,8 @@
       ],
       "sourceName": "5pm.nyc: Kips Bay",
       "sourceUrl": "https://5pm.nyc/kips-bay/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJubn0AgpZwokRxPHsHvoWvKk"
     },
     {
       "id": "paul-and-jimmys-gramercy",
@@ -25017,7 +25245,8 @@
       "note": "happy-hour.nyc lists the window as Mon-Sat 4-7pm; confirm Sundays.",
       "sourceName": "5pm.nyc: NoMad",
       "sourceUrl": "https://5pm.nyc/nomad/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJoztl-adZwokRZfKfqLWsKdU"
     },
     {
       "id": "olde-city-nomad",
@@ -25059,7 +25288,8 @@
       "note": "Also a late-night happy hour 11pm-close (days not posted).",
       "sourceName": "5pm.nyc: NoMad",
       "sourceUrl": "https://5pm.nyc/nomad/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJYYVhEZdZwokRR6R-QbMiqH0"
     },
     {
       "id": "the-evelyn-nomad",
@@ -25091,7 +25321,8 @@
       "note": "Cocktails range $8-12; only some are $8.",
       "sourceName": "5pm.nyc: NoMad",
       "sourceUrl": "https://5pm.nyc/nomad/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJH4GkW6ZZwokR9TZqm6sXzXQ"
     },
     {
       "id": "barn-joo-35-ktown",
@@ -25128,7 +25359,8 @@
       "note": "happy-hour.nyc lists the window as daily noon-6pm; confirm times.",
       "sourceName": "5pm.nyc: Koreatown",
       "sourceUrl": "https://5pm.nyc/koreatown/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJfzDanalZwokReBUChuK5tmI"
     },
     {
       "id": "pergola-nomad",
@@ -25159,7 +25391,8 @@
       ],
       "sourceName": "5pm.nyc: Koreatown",
       "sourceUrl": "https://5pm.nyc/koreatown/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJS-435aVZwokRCKIL4x3naMw"
     },
     {
       "id": "the-shanghai-bar-mideast",
@@ -25205,7 +25438,8 @@
       ],
       "sourceName": "5pm.nyc: Midtown East",
       "sourceUrl": "https://5pm.nyc/midtown-east/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJOdcKetxZwokRi4wtTiAJ7v8"
     },
     {
       "id": "sinigual-gct",
@@ -25262,7 +25496,8 @@
       "note": "Margarita Mondays: $2.99 margaritas (hours not posted). Taco Tuesday deals all day.",
       "sourceName": "happy-hour.nyc: Sinigual",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/sinigual",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJfzIvuANZwokRqytv5KEVvyM"
     },
     {
       "id": "frida-midtown-mideast",
@@ -25334,7 +25569,8 @@
       "note": "Flavored margaritas $2 extra.",
       "sourceName": "happy-hour.nyc: Frida Midtown",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/frida-midtown",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJaReBnQtZwokRT89c7EuNq3s"
     },
     {
       "id": "take-care-mhill",
@@ -25380,7 +25616,8 @@
       ],
       "sourceName": "happy-hour.nyc: Take Care",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/take-care",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJx5JD785ZwokRbqE_vi7K1wg"
     },
     {
       "id": "little-alley-mhill",
@@ -25463,7 +25700,8 @@
       ],
       "sourceName": "happy-hour.nyc: Garment District",
       "sourceUrl": "https://happy-hour.nyc/manhattan/garment-district-happy-hour",
-      "lastChecked": "2026-12-21"
+      "lastChecked": "2026-12-21",
+      "googlePlaceId": "ChIJS_9NWCFZwokR5CWRh_2zm7I"
     },
     {
       "id": "obao-midtown-mideast",
@@ -25527,7 +25765,8 @@
       "note": "Drinks only; $19 signature cocktails, espresso martini and sours excluded. Closed Sunday.",
       "sourceName": "happy-hour.nyc: bar/code",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/bar-code-nyc",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ9cZnC5lZwokRmN7VzAoFHxA"
     },
     {
       "id": "la-cantina-heights-wh",
@@ -25728,7 +25967,8 @@
       "note": "Checked Dec 2026.",
       "sourceName": "happy-hour.nyc: Fort Washington Public House",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/fort-washington-public-house",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJE-iZ8mr3wokRtuUpEY3tuM4"
     },
     {
       "id": "patron-mexican-grill-hk",
@@ -25785,7 +26025,8 @@
       "note": "Source posts prices only for Sun, Mon, Tue and Sat; happy hour also runs Wed-Thu 3-11pm and Fri 2-7pm. Checked Dec 2026.",
       "sourceName": "happy-hour.nyc: Patron Mexican Grill",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/patron-mexican-grill",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJb_gqrVNYwokREdlsAAgJtOU"
     },
     {
       "id": "arriba-arriba-hk",
@@ -25827,7 +26068,8 @@
       "note": "Checked Oct 2026.",
       "sourceName": "happy-hour.nyc: Arriba Arriba",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/arriba-arriba",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJzVOUMFdYwokRy8Nskj-Mb34"
     },
     {
       "id": "jaspers-taphouse-hk",
@@ -25889,7 +26131,8 @@
       "note": "Also nightly after 11pm (end time not listed). Checked Oct 2026.",
       "sourceName": "happy-hour.nyc: Jasper's Taphouse & Kitchen",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/jaspers-taphouse-and-kitchen",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJqcbaIkZhiIgRwRE_C311niQ"
     },
     {
       "id": "lillys-craft-kitchen-hk",
@@ -25951,7 +26194,8 @@
       "note": "Bites 4-8pm only. Checked Oct 2026.",
       "sourceName": "happy-hour.nyc: Lilly's Craft & Kitchen",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/lillys-craft-and-kitchen",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJe6itZlFYwokRSbfxXEff3Ys"
     },
     {
       "id": "mama-mia-44sw-hk",
@@ -25993,7 +26237,8 @@
       "note": "At the bar. Checked Nov 2026.",
       "sourceName": "happy-hour.nyc: Mama Mia 44SW",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/mama-mia-44sw",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ49rtTFJYwokR3gPe60JbrbY"
     },
     {
       "id": "the-friki-tiki-hk",
@@ -26107,7 +26352,8 @@
       "note": "Checked Jun 2026.",
       "sourceName": "happy-hour.nyc: Mom's Kitchen and Bar",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/mom-s-kitchen-and-bar",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJH8bnPlFYwokRLEtp039TVUU"
     },
     {
       "id": "westville-hk",
@@ -26144,7 +26390,8 @@
       "note": "Checked Nov 2026.",
       "sourceName": "happy-hour.nyc: Westville Hell's Kitchen",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/westville-hell-s-kitchen",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ_YRY8BlZwokR8m3JbEtPM1s"
     },
     {
       "id": "bareburger-hk",
@@ -26181,7 +26428,8 @@
       "note": "50% off wine bottles. Checked Jun 2026.",
       "sourceName": "happy-hour.nyc: Bareburger",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/bareburger",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJhTdv51NYwokR7V105uVzf8g"
     },
     {
       "id": "three-kingdoms-bbq-hk",
@@ -26213,7 +26461,8 @@
       "note": "Dine-in only. Also 50% off wine by the glass, cocktails and soju bottles (no list prices). Checked Dec 2026.",
       "sourceName": "happy-hour.nyc: Three Kingdoms BBQ",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/three-kingdoms-bbq",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ9xsLRABZwokRkTOmM-JQRn0"
     },
     {
       "id": "inti-peruvian-hk",
@@ -26245,7 +26494,8 @@
       "note": "Prices listed as 'from $6'. Checked Nov 2026.",
       "sourceName": "happy-hour.nyc: Inti",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/inti-peruvian-restaurant",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ__OiJFpYwokR6a1T6JuLpjI"
     },
     {
       "id": "carla-hk",
@@ -26292,7 +26542,8 @@
       "note": "Checked Jun 2026.",
       "sourceName": "happy-hour.nyc: Carla",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/carla",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJKa4wSktZwokRlEZUE1h08Fw"
     },
     {
       "id": "bar-lola-hk",
@@ -26379,7 +26630,8 @@
       "note": "Aperitivo Hour. Wine bottles 40% off. Checked Nov 2026.",
       "sourceName": "happy-hour.nyc: Bar Lola",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/bar-lola",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJqe0ymHlZwokRmSHBS_Hr1QI"
     },
     {
       "id": "barcelona-bar-hk",
@@ -26431,7 +26683,8 @@
       "note": "Beer-and-shot combo is every day, all day. Checked Nov 2026.",
       "sourceName": "happy-hour.nyc: Barcelona Bar",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/barcelona-bar",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJte5SHFhYwokRV50VmHOsjYM"
     },
     {
       "id": "chalong-southern-thai-hk",
@@ -26458,7 +26711,8 @@
       "note": "Checked Nov 2026.",
       "sourceName": "happy-hour.nyc: Chalong Southern Thai",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/chalong-southern-thai",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJhwCMNh5ZwokROomRErlMEpk"
     },
     {
       "id": "obao-hk",
@@ -26495,7 +26749,8 @@
       "note": "Checked Dec 2026.",
       "sourceName": "happy-hour.nyc: OBAO",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/obao",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJQZko0FNYwokRjhh4z0ilUMw"
     },
     {
       "id": "the-dickens-hk",
@@ -26574,7 +26829,8 @@
       "note": "Late window listed as midnight-2am (Mon-Wed, Sun) and midnight-3am (Fri-Sat). Checked Oct 2026.",
       "sourceName": "happy-hour.nyc: The Dickens",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-dickens",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJXz1QXE5ZwokRLwJIVmQhyEc"
     },
     {
       "id": "kashkaval-garden-hk",
@@ -26611,7 +26867,8 @@
       "note": "Venue page says Sun-Fri 3-6pm; area page lists daily all day. Verified Jun 2026.",
       "sourceName": "happy-hour.nyc: Kashkaval Garden",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/kashkaval-garden",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ0xEQtFlYwokRTi07N6-ojBU"
     },
     {
       "id": "viv-hk",
@@ -26648,7 +26905,8 @@
       "note": "Checked Jun 2026.",
       "sourceName": "happy-hour.nyc: V{IV}",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/v-iv",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJJ4ARMFFYwokRRyJCDyI-fyM"
     },
     {
       "id": "molyvos-hk",
@@ -26680,7 +26938,8 @@
       "note": "Checked Dec 2026.",
       "sourceName": "happy-hour.nyc: Molyvos",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/molyvos",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJqbB8KPhYwokRqht3BjCY4nY"
     },
     {
       "id": "amity-hall-uptown-uws",
@@ -26707,7 +26966,8 @@
       "note": "Which cocktails qualify isn't listed. Weeknight food specials 5-11pm (e.g. $5 cheeseburgers Tue). Checked Dec 2026.",
       "sourceName": "happy-hour.nyc: Amity Hall Uptown",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/amity-hall-uptown",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJbQ6kSgH3wokRHPZKLZ--XiM"
     },
     {
       "id": "es-bar-uws",
@@ -26779,7 +27039,8 @@
       "note": "Checked Dec 2026.",
       "sourceName": "happy-hour.nyc: e's BAR",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/es-bar",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJoQuVSIRYwokRuuabI0lpCi0"
     },
     {
       "id": "lillys-cocktail-wine-uws",
@@ -26831,7 +27092,8 @@
       "note": "Checked Oct 2026.",
       "sourceName": "happy-hour.nyc: Lilly's Cocktail & Wine",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/lillys-cocktail-and-wine",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJjRAQmYtYwokR5LxsS-kzyS4"
     },
     {
       "id": "the-shell-seafood-uws",
@@ -26893,7 +27155,8 @@
       "note": "Confirm Sunday timing. Checked Oct 2026.",
       "sourceName": "happy-hour.nyc: The Shell Seafood Kitchen & Bar",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-shell-seafood-kitchen-and-bar",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJEZBYF4ZZwokRBhwHBZnsoqI"
     },
     {
       "id": "bondi-sushi-uws",
@@ -26945,7 +27208,8 @@
       "note": "Checked Dec 2026.",
       "sourceName": "happy-hour.nyc: Bondi Sushi Upper West Side",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/bondi-sushi-upper-west-side",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJU6NNZcBZwokRwDFLapDiSDs"
     },
     {
       "id": "sempre-oggi-uws",
@@ -26977,7 +27241,8 @@
       "note": "At the bar. Checked Dec 2026.",
       "sourceName": "happy-hour.nyc: Sempre Oggi",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/sempre-oggi",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ25ryEZ5ZwokRNUaYyZc52_8"
     },
     {
       "id": "bua-thai-ues",
@@ -27004,7 +27269,8 @@
       "note": "Page lists no checked date.",
       "sourceName": "happy-hour.nyc: Bua Thai Ramen & Robata Grill",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/bua-thai-ramen-and-robata-grill",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJq6o-8btYwokRAnPeXDLe9bM"
     },
     {
       "id": "los-3-charros-hrlm",
@@ -27061,7 +27327,8 @@
       "note": "Checked Nov 2026.",
       "sourceName": "happy-hour.nyc: Los 3 Charros",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/los-3-charros",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJnVLW9Pv3wokRbJiZyOEpaUE"
     },
     {
       "id": "corner-social-hrlm",
@@ -27108,7 +27375,8 @@
       "note": "Checked Dec 2026.",
       "sourceName": "happy-hour.nyc: Corner Social",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/corner-social",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ_TI4LA32wokR_4hB-16nbas"
     },
     {
       "id": "harlem-nights-hrlm",
@@ -27155,7 +27423,8 @@
       "note": "Prices from a July 2026 roundup cited by the source, not posted by the bar; a roundup lists the window to 9pm. Confirm. Checked Oct 2026.",
       "sourceName": "happy-hour.nyc: Harlem Nights",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/harlem-nights",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ9_kfOnf2wokRrq8gM_GzsXw"
     },
     {
       "id": "lido-harlem-hrlm",
@@ -27222,7 +27491,8 @@
       "note": "Seasonal menu. Checked Aug 2026.",
       "sourceName": "happy-hour.nyc: Lido Harlem",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/lido-harlem",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ2yTMoxb2wokRixfwCY3ltok"
     },
     {
       "id": "the-row-harlem-hrlm",
@@ -27284,7 +27554,8 @@
       "note": "Checked Nov 2026.",
       "sourceName": "happy-hour.nyc: The Row Harlem",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-row-harlem",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJUxX5Dy33wokRQAbASxmcU8s"
     },
     {
       "id": "sylvias-hrlm",
@@ -27321,7 +27592,8 @@
       "note": "At the bar. Checked Dec 2026.",
       "sourceName": "happy-hour.nyc: Sylvia's",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/sylvias",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJb8Xw0wz2wokRXhp1-HSLvkI"
     },
     {
       "id": "red-hook-lobster-pound-rh",
@@ -27368,7 +27640,8 @@
       "note": "Dine-in only; not on weekday holidays. Checked Nov 2026.",
       "sourceName": "happy-hour.nyc: Red Hook Lobster Pound",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/red-hook-lobster-pound",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJXXhKdopawokRo9I9ZkB7GP0"
     },
     {
       "id": "brooklyn-crab-rh",
@@ -27420,7 +27693,8 @@
       "note": "Sunday at the bar only. Specialty cocktails $3 off. Not on holidays; 2.55% card fee. Closed Mon-Tue in fall/winter.",
       "sourceName": "happy-hour.nyc: Brooklyn Crab",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/brooklyn-crab",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJZ6MGOI9awokRL_wHVV0nxUg"
     },
     {
       "id": "the-good-fork-pub-rh",
@@ -27462,7 +27736,8 @@
       "note": "Regular prices, no happy hour.",
       "sourceName": "happy-hour.nyc: The Good Fork Pub",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-good-fork-pub",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJqdPcMIlawokRnjb0RFy_o7s"
     },
     {
       "id": "sunnys-bar-rh",
@@ -27514,7 +27789,8 @@
       "note": "Regular prices, no happy hour. Prices from the Red Hook guide; hours from happy-hour.nyc's Sunny's Bar page (/bars-restaurants/sunnys-bar). No kitchen. Live music most nights.",
       "sourceName": "happy-hour.nyc: Red Hook",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/red-hook-happy-hour",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJlcb1So9awokRGb-r3HkH0wg"
     },
     {
       "id": "landmark-cevicheria-ch",
@@ -27576,7 +27852,8 @@
       "note": "Fri-Sat 10pm-midnight late-night pricing. Page elsewhere says beers $5-6; itemized draft price is $6.",
       "sourceName": "happy-hour.nyc: Landmark Cevicheria",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/landmark-cevicheria",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJn3K5Ek9bwokRffnvRnuGAMQ"
     },
     {
       "id": "cafe-luluc-ch",
@@ -27646,7 +27923,8 @@
       "note": "Themed nights: Mon mussels, Tue pasta, Wed half-price wine all evening, Thu Tex-Mex. Checked June 2026.",
       "sourceName": "happy-hour.nyc: Café Luluc",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/cafe-luluc",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJCeSj_lBawokRiFzZ1p5abo8"
     },
     {
       "id": "xochitl-taqueria-ch",
@@ -27687,7 +27965,8 @@
       ],
       "sourceName": "happy-hour.nyc: Xochitl Taqueria (Smith St)",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/xochitl-taqueria-smith-street",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJMaQBUh5bwokRd9F4CxLCQt0"
     },
     {
       "id": "elsa-ch",
@@ -27719,7 +27998,8 @@
       "note": "Closed Mondays. happy-hour.nyc says Elsa doesn't publish HH prices and lists Sunday as all day; prices here are from 5pm.nyc.",
       "sourceName": "5pm.nyc: Cobble Hill",
       "sourceUrl": "https://5pm.nyc/cobble-hill/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJtRe2iHhZwokRIxa-bPRoumg"
     },
     {
       "id": "the-brazen-head-bh",
@@ -27765,7 +28045,8 @@
       ],
       "sourceName": "happy-hour.nyc: The Brazen Head",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-brazen-head",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJV-iAVE5awokRqBclupCorEA"
     },
     {
       "id": "someday-bar-bh",
@@ -27819,7 +28100,8 @@
       "note": "Tuesday adds $9 margaritas and $3 tacos.",
       "sourceName": "happy-hour.nyc: Someday Bar",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/someday-bar",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJW7hnbe5bwokRG2IHXWO1xcA"
     },
     {
       "id": "the-little-pig-bh",
@@ -27877,7 +28159,8 @@
       "note": "Tuesday burger deal runs 4:30-9pm. 5pm.nyc lists the happy hour as Mon-Fri only.",
       "sourceName": "happy-hour.nyc: The Little Pig",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-little-pig",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJF2grHfFbwokRMJul5yRY4cw"
     },
     {
       "id": "hollow-nickel-bh",
@@ -27919,7 +28202,8 @@
       "note": "Happy hour from opening until 7pm daily (opening times from happy-hour.nyc /bars-restaurants/hollow-nickel, which says prices aren't posted publicly).",
       "sourceName": "5pm.nyc: Boerum Hill",
       "sourceUrl": "https://5pm.nyc/boerum-hill/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJwbvAWK1bwokRDxw1O9vNXN4"
     },
     {
       "id": "bar-tabac-bh",
@@ -27960,7 +28244,8 @@
       ],
       "sourceName": "happy-hour.nyc: Boerum Hill",
       "sourceUrl": "https://happy-hour.nyc/brooklyn/boerum-hill-happy-hour",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJDXb2GE5awokRd8pl11mJuMc"
     },
     {
       "id": "fritz-fg",
@@ -27997,7 +28282,8 @@
       "note": "Half-off oysters too. Listed on 5pm.nyc's Boerum Hill page but the address is Fort Greene.",
       "sourceName": "5pm.nyc: Boerum Hill",
       "sourceUrl": "https://5pm.nyc/boerum-hill/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJfYC2RJdbwokR18yINmuU_Q4"
     },
     {
       "id": "popina-cg",
@@ -28049,7 +28335,8 @@
       "note": "happy-hour.nyc's Carroll Gardens page lists the same deal ($5 Bud, $10 negroni, $10 spritz).",
       "sourceName": "5pm.nyc: Carroll Gardens",
       "sourceUrl": "https://5pm.nyc/carroll-gardens/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ4aBPvVxawokRp3MR5LZRlN4"
     },
     {
       "id": "minibar-cg",
@@ -28096,7 +28383,8 @@
       "note": "happy-hour.nyc couldn't verify miniBAR's happy hour (its site certificate is invalid).",
       "sourceName": "5pm.nyc: Carroll Gardens",
       "sourceUrl": "https://5pm.nyc/carroll-gardens/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJB0V_MPZawokRcrYrifRn-5E"
     },
     {
       "id": "halyards-gw",
@@ -28127,7 +28415,8 @@
       ],
       "sourceName": "5pm.nyc: Gowanus",
       "sourceUrl": "https://5pm.nyc/gowanus/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ_x8TOPlawokRFX5a6kmIYZM"
     },
     {
       "id": "gowanus-gardens-gw",
@@ -28159,7 +28448,8 @@
       "note": "happy-hour.nyc's Gowanus page describes this as $2 off house cocktails and $1 off taps, bottles and cans instead.",
       "sourceName": "5pm.nyc: Gowanus",
       "sourceUrl": "https://5pm.nyc/gowanus/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJgfLD38NbwokRu1mzLclZ04Y"
     },
     {
       "id": "courtyard-ale-house-ssd",
@@ -28195,7 +28485,8 @@
       ],
       "sourceName": "happy-hour.nyc: The Courtyard Ale House",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-courtyard-ale-house",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ_1qc29lewokRsWOut6ND5Qc"
     },
     {
       "id": "cousin-larrys-ssd",
@@ -28247,7 +28538,8 @@
       "note": "Half-price wine bottles Tue-Wed. No beer deal.",
       "sourceName": "happy-hour.nyc: Cousin Larry's",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/cousin-larrys",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ03Rb-nBfwokRTWq6UIgVgs8"
     },
     {
       "id": "idas-nearabout-ssd",
@@ -28289,7 +28581,8 @@
       "note": "Sources disagree on prices; the venue's own profile says itemized prices aren't published. Check the specials board.",
       "sourceName": "happy-hour.nyc: Sunnyside",
       "sourceUrl": "https://happy-hour.nyc/queens/sunnyside-happy-hour",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-14",
+      "googlePlaceId": "ChIJuXwiAtlewokRcdTwW8_pqWQ"
     },
     {
       "id": "bliss-46-bistro-ssd",
@@ -28321,7 +28614,8 @@
       "note": "Also 10% off bottles.",
       "sourceName": "happy-hour.nyc: Sunnyside",
       "sourceUrl": "https://happy-hour.nyc/queens/sunnyside-happy-hour",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-14",
+      "googlePlaceId": "ChIJw9vZ1dhewokRosCyBMil3T4"
     },
     {
       "id": "the-lowery-ssd",
@@ -28368,7 +28662,8 @@
       "note": "Bar bites $10-$12.",
       "sourceName": "5pm.nyc: Sunnyside",
       "sourceUrl": "https://5pm.nyc/sunnyside/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJJU6r8thewokRiYQuwLuF8kM"
     },
     {
       "id": "sanger-hall-ssd",
@@ -28409,7 +28704,8 @@
       ],
       "sourceName": "5pm.nyc: Sunnyside",
       "sourceUrl": "https://5pm.nyc/sunnyside/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJf1muZCBfwokRWCCr6pTwI0c"
     },
     {
       "id": "the-corner-bar-wds",
@@ -28441,7 +28737,8 @@
       "note": "Happy hour from opening (4pm) to 9pm.",
       "sourceName": "5pm.nyc: Woodside",
       "sourceUrl": "https://5pm.nyc/woodside/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJh_jV-XZfwokRjtY5OkxKYQs"
     },
     {
       "id": "ay-guey-wds",
@@ -28478,7 +28775,8 @@
       "note": "Bar's site lists Thu-Fri as closed in its hours table; check before going.",
       "sourceName": "5pm.nyc: Woodside",
       "sourceUrl": "https://5pm.nyc/woodside/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJAYDdy4JfwokRHdMJajK1QpM"
     },
     {
       "id": "thamel-nyc-wds",
@@ -28515,7 +28813,8 @@
       "note": "Late-night happy hour.",
       "sourceName": "5pm.nyc: Woodside",
       "sourceUrl": "https://5pm.nyc/woodside/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJq8rYAnJfwokRlWDT_aP3P7s"
     },
     {
       "id": "buddha-bar-queens-wds",
@@ -28546,7 +28845,8 @@
       ],
       "sourceName": "5pm.nyc: Woodside",
       "sourceUrl": "https://5pm.nyc/woodside/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ49cImSlfwokRHMibnhgbF0A"
     },
     {
       "id": "the-queensboro-jh",
@@ -28658,7 +28958,8 @@
       "note": "Closed Mondays. Another listing says Tue-Fri 4-6pm; confirm.",
       "sourceName": "happy-hour.nyc: The Queensboro",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-queensboro-jackson-heights",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJk7BlPKdfwokRpUtKYmRXR74"
     },
     {
       "id": "oceanic-boil-jh",
@@ -28694,7 +28995,8 @@
       ],
       "sourceName": "5pm.nyc: Jackson Heights",
       "sourceUrl": "https://5pm.nyc/jackson-heights/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ4-VKQ69fwokR1KF-Mo-Zk7A"
     },
     {
       "id": "las-margaritas-jh",
@@ -28730,7 +29032,8 @@
       ],
       "sourceName": "5pm.nyc: Jackson Heights",
       "sourceUrl": "https://5pm.nyc/jackson-heights/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ7TyATq9fwokRlXV4Bivktbg"
     },
     {
       "id": "barriles-jh",
@@ -28766,7 +29069,8 @@
       ],
       "sourceName": "5pm.nyc: Jackson Heights",
       "sourceUrl": "https://5pm.nyc/jackson-heights/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJhapmSa9fwokRIjQDbIjsj14"
     },
     {
       "id": "gair-db",
@@ -28813,7 +29117,8 @@
       "note": "Oysters six-piece minimum.",
       "sourceName": "5pm.nyc: DUMBO",
       "sourceUrl": "https://5pm.nyc/dumbo/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJTZIC-AdbwokRPwk_gzcoNNs"
     },
     {
       "id": "little-grand-ewburg",
@@ -28879,7 +29184,8 @@
       ],
       "sourceName": "5pm.nyc: East Williamsburg",
       "sourceUrl": "https://5pm.nyc/east-williamsburg/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJza6gZwBZwokRI8p-n3c9jOs"
     },
     {
       "id": "misc-crownheights",
@@ -28916,7 +29222,8 @@
       "note": "Cocktail pitchers $49.",
       "sourceName": "happy-hour.nyc: MISC",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/misc",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJSafV259bwokR3BOQiHYU24s"
     },
     {
       "id": "the-barlow-crownheights",
@@ -28943,7 +29250,8 @@
       "note": "Other beer and cocktail deals; prices not listed.",
       "sourceName": "happy-hour.nyc: The Barlow",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-barlow",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJkTuG2ARbwokR-_XWLrok-tw"
     },
     {
       "id": "lamode-bk-crownheights",
@@ -29011,7 +29319,8 @@
       "note": "Wings priced each.",
       "sourceName": "5pm.nyc: Crown Heights",
       "sourceUrl": "https://5pm.nyc/crown-heights/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJwePidnhcwokR_bwFgAshr5c"
     },
     {
       "id": "doris-bedstuy",
@@ -29043,7 +29352,8 @@
       "note": "Also $2 off well drinks, wine and cocktails.",
       "sourceName": "happy-hour.nyc: Doris",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/doris",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJxUIhOphbwokRBc54moYzW6M"
     },
     {
       "id": "bar-camillo-bedstuy",
@@ -29121,7 +29431,8 @@
       "note": "Also $2 off draft beer and wine.",
       "sourceName": "happy-hour.nyc: Fulton Ale House",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/fulton-ale-house",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJVVX584VbwokR_zXW_oucnn0"
     },
     {
       "id": "rayal-lounge-bedstuy",
@@ -29183,7 +29494,8 @@
       "note": "Bucket of six bottled beers $28.",
       "sourceName": "happy-hour.nyc: Rayal Lounge",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/rayal-lounge",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJTWff9GJbwokR4P_YopH4Ls0"
     },
     {
       "id": "sallys-bedstuy",
@@ -29220,7 +29532,8 @@
       "note": "Also $2 off draft beers.",
       "sourceName": "happy-hour.nyc: Sally's",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/sallys",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJPynGWUFbwokRDyYQF6YjDiM"
     },
     {
       "id": "wonderville-bedstuy",
@@ -29261,7 +29574,8 @@
       ],
       "sourceName": "5pm.nyc: Bed-Stuy",
       "sourceUrl": "https://5pm.nyc/bedford-stuyvesant/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJZ14Ker9dwokR5LCKJrNnX6U"
     },
     {
       "id": "barbs-bedstuy",
@@ -29297,7 +29611,8 @@
       ],
       "sourceName": "5pm.nyc: Bed-Stuy",
       "sourceUrl": "https://5pm.nyc/bedford-stuyvesant/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJ098Hht5bwokRq4ZQGggm4t8"
     },
     {
       "id": "secret-pour-bedstuy",
@@ -29328,7 +29643,8 @@
       ],
       "sourceName": "5pm.nyc: Bed-Stuy",
       "sourceUrl": "https://5pm.nyc/bedford-stuyvesant/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJJ3abKu5dwokRT92YpzeVhwI"
     },
     {
       "id": "cocktail-bedstuy-bedstuy",
@@ -29369,7 +29685,8 @@
       ],
       "sourceName": "5pm.nyc: Bed-Stuy",
       "sourceUrl": "https://5pm.nyc/bedford-stuyvesant/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJjdvCPIlbwokRHrYHYxwDzSY"
     }
   ]
 }
