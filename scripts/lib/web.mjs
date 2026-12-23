@@ -84,10 +84,16 @@ export function htmlToText(html) {
     .replace(/<(br|\/p|\/div|\/li|\/h\d|\/tr)>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&#36;|&dollar;/g, '$')
-    .replace(/&#8211;|&ndash;/g, '-')
-    .replace(/&#8217;|&rsquo;|&#039;|&#39;|&apos;/g, "'")
+    .replace(/&dollar;/g, '$')
+    .replace(/&[nm]dash;/g, '-')
+    .replace(/&(?:rsquo|lsquo|apos);/g, "'")
+    // Any character written as a number: &#39; &#039; &#x27; &#36; &#8211; …
+    .replace(/&#(?:x([0-9a-f]{1,6})|(\d{1,7}));/gi, (whole, hex, dec) => {
+      const code = hex ? parseInt(hex, 16) : Number(dec);
+      if (code === 160) return ' ';
+      return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : whole;
+    })
+    .replace(/&amp;/g, '&') // last, so "&amp;#39;" isn't decoded twice
     .replace(/[ \t]+/g, ' ')
     .replace(/\n\s*\n+/g, '\n')
     .trim();
