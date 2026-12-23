@@ -26,6 +26,7 @@ const feed = JSON.parse(fs.readFileSync(FILE, 'utf8'));
 const todo = feed.places.filter((p) => !p.googlePlaceId).slice(0, limit);
 const missed = [];
 let found = 0;
+let stopped = false;
 
 const save = () => {
   if (!found) return;
@@ -48,6 +49,11 @@ try {
         pageSize: 5,
       }),
     });
+    if (res.status === 429) {
+      // Google allows a new project only so many searches a day.
+      stopped = true;
+      break;
+    }
     if (!res.ok) throw new Error(`Places API ${res.status}: ${await res.text()}`);
     const hit = pickPlace(place, (await res.json()).places ?? []);
     if (hit) {
@@ -60,4 +66,5 @@ try {
 }
 
 console.log(`Found ${found} of ${todo.length}.`);
+if (stopped) console.log('Google\'s daily limit is used up. Run this again tomorrow for the rest.');
 if (missed.length) console.log(`No clear match (these keep the big price):\n  ${missed.join('\n  ')}`);

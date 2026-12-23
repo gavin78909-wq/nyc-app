@@ -168,7 +168,7 @@ Optional. Without it, every card shows the price instead.
    npx supabase secrets set GOOGLE_PLACES_API_KEY=...
    npx supabase functions deploy bar-photo --no-verify-jwt
    ```
-3. Add the same key to the GitHub repository as an Actions secret named `GOOGLE_PLACES_API_KEY`. The "Match bar photos" workflow then writes a `googlePlaceId` for each bar into `data/deals.json`, and does the same for bars added later. (By hand: `GOOGLE_PLACES_API_KEY=... node scripts/match-places.mjs`.)
+3. Add the same key to the GitHub repository as an Actions secret named `GOOGLE_PLACES_API_KEY`. The "Match bar photos" workflow then writes a `googlePlaceId` for each bar into `data/deals.json`, and does the same for bars added later. Google may stop it at a daily limit; re-run it the next day for the rest. (By hand: `GOOGLE_PLACES_API_KEY=... node scripts/match-places.mjs`.)
 
 The function stops at 1,000 photos a month, and cards go back to showing the price. Only place ids are saved: Google doesn't allow keeping the photos.
 
