@@ -11,6 +11,13 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
+// Supabase puts these here. The older names stop working in early 2027.
+const keyFor = (name: string, old: string) => {
+  const keys = Deno.env.get(name);
+  return keys ? JSON.parse(keys).default : Deno.env.get(old)!;
+};
+const SECRET_KEY = keyFor('SUPABASE_SECRET_KEYS', 'SUPABASE_SERVICE_ROLE_KEY');
+
 const cors = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -38,7 +45,7 @@ Deno.serve(async (req) => {
   const photo = (await details.json()).photos?.[0];
   if (!photo) return json({});
 
-  const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+  const admin = createClient(Deno.env.get('SUPABASE_URL')!, SECRET_KEY);
   const cap = Number(Deno.env.get('PHOTO_MONTHLY_CAP') ?? 1000);
   const { data: allowed, error } = await admin.rpc('take_photo_load', { p_cap: cap });
   if (error) return json({ error: 'Photo limit is not set up.' }, 503);

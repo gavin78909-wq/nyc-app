@@ -5,7 +5,7 @@
 // `on delete cascade`).
 //
 // Deploy (one time, from the nyc-app folder):
-//   npx supabase functions deploy delete-account
+//   npx supabase functions deploy delete-account --no-verify-jwt
 //
 // For people who signed in with Apple, it also revokes the app's Apple
 // sign-in (Apple asks for this: TN3194). That needs three secrets from a "Sign
@@ -15,6 +15,14 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { SignJWT, importPKCS8 } from 'npm:jose@5';
+
+// Supabase puts these here. The older names stop working in early 2027.
+const keyFor = (name: string, old: string) => {
+  const keys = Deno.env.get(name);
+  return keys ? JSON.parse(keys).default : Deno.env.get(old)!;
+};
+const SECRET_KEY = keyFor('SUPABASE_SECRET_KEYS', 'SUPABASE_SERVICE_ROLE_KEY');
+const PUBLIC_KEY = keyFor('SUPABASE_PUBLISHABLE_KEYS', 'SUPABASE_ANON_KEY');
 
 const APPLE = 'https://appleid.apple.com';
 const APP_ID = 'com.gavin78909.nycapp';
@@ -31,13 +39,11 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
 
   const url = Deno.env.get('SUPABASE_URL')!;
-  const asUser = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!, {
-    global: { headers: { Authorization: req.headers.get('Authorization') ?? '' } },
-  });
-  const { data } = await asUser.auth.getUser();
+  const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer /i, '');
+  const { data } = await createClient(url, PUBLIC_KEY).auth.getUser(token);
   if (!data.user) return json({ error: 'Sign in first.' }, 401);
 
-  const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+  const admin = createClient(url, SECRET_KEY);
   const { error } = await admin.auth.admin.deleteUser(data.user.id);
   if (error) return json({ error: 'Could not delete your account. Please try again.' }, 500);
 
