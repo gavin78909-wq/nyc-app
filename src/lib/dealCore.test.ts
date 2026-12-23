@@ -9,6 +9,10 @@ import {
   formatPrice,
   isOnMap,
   itemScore,
+  itemsNamed,
+  bestMatch,
+  dealOnNight,
+  shareLeft,
   matchesFilter,
   offText,
   pinLabel,
@@ -91,10 +95,10 @@ test('labels: Free / PWYW', () => {
   assert.equal(formatPrice(admission(0)), 'Free');
   assert.equal(formatPrice(admission(undefined)), 'PWYW');
   assert.equal(formatPrice({ label: '$2 off beer', kind: 'beer' }), '');
-  assert.equal(pinLabel(admission(0), 'free'), '🎟️ Free');
-  assert.equal(pinLabel(admission(undefined), 'free'), '🎟️ PWYW');
-  assert.equal(pinLabel(admission(8), 'free'), '$8 entry');
-  assert.equal(pinLabel(food(3), 'cheap-eats'), '🍜 $3');
+  assert.equal(pinLabel(admission(0)), 'Free entry');
+  assert.equal(pinLabel(admission(undefined)), 'PWYW entry');
+  assert.equal(pinLabel(admission(8)), '$8 entry');
+  assert.equal(pinLabel(food(3)), '$3 food');
   assert.equal(pinLabel({ label: 'Beer', kind: 'beer', price: 5 }), '$5 beer');
 });
 
@@ -195,4 +199,53 @@ test("premise: the map's best item is the cheap drink, never food", () => {
 test('all-day bars read as opening hours', () => {
   assert.equal(untilText('all-day', fri(23)), 'Open until 11 PM');
   assert.equal(offText('all-day', fri(9)), 'Closed at 9 AM');
+});
+
+test('knows how much of the deal is left, also past midnight', () => {
+  const late: Place = { ...happyHour, windows: [{ days: [5], start: '22:00', end: '02:00' }] };
+  const at = new Date(2026, 11, 12, 1, 0); // Sat 1 AM, still Friday's window
+  const a = activeDeal(late, at)!;
+  assert.equal(a.startsAt.getHours(), 22);
+  assert.equal(a.endsAt.getHours(), 2);
+  assert.equal(shareLeft(a, at), 0.25);
+});
+
+test('filters pick the drink to show', () => {
+  const items: DealItem[] = [
+    { label: 'Tecate', kind: 'beer', price: 4 },
+    { label: 'Margarita', kind: 'cocktail', price: 9 },
+    { label: 'Fries', kind: 'food', price: 3 },
+  ];
+  const f = { drink: 'best' as const, superOnly: false };
+  assert.equal(bestMatch(items, f)?.label, 'Tecate');
+  assert.equal(bestMatch(items, { ...f, drink: 'cocktails' })?.label, 'Margarita');
+  assert.equal(bestMatch(items, { drink: 'cocktails', superOnly: true }), undefined);
+  assert.equal(bestMatch(items, f, 'marg')?.price, 9);
+  assert.equal(bestMatch(items, { ...f, drink: 'beer' }, 'marg'), undefined);
+});
+
+test('a drink search finds that drink, cheapest first', () => {
+  const items: DealItem[] = [
+    { label: 'Tecate', kind: 'beer', price: 4 },
+    { label: 'Frozen margarita', kind: 'cocktail', price: 9 },
+    { label: 'Margarita', kind: 'cocktail', price: 7 },
+    { label: '$2 off margaritas', kind: 'cocktail' },
+  ];
+  assert.deepEqual(itemsNamed(items, ' MARG ').map((i) => i.price), [7, 9]);
+  assert.deepEqual(itemsNamed(items, ''), []);
+});
+
+test('the deal on a night: 2 AM belongs to the night before', () => {
+  const bar = place('late', {
+    windows: [
+      { days: [2], start: '02:00', end: '04:00' },
+      { days: [1], start: '15:00', end: '19:00' },
+    ],
+  });
+  const monday = new Date(2026, 11, 21, 12);
+  const start = (now: Date) => dealOnNight(bar, monday, now)?.startsAt;
+  assert.deepEqual(start(new Date(2026, 11, 21, 17)), new Date(2026, 11, 21, 15));
+  // Once the first is over, the late one is next.
+  assert.deepEqual(start(new Date(2026, 11, 21, 20)), new Date(2026, 11, 22, 2));
+  assert.equal(dealOnNight(place('weekdays'), new Date(2026, 11, 26, 12), monday), undefined);
 });

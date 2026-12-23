@@ -12,12 +12,6 @@ export * from './dealCore';
 
 export type TravelMode = 'transit' | 'bike' | 'walk';
 
-export const TRAVEL_ICON: Record<TravelMode, string> = {
-  transit: '🚇',
-  bike: '🚲',
-  walk: '🚶',
-};
-
 /**
  * Rough door-to-door minutes. NYC streets add about 30% over a straight line.
  * Walk 4.8 km/h. Citi Bike 13 km/h + 3 min to dock. Subway: walk to the

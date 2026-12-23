@@ -25,6 +25,27 @@ export const AREA_LABEL = {
   greenpoint: 'Greenpoint',
   dumbo: 'DUMBO',
   lic: 'Long Island City',
+  'south-slope': 'South Slope',
+  gowanus: 'Gowanus',
+  'carroll-gardens': 'Carroll Gardens',
+  'cobble-hill': 'Cobble Hill',
+  'boerum-hill': 'Boerum Hill',
+  'red-hook': 'Red Hook',
+  sunnyside: 'Sunnyside',
+  woodside: 'Woodside',
+  'jackson-heights': 'Jackson Heights',
+  'east-williamsburg': 'East Williamsburg',
+  bushwick: 'Bushwick',
+  'bed-stuy': 'Bed-Stuy',
+  'crown-heights': 'Crown Heights',
+  'clinton-hill': 'Clinton Hill',
+  'prospect-heights': 'Prospect Heights',
+  'fort-greene': 'Fort Greene',
+  'downtown-brooklyn': 'Downtown Brooklyn',
+  'brooklyn-heights': 'Brooklyn Heights',
+  'park-slope': 'Park Slope',
+  astoria: 'Astoria',
+  ridgewood: 'Ridgewood',
   // Manhattan, south to north
   fidi: 'Financial District',
   'south-street-seaport': 'South Street Seaport',
@@ -125,6 +146,8 @@ export type Place = {
   longitude: number;
   windows: DealWindow[];
   items: DealItem[];
+  /** Google's id for this bar, for its photo (scripts/match-places.mjs). */
+  googlePlaceId?: string;
   /** Fine print, like "bar seats only". */
   note?: string;
   sourceName: string;

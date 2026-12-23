@@ -1,16 +1,12 @@
 # NYC App
 
-Get out of the house for cheap. The map opens on the happy hour deals closest
-to you, ranked so the real steals (cocktails under $8, beer under $5) stand out.
-Pick a time like 7 PM and only spots with a deal running then stay on the map.
-Tap one to see its best deals, how long they last, and travel time by subway,
-bike and walking. Confirm a deal with one tap to earn AI credits, then spend
-them asking the deals assistant ("cheapest margarita near me?").
+The app is called **Five Dollar Pint**: beer for $5 or less and cocktails for $10
+or less in New York, on one map. Every deal links to where it was found and says when it was last checked.
 
-First test areas: **Williamsburg, Greenpoint and the Upper East Side** (105 happy
-hours, 12 free spots and 9 cheap eats, each with a source link). Tap
-**🎟️ Free** or **🍜 Cheap eats** to see only those. The neighborhood map from the starter app is still
-there: tap 🧩 to show it, and "I'm here" at a deal spot lights up the neighborhood.
+- **Discover:** the map and list of what's on now, or on the day and time you pick.
+- **Plan:** a night out, bar by bar, that you can send to friends. Saved bars live here too.
+- **Rewards:** points for keeping prices right, and the neighborhood map you fill in by checking in.
+- **Profile:** sign in with Apple or Google, alerts, and settings.
 
 - Built with [Expo](https://expo.dev) (React Native), so one codebase runs on iPhone and Android.
 - **No keys needed to try it.** Accounts, credits in the cloud and Ask AI switch on when you add Supabase and Claude keys (see "Turning on accounts").
@@ -31,12 +27,12 @@ Scan the QR code with your iPhone Camera (it opens Expo Go). If Expo asks you to
 
 ### Try it
 
-1. Allow location when asked. Outside NYC, the map still shows the three test areas.
-2. Tap a price pin, or pull up the list at the bottom. Green = Super deal, blue = Great, amber = Good.
-3. Tap **🕖 Now ▾** and pick, say, Today 7 PM. The map only keeps spots with a deal at 7.
-4. In a spot, tap 👍 **Yes** or 👎 **No** under "Is this deal still right?". No asks what changed. Your credits show on the avatar in the search bar.
-5. Tap the travel chips (🚇 🚲 🚶) or **Directions** to open Apple Maps with the route.
-6. **✨ Ask AI** says it needs accounts until you add the keys below.
+1. Answer the 21+ question, then go through location, alerts and the short tour.
+2. Tap a price pin, or pull up the list. Orange = Super deal, blue = on now, white dot = later.
+3. Tap the day or time at the top and pick, say, Friday 7 PM.
+4. Tap **+** on a few bars, then open **Plan** and share it.
+5. On a bar's page, answer "Is this still right?" to earn points.
+6. Sign-in buttons show up once you add the keys below. Profile has "Replay the tour".
 
 ## Run it on your phone (about 15 minutes the first time)
 
@@ -83,10 +79,10 @@ To stop the app server, click in the terminal and press `Ctrl + C`. To start aga
 
 ### 5. Try the loop (neighborhood map)
 
-1. Tap 🧩 to show neighborhoods, then tap a deal spot.
-2. Tap **📍 I'm here**. The app checks your location once, and only counts it if you're within 150 m of the spot.
-3. Not at the museum? Tap **Test check-in** under the button. It skips the distance check and only shows up while you're developing (it's hidden in real App Store builds).
-4. Watch the neighborhood color in and the counter at the top go up. Tap any neighborhood to see its level.
+1. Tap a bar, then its card, to open its page.
+2. Tap **Check in**. The app checks your location once, and only counts it if you're within 150 m of the spot.
+3. Not at the bar? While you're developing, the distance check is skipped, so it counts anyway (real App Store builds do check).
+4. Open **Rewards → My map**: the neighborhood is colored in, and the list shows its level.
 
 ### If something goes wrong
 
@@ -122,21 +118,21 @@ Where the key is wired in: [`app.config.js`](app.config.js) reads `GOOGLE_MAPS_A
 
 ---
 
-## Turning on accounts, cloud credits and Ask AI
+## Turning on accounts, bar photos and Ask AI
 
-Until you do this, credits are saved on the phone so you can test everything else. About 20 minutes, one time.
+Until you do this, everything is saved on the phone so you can test the rest. About 30 minutes, one time.
 
 ### 1. Supabase project
 
 1. At [supabase.com](https://supabase.com), create a new project (e.g. `nyc-app`).
-2. **SQL Editor → New query**: paste all of [`supabase/migrations/0001_deals_credits.sql`](supabase/migrations/0001_deals_credits.sql) and click **Run**. This makes the verification and credit tables and the rules (5 credits per answer, 10 when you say what changed, 10 to start, 1 per AI question).
+2. **SQL Editor → New query**: paste and **Run** each file in [`supabase/migrations/`](supabase/migrations), in order (0001 to 0004). They make the price checks and points, the live deals feed, each account's saved bars and plan, suggestions, and the photo limit.
 3. **Project Settings → API**: copy the **Project URL** and the **anon public** key into `.env` (copy `.env.example` to `.env` first):
    ```
    EXPO_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
    EXPO_PUBLIC_SUPABASE_ANON_KEY=eyJ...
    ```
    On Replit, add these two as **Secrets** instead (Tools → Secrets) with the same names.
-4. Restart `npx expo start --tunnel`. The avatar sheet now shows sign-in buttons.
+4. Restart `npx expo start --tunnel`. Onboarding and the Profile tab now show sign-in buttons.
 
 ### 2. Apple and Google sign-in
 
@@ -146,18 +142,44 @@ In Supabase: **Authentication → Sign In / Providers**.
 - **Google:** turn it on and paste the Client ID and Secret from your other app's Google Cloud **Web** OAuth client. In Google Cloud, add `https://xxxx.supabase.co/auth/v1/callback` to that client's authorized redirect URIs.
 - **Authentication → URL Configuration → Redirect URLs:** add `nycapp://**` and `exp://**`, so Google sign-in can come back to the app.
 
-### 3. Ask AI (your Claude key stays on the server)
+### 3. Deleting an account
 
-From the `nyc-app` folder (Replit Shell works):
+Apple requires this to work in the app. From the `nyc-app` folder (Replit Shell works):
 
 ```bash
 npx supabase login
 npx supabase link --project-ref xxxx          # xxxx = the id in your Supabase URL
+npx supabase functions deploy delete-account
+```
+
+Apple also asks apps to unlink "Sign in with Apple" when someone deletes their account. For that, make a key at [developer.apple.com](https://developer.apple.com/account/resources/authkeys/list) with **Sign in with Apple** ticked, download the `.p8` file (you can only do that once), and add three secrets:
+
+```bash
+npx supabase secrets set APPLE_TEAM_ID=... APPLE_KEY_ID=... APPLE_PRIVATE_KEY="$(cat AuthKey_XXXX.p8)"
+```
+
+### 4. Photos of the bars
+
+Optional. Without it, every card shows the price instead.
+
+1. In Google Cloud, turn on **Places API (New)** (it needs billing), and make an API key that only works for that API. Set a budget alert.
+2. Put it on the server, never in the app:
+   ```bash
+   npx supabase secrets set GOOGLE_PLACES_API_KEY=...
+   npx supabase functions deploy bar-photo --no-verify-jwt
+   ```
+3. Match the bars to Google's places, once, and again after adding bars: `GOOGLE_PLACES_API_KEY=... node scripts/match-places.mjs`. It writes a `googlePlaceId` for each bar into `data/deals.json`; commit that.
+
+The function stops at 1,000 photos a month, and cards go back to showing the price. Only place ids are saved: Google doesn't allow keeping the photos.
+
+### 5. Ask AI (your Claude key stays on the server)
+
+```bash
 npx supabase functions deploy ask-deals
 npx supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
 ```
 
-The key is never put in the app. Each question costs 1 credit and a fraction of a cent to a few cents of API usage.
+The key is never put in the app. Set `EXPO_PUBLIC_ASK_AI=1` to show the Ask button. Each question costs 1 point and a fraction of a cent to a few cents of API usage.
 
 ---
 
@@ -200,16 +222,18 @@ npm run collect -- --area greenpoint                         # the real thing
 
 | File | What it does |
 | --- | --- |
-| `App.tsx` | The map screen: search bar, chips, price pins, bottom sheet, check-ins. |
-| `data/deals.json` | All 126 spots (happy hours, free, cheap eats). **Every spot needs a `sourceUrl` and `lastChecked` date.** |
+| `src/app/` | The screens. `(tabs)/` has Discover, Plan, Rewards and Profile; `bar/[id].tsx` is a bar's page. |
+| `src/lib/AppState.tsx`, `src/lib/useUserState.ts` | What the screens share, and keeping saved bars, plan and check-ins the same on the phone and in your account. |
+| `src/lib/alerts.ts`, `src/lib/reminders.ts` | Alerts before a deal starts, set on the phone. |
+| `data/deals.json` | All the spots. **Every spot needs a `sourceUrl` and `lastChecked` date.** |
 | `src/data/deals.ts` | Deal types, plus the copy of the deals bundled in the app (used when offline). |
 | `src/lib/feed.ts`, `src/lib/useDealsFeed.ts` | Downloads the live deals feed and keeps the last good copy on the phone. |
 | `src/lib/deals.ts` | Deal tiers (edit `CUTOFFS` to re-rank), "is it on at 7 PM", time left, travel estimates. |
-| `src/lib/credits.ts` | Yes/no verification and credits (Supabase when signed in, the phone otherwise). |
+| `src/lib/credits.ts` | Yes/no price checks and points (Supabase when signed in, the phone otherwise). |
 | `src/lib/supabase.ts`, `src/lib/auth.ts` | Supabase connection and Apple/Google sign-in. |
 | `src/lib/ask.ts` | Sends Ask AI questions to the server function. |
-| `src/components/` | Search bar, time picker, bottom sheet, deal list, spot details, verify card, Ask AI, account sheet. |
-| `supabase/` | Database setup (SQL) and the `ask-deals` server function. |
+| `src/components/` | Onboarding, bar cards, pins, bottom sheet, filters, time picker, price check, Ask AI. |
+| `supabase/` | Database setup (SQL) and the server functions: `ask-deals`, `bar-photo`, `delete-account`. |
 | `scripts/collect-deals.mjs` | The deal collector. |
 | `scripts/refresh-deals.mjs` | The daily deal check (see "Keeping deals fresh automatically"). Tests: `npm test`. |
 | `src/data/spots.ts`, `src/lib/neighborhoods.ts`, `src/lib/levels.ts` | The neighborhood map from the starter app. |
@@ -226,7 +250,7 @@ npm run collect -- --area greenpoint                         # the real thing
 | Oysters (each) | $1.50 or less | $2 | up to $3 |
 | Food | $6 or less | up to $10 | up to $15 |
 
-On "Best deals", a drink beats food of the same tier.
+With no chip picked, a drink beats food of the same tier.
 
 ### About the data
 
@@ -241,8 +265,8 @@ Travel times are estimates (walk 4.8 km/h, Citi Bike 13 km/h, subway with walkin
 | Unvisited | 0 check-ins |
 | Spark | 1 check-in |
 | Regular | 3 different spots |
-| Local | 6 check-ins, 3+ spots, at least 2 categories |
+| Local | 6 different spots |
 
 ### Privacy
 
-The app reads your location only while it's open, to sort deals by distance and confirm check-ins. It never tracks you in the background or records routes.
+The app reads your location only while it's open, to sort deals by distance and confirm check-ins. It never tracks you in the background or records routes. Signed in, your account keeps your name, email, saved bars, plan, check-ins, price checks and suggestions, until you delete it on the Profile tab.

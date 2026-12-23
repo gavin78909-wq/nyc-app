@@ -17,7 +17,8 @@ export async function appleSignInAvailable() {
   return AppleAuthentication.isAvailableAsync();
 }
 
-export async function signInWithApple() {
+/** Both return true once signed in, false if the person closed the sheet. */
+export async function signInWithApple(): Promise<boolean> {
   if (!supabase) throw new Error('Accounts are not set up yet.');
   const credential = await AppleAuthentication.signInAsync({
     requestedScopes: [
@@ -31,9 +32,13 @@ export async function signInWithApple() {
     token: credential.identityToken,
   });
   if (error) throw error;
+  // Apple only sends your name the very first time, so keep it.
+  const name = [credential.fullName?.givenName, credential.fullName?.familyName].filter(Boolean).join(' ');
+  if (name) await supabase.auth.updateUser({ data: { full_name: name } });
+  return true;
 }
 
-export async function signInWithGoogle() {
+export async function signInWithGoogle(): Promise<boolean> {
   if (!supabase) throw new Error('Accounts are not set up yet.');
   const redirectTo = Linking.createURL('auth-callback');
   const { data, error } = await supabase.auth.signInWithOAuth({
@@ -43,14 +48,41 @@ export async function signInWithGoogle() {
   if (error) throw error;
 
   const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
-  if (result.type !== 'success') return; // user closed the sheet
+  if (result.type !== 'success') return false;
 
   const code = Linking.parse(result.url).queryParams?.code;
   if (typeof code !== 'string') throw new Error('Google sign-in did not finish. Please try again.');
   const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
   if (exchangeError) throw exchangeError;
+  return true;
 }
 
 export async function signOut() {
-  await supabase?.auth.signOut();
+  // Only this phone: other phones stay signed in.
+  const { error } = (await supabase?.auth.signOut({ scope: 'local' })) ?? {};
+  if (error) throw error;
+}
+
+/**
+ * Permanently deletes the signed-in account (and everything saved in it).
+ * False if the person closed Apple's sheet instead.
+ */
+export async function deleteAccount(): Promise<boolean> {
+  if (!supabase) return false;
+  const { data } = await supabase.auth.getSession();
+  let appleCode: string | undefined;
+  if (data.session?.user.app_metadata.providers?.includes('apple') && (await appleSignInAvailable())) {
+    // Apple wants its sign-in revoked too, which takes a fresh code from its sheet.
+    try {
+      appleCode = (await AppleAuthentication.signInAsync()).authorizationCode ?? undefined;
+    } catch (e) {
+      if ((e as { code?: string }).code === 'ERR_REQUEST_CANCELED') return false;
+      // Apple not answering is no reason to keep someone's account.
+    }
+  }
+  const { error } = await supabase.functions.invoke('delete-account', { body: { appleCode } });
+  if (error) throw new Error('Could not delete your account. Please try again.');
+  // The account is gone, so this only has to forget it on the phone.
+  await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+  return true;
 }

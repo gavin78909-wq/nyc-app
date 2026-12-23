@@ -141,3 +141,17 @@ export async function loadPlaceStats(): Promise<Map<string, PlaceStats>> {
   }
   return out;
 }
+
+/** How many prices you've checked, ever: plain answers, and ones with details. */
+export async function answerCounts(): Promise<{ confirmed: number; corrected: number }> {
+  // Answers saved on this phone, plus the ones in your account.
+  const all: Pick<Verification, 'answer' | 'details'>[] = await localVerifs();
+  const uid = await signedInUserId();
+  if (supabase && uid) {
+    const { data, error } = await supabase.from('verifications').select('answer, details').eq('user_id', uid);
+    if (error) throw error;
+    all.push(...(data ?? []).map((r) => ({ answer: r.answer, details: r.details ?? undefined })));
+  }
+  const corrected = all.filter((v) => rewardFor(v) === REWARD.correction).length;
+  return { confirmed: all.length - corrected, corrected };
+}

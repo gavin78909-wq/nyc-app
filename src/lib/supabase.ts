@@ -26,3 +26,6 @@ export const supabase: SupabaseClient | null =
     : null;
 
 export const accountsEnabled = supabase !== null;
+
+/** Ask AI also needs the ask-deals function and a Claude key on the server. */
+export const askEnabled = accountsEnabled && process.env.EXPO_PUBLIC_ASK_AI === '1';

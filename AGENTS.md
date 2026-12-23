@@ -25,15 +25,18 @@ Run lint and typecheck before declaring any task done.
 
 ## Navigation & Routing
 
-- Right now the app is a single map screen in `App.tsx`, with no router.
-- When a second screen is needed (profile, spot list), move to **Expo Router**: routes in `src/app/`, `_layout.tsx` for navigators, non-route code stays in `src/lib`, `src/components`, `src/data`.
+- **Expo Router**: routes only in `src/app/` (tabs in `(tabs)/`, pages that slide up next to them), non-route code in `src/lib`, `src/components`, `src/data`.
+- Shared state is `useApp()` from `src/lib/AppState.tsx`. What a person saves (bars, plan, check-ins) goes through its `update`, which keeps the phone and the account the same.
+- Onboarding (`src/components/Onboarding.tsx`) covers everything until the 21+ question is answered.
 - Docs: https://docs.expo.dev/router/introduction.md
 
 ## Project rules
 
 - The premise: beer $5 or less and cocktails $10 or less (`MAX_BEER` / `MAX_COCKTAIL` in `src/lib/dealCore.ts`). Only places with one of those show on the map; free nights and cheap eats stay in the data but are hidden (`MAP_CATEGORIES`).
 - Every deal in `data/deals.json` and `src/data/spots.ts` must have a `sourceUrl` and `lastChecked` date. Keep spots free or under $15 per person. Edit deals in `data/deals.json` only; the refresh job (`scripts/refresh-deals.mjs`) may update `lastChecked` and `freshness` but must never change prices, hours or items.
-- Never put secret keys (Claude, Places) in the app. Only `EXPO_PUBLIC_SUPABASE_*` and the public `EXPO_PUBLIC_DEALS_FEED_URL` go in the app; the Claude key lives in Supabase secrets.
+- Look and feel lives in `src/theme.ts`: use its colors, fonts and shadow, and `src/components/Icon.tsx` for icons. No emoji in the UI. Orange is only for Super deals, with dark text on it; blue is for "on now" and things you can tap.
+- Never put secret keys (Claude, Places) in the app. Only `EXPO_PUBLIC_SUPABASE_*` and the public `EXPO_PUBLIC_DEALS_FEED_URL` go in the app; the Claude and Places keys live in Supabase secrets.
+- Bar photos come from Google through `supabase/functions/bar-photo`, which stops at a monthly limit. Save place ids only, never photos or photo names, and always show the photo's credit.
 - No background location, route recording or street coverage. Location is read only while the app is open (nearest deals, check-ins).
 
 ## Building with EAS
