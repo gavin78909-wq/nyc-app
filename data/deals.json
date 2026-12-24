@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T20:55:37.949Z",
+  "updatedAt": "2026-12-24T03:47:35.453Z",
   "places": [
     {
       "id": "hole-in-the-wall-wburg",
@@ -12983,7 +12983,8 @@
       ],
       "sourceName": "happy-hour.nyc: Long Island City",
       "sourceUrl": "https://happy-hour.nyc/queens/long-island-city-happy-hour",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJF-lxAgBZwokR6LboySOdOs4"
     },
     {
       "id": "dai-hachi-lic",
@@ -15956,7 +15957,8 @@
       ],
       "sourceName": "happy-hour.nyc: Spanglish Astoria",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/spanglish-nyc-astoria",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJdftOj2BfwokRpQT6Ikrhh0w"
     },
     {
       "id": "sweet-spot-ast",
@@ -25649,7 +25651,8 @@
       "note": "Happy hour cocktails also offered (no price posted).",
       "sourceName": "happy-hour.nyc: OBAO Midtown",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/obao-midtown-thai-vietnamese-restaurant",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "googlePlaceId": "ChIJkxGUduNYwokRrF3t9mR7a9U"
     },
     {
       "id": "bar-code-ktown",
