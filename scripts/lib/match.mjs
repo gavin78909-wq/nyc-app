@@ -22,6 +22,10 @@ export function normalizeText(s) {
     .trim();
 }
 
+// Neighborhoods we add to a chain's name to tell its branches apart.
+const AREA_SUFFIX =
+  / (upper east side|upper west side|hells kitchen|flatiron|chelsea|williamsburg|greenpoint|bushwick|astoria|gramercy|murray hill|midtown|lic)$/;
+
 // Ways the name might be written: "The Pony Bar" → "pony bar", "pony".
 export function nameVariants(name) {
   const base = normalizeText(name.replace(/\(.*?\)/g, ' ')).replace(/\.$/, '');
@@ -30,6 +34,9 @@ export function nameVariants(name) {
   out.add(noThe);
   const noSuffix = noThe.replace(/ (bar|pub|co\.?|nyc|ues|cafe|bk)$/, '');
   if (noSuffix.length >= 4) out.add(noSuffix);
+  // A branch named after its neighborhood: "Tacombi Upper East Side" → "tacombi".
+  const noArea = noThe.replace(AREA_SUFFIX, '');
+  if (noArea.length >= 4) out.add(noArea);
   return [...out].filter(Boolean);
 }
 

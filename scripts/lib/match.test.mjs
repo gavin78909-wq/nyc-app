@@ -164,3 +164,9 @@ test('other unpriced items still add no price check', () => {
   const r = matchDeal(place, 'Example Museum 6-8pm', { scope: 'page' });
   assert.deepEqual(r.missing, []);
 });
+
+test('a branch named after its neighborhood is found by the chain name', () => {
+  const place = { name: 'Tacombi Upper East Side', windows: [{ days: [1], start: '16:00', end: '18:00' }], items: [{ label: 'Beers', kind: 'beer', price: 5 }] };
+  assert.equal(matchDeal(place, 'Tacombi. Mon-Fri 4-6pm, $5 beers').status, 'ok');
+  assert.equal(matchDeal(place, 'Tacombi. Mon-Fri 4-6pm, $9 beers').missing.length, 1);
+});
