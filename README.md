@@ -193,7 +193,7 @@ Deals live in one file, [`data/deals.json`](data/deals.json). Every morning a fr
 4. Uploads the result as the live feed. The app downloads it on launch and when you come back to it, so **phones get new deals without a new app release**. Pull down on the deal list to refresh by hand.
 5. Opens a "Daily deal check" pull request with a report of what needs a look. Merge it to keep the repo up to date.
 
-**To change a deal yourself:** edit `data/deals.json` on GitHub (pencil icon), keep the `sourceUrl`, and commit to `main`. The job publishes it within a few minutes. If one drink has shorter hours than the bar's happy hour, give that item its own `"start"` and `"end"` (24-hour, like `"18:00"`).
+**To change a deal yourself:** edit `data/deals.json` on GitHub (pencil icon), keep the `sourceUrl`, and commit to `main`. The job publishes it within a few minutes. If one drink has shorter hours than the bar's happy hour, give that item its own `"start"` and `"end"` (24-hour, like `"18:00"`). If a bar closed, set its `freshness` to `{ "status": "gone", "checkedAt": "...", "note": "where you read it" }`. It's hidden from the app and stays hidden.
 
 Until the job has keys it only checks pages and opens the report. To switch on the live feed and app users' answers, follow [docs/deal-refresh.md](docs/deal-refresh.md) (about 10 minutes: run one SQL file and add 2 or 3 GitHub secrets).
 
