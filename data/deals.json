@@ -1678,7 +1678,12 @@
       "sourceName": "happy-hour.nyc: Upper East Side",
       "sourceUrl": "https://happy-hour.nyc/manhattan/upper-east-side-happy-hour",
       "lastChecked": "2026-11-15",
-      "googlePlaceId": "ChIJZYGXV6RYwokRuno8NcDKlxc"
+      "googlePlaceId": "ChIJZYGXV6RYwokRuno8NcDKlxc",
+      "freshness": {
+        "status": "gone",
+        "checkedAt": "2026-12-24T11:30:00Z",
+        "note": "Closed for good in December 2026 (Upper East Site, Dec 12)"
+      }
     },
     {
       "id": "ethyls",
@@ -2131,7 +2136,12 @@
       "note": "Bar and lounge only.",
       "sourceName": "happy-hour.nyc: Upper East Side",
       "sourceUrl": "https://happy-hour.nyc/manhattan/upper-east-side-happy-hour",
-      "lastChecked": "2026-10-28"
+      "lastChecked": "2026-10-28",
+      "freshness": {
+        "status": "gone",
+        "checkedAt": "2026-12-24T11:30:00Z",
+        "note": "Closed on Dec 20, 2026, looking for a new home (Our Town)"
+      }
     },
     {
       "id": "alvin-public-house",
@@ -2780,7 +2790,12 @@
       ],
       "sourceName": "happy-hour.nyc: The Rosemont",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-rosemont",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-11",
+      "freshness": {
+        "status": "gone",
+        "checkedAt": "2026-12-24T11:30:00Z",
+        "note": "Closed in September 2026, not expected to reopen (Time Out)"
+      }
     },
     {
       "id": "lohi-ewburg",
@@ -3624,7 +3639,12 @@
       "note": "Bar only",
       "sourceName": "happy-hour.nyc: Lingo",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/lingo",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-11",
+      "freshness": {
+        "status": "gone",
+        "checkedAt": "2026-12-24T11:30:00Z",
+        "note": "Closed on Oct 25, 2026 (What Now New York, Brooklyn Magazine)"
+      }
     },
     {
       "id": "wanpaku",
@@ -9007,7 +9027,12 @@
       "sourceName": "happy-hour.nyc: NoMad",
       "sourceUrl": "https://happy-hour.nyc/manhattan/nomad-happy-hour",
       "lastChecked": "2026-12-14",
-      "googlePlaceId": "ChIJqZpzcqdZwokRslekUxRXqlw"
+      "googlePlaceId": "ChIJqZpzcqdZwokRslekUxRXqlw",
+      "freshness": {
+        "status": "gone",
+        "checkedAt": "2026-12-24T11:30:00Z",
+        "note": "Closed on Aug 16, 2026 (What Now New York)"
+      }
     },
     {
       "id": "turnmill-nomad",
@@ -9558,7 +9583,12 @@
       "sourceName": "happy-hour.nyc: Midtown East",
       "sourceUrl": "https://happy-hour.nyc/manhattan/midtown-east-happy-hour",
       "lastChecked": "2026-12-19",
-      "googlePlaceId": "ChIJNceaAeNYwokRDLhgOBibfV0"
+      "googlePlaceId": "ChIJNceaAeNYwokRDLhgOBibfV0",
+      "freshness": {
+        "status": "gone",
+        "checkedAt": "2026-12-24T11:30:00Z",
+        "note": "Closed for good on Dec 20, 2026 (Our Town, What Now New York)"
+      }
     },
     {
       "id": "cornerstone-tavern-mideast",
@@ -9605,7 +9635,12 @@
       "sourceName": "happy-hour.nyc: Midtown East",
       "sourceUrl": "https://happy-hour.nyc/manhattan/midtown-east-happy-hour",
       "lastChecked": "2026-12-19",
-      "googlePlaceId": "ChIJyW0nAONYwokRCiSBqH28uRQ"
+      "googlePlaceId": "ChIJyW0nAONYwokRCiSBqH28uRQ",
+      "freshness": {
+        "status": "gone",
+        "checkedAt": "2026-12-24T11:30:00Z",
+        "note": "Closed for good on Dec 20, 2026 (Our Town, What Now New York)"
+      }
     },
     {
       "id": "overlook-mideast",
@@ -15436,7 +15471,12 @@
       "note": "Also $1 off drafts and wine, free PBR or Gansett with a burger or kielbasa reuben. Checked June 2026",
       "sourceName": "happy-hour.nyc: The Brew Inn",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-brew-inn",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "freshness": {
+        "status": "gone",
+        "checkedAt": "2026-12-24T11:30:00Z",
+        "note": "Closed in October 2026 (Brooklyn Magazine)"
+      }
     },
     {
       "id": "the-rabbit-hole-ast",
