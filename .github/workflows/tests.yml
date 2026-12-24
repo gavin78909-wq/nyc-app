@@ -1,4 +1,6 @@
-# Checks every pull request: the types line up and the tests pass.
+# Checks pull requests people open: the types line up and the tests pass.
+# (GitHub doesn't start it for the Daily deal check's own pull request, which
+# only changes dates and notes. It runs once that is merged.)
 
 name: Tests
 
