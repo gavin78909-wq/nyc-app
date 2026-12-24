@@ -9,10 +9,12 @@ import {
   activeDeal,
   bestMatch,
   categoryOf,
+  itemEndsAt,
   itemsOn,
   nextStart,
   searchable,
   shareLeft,
+  soldAt,
   travelMinutes,
 } from './deals';
 import type { LatLng } from './geo';
@@ -41,6 +43,8 @@ function matchesPlace(p: Place, q: string) {
 
 export function rowFor(place: Place, at: Date, me?: LatLng, filters: Filters = NO_FILTERS, query = ''): BarRow | undefined {
   const q = searchable(query);
+  // Only symbols, or letters no bar here uses: nothing matches, not everything.
+  if (!q && query.trim()) return undefined;
   // A search that isn't about the bar has to name one of its drinks.
   const drink = q && !matchesPlace(place, q) ? q : '';
   const t = me ? travelMinutes(me, place) : undefined;
@@ -48,12 +52,16 @@ export function rowFor(place: Place, at: Date, me?: LatLng, filters: Filters = N
 
   const on = activeDeal(place, at, 'best', true);
   const best = on && bestMatch(on.items, filters, drink);
-  if (on && best) return { place, best, startsAt: on.startsAt, endsAt: on.endsAt, left: shareLeft(on, at), ...travel };
+  if (on && best) {
+    const span = { startsAt: on.startsAt, endsAt: itemEndsAt(best, on.endsAt, at) };
+    return { place, best, ...span, left: shareLeft(span, at), ...travel };
+  }
 
   // Some drinks are only sold on some days, so the very next start may not have one.
   let startsAt = nextStart(place, at);
   for (let tries = 0; startsAt && tries < 14; tries++) {
-    const next = bestMatch(itemsOn(place, startsAt), filters, drink);
+    const when = startsAt;
+    const next = bestMatch(itemsOn(place, when).filter((i) => soldAt(i, when)), filters, drink);
     if (next) return { place, best: next, startsAt, left: 0, ...travel };
     startsAt = nextStart(place, startsAt);
   }

@@ -106,8 +106,10 @@ function BarPage({ place }: { place: Place }) {
     [app.places, place, at, me],
   );
 
-  const status = running
-    ? `${cat === 'all-day' ? 'Open' : 'On now'} until ${formatTime(running.endsAt)}, ${formatDuration((running.endsAt.getTime() - at.getTime()) / 60000)} left`
+  // The drink on top can stop before the window does.
+  const endsAt = row?.endsAt ?? running?.endsAt;
+  const status = endsAt
+    ? `${cat === 'all-day' ? 'Open' : 'On now'} until ${formatTime(endsAt)}, ${formatDuration((endsAt.getTime() - at.getTime()) / 60000)} left`
     : row
       ? startWords(row.startsAt, at)
       : 'Not on right now';

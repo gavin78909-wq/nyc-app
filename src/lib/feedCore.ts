@@ -134,7 +134,9 @@ function validItem(i: unknown) {
     isKey(i.kind, KINDS) &&
     // No price is fine: "$2 off" deals, or pay-what-you-wish admission.
     (i.price === undefined || (isNum(i.price) && i.price >= 0)) &&
-    (i.days === undefined || isDays(i.days))
+    (i.days === undefined || isDays(i.days)) &&
+    // Hours come as a pair, or not at all.
+    ((i.start === undefined && i.end === undefined) || (isTime(i.start) && isTime(i.end)))
   );
 }
 

@@ -402,8 +402,11 @@ export default function Discover() {
           value={filters}
           onChange={(f) => {
             setFilters(f);
-            // The pins only show what's on now, so point to the list instead.
-            if (count(at, f).on === 0) moveSheet('half');
+            // Nothing on now leaves only small dots on the map, so show the list instead.
+            if (count(at, f).on === 0) {
+              setPickedId(undefined);
+              moveSheet('half');
+            }
           }}
           onClose={() => setSheet(undefined)}
           count={(f) => count(at, f)}

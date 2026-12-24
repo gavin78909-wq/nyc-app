@@ -13,6 +13,7 @@ import {
   itemsNamed,
   bestMatch,
   dealOnNight,
+  itemEndsAt,
   shareLeft,
   matchesFilter,
   offText,
@@ -286,6 +287,50 @@ test('search: a plural finds the drink', () => {
   assert.deepEqual(itemsNamed(items, 'cocktails').map((i) => i.price), [9]);
   assert.deepEqual(itemsNamed(items, 'Beers').map((i) => i.price), [4]);
   assert.deepEqual(itemsNamed(items, 'wine'), []);
+  // The word as typed wins, and "fries" is not "fried".
+  const pizza: DealItem[] = [
+    { label: 'Margaritas', kind: 'cocktail', price: 9 },
+    { label: 'Margarita pizza', kind: 'cocktail', price: 5 },
+    { label: 'Fried pickles', kind: 'food', price: 4 },
+  ];
+  assert.deepEqual(itemsNamed(pizza, 'margaritas').map((i) => i.price), [9]);
+  assert.deepEqual(itemsNamed(pizza, 'fries'), []);
+});
+
+test('a drink with its own hours only shows during them', () => {
+  const bar = place('power', {
+    windows: [{ days: [0, 1, 2, 3, 4, 5, 6], start: '15:00', end: '20:00' }],
+    items: [
+      { label: 'Cocktails', kind: 'cocktail', price: 10 },
+      { label: 'Martini', kind: 'cocktail', price: 7, start: '16:00', end: '18:00' },
+    ],
+  });
+  const at = (h: number, m = 0) => new Date(2026, 11, 21, h, m);
+  const best = (h: number, m = 0) => activeDeal(bar, at(h, m), 'best', true)?.best.label;
+  assert.deepEqual([best(15), best(16), best(17, 59), best(18)], ['Cocktails', 'Martini', 'Martini', 'Cocktails']);
+  assert.deepEqual(itemEndsAt(bar.items[1], at(20), at(17)), at(18));
+  assert.deepEqual(itemEndsAt(bar.items[0], at(20), at(17)), at(20));
+  // The martini is a start of its own, after the window's.
+  assert.deepEqual(nextStart(bar, at(12)), at(15));
+  assert.deepEqual(nextStart(bar, at(15)), at(16));
+  assert.equal(dealOnNight(bar, at(12), at(12))?.best.label, 'Cocktails');
+});
+
+test('a late-night drink runs past midnight and starts its own night', () => {
+  const bar = place('late', {
+    windows: [
+      { days: [1], start: '17:00', end: '18:00' },
+      { days: [1], start: '22:00', end: '02:00' },
+    ],
+    items: [
+      { label: 'Frozen', kind: 'cocktail', price: 12 },
+      { label: 'Lager', kind: 'beer', price: 5, start: '22:00', end: '02:00' },
+    ],
+  });
+  assert.equal(activeDeal(bar, new Date(2026, 11, 21, 17, 30), 'best', true), undefined);
+  assert.equal(activeDeal(bar, new Date(2026, 11, 22, 1), 'best', true)?.best.label, 'Lager');
+  const night = dealOnNight(bar, new Date(2026, 11, 21, 12), new Date(2026, 11, 21, 12));
+  assert.deepEqual([night?.startsAt, night?.endsAt], [new Date(2026, 11, 21, 22), new Date(2026, 11, 22, 2)]);
 });
 
 test('durations never read "60 min" or "1 h 60 min"', () => {

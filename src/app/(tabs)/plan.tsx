@@ -111,7 +111,7 @@ function Night() {
 /** "8 min walk", or the train when it's far. */
 function hopWords(from: Place, to: Place) {
   const t = travelMinutes(from, to);
-  return t.walk <= 20 ? `${formatDuration(t.walk)} walk` : `${formatDuration(t.transit)} by transit`;
+  return t.walk <= 20 || t.walk <= t.transit ? `${formatDuration(t.walk)} walk` : `${formatDuration(t.transit)} by transit`;
 }
 
 type StopProps = { place: Place; time: string; deal?: string; number?: number; over?: boolean; onRemove: () => void };

@@ -214,13 +214,16 @@ function useAppState() {
       const { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== 'granted') return 'Location permission is needed to check in.';
       // Balanced can be off by a block, which is most of the check-in distance.
-      const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
+      // Indoors the finer reading can fail, so take the rougher one then.
+      const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High }).catch(() =>
+        Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }),
+      );
       const meters = distanceMeters(pos.coords, place);
       // Dev builds skip the distance check so you can test from home.
       if (meters > CHECK_IN_RADIUS_M && !__DEV__) {
         // With Precise Location off, the phone only says roughly which part of town you're in.
         if ((pos.coords.accuracy ?? 0) > 1000 && meters < (pos.coords.accuracy ?? 0) * 2) {
-          return 'Your phone only shares a rough location. Turn on Precise Location for this app in Settings to check in.';
+          return 'Your phone only gave a rough location. Try again, or check that Precise Location is on for this app in Settings.';
         }
         return `You're about ${awayWords(meters)} away. Check in when you're at the bar.`;
       }

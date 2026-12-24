@@ -219,3 +219,16 @@ test('negative prices are dropped', () => {
   );
   assert.deepEqual(f?.places.map((p) => p.id), ['a', 'b']);
 });
+
+test('a drink needs both of its own hours, or neither', () => {
+  const beer = { label: 'Lager', kind: 'beer' as const, price: 5 };
+  const f = validateFeed(
+    feed('2026-12-11T00:00:00Z', [
+      place('a'),
+      place('b', { items: [{ ...beer, start: '22:00', end: '02:00' }] }),
+      place('x', { items: [{ ...beer, start: '22:00' }] }),
+      place('y', { items: [{ ...beer, start: '10pm', end: '02:00' }] }),
+    ]),
+  );
+  assert.deepEqual(f?.places.map((p) => p.id), ['a', 'b']);
+});
