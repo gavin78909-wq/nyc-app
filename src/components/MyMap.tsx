@@ -18,6 +18,8 @@ export function MyMap({ bottomSpace }: { bottomSpace: number }) {
     .map((n) => ({ n, visits: checkIns.filter((c) => c.neighborhoodCode === n.code) }))
     .filter((v) => v.visits.length > 0)
     .sort((a, b) => b.visits.length - a.visits.length || a.n.name.localeCompare(b.n.name));
+  // Parks, airports and cemeteries are shapes too, but not places to fill in.
+  const areas = neighborhoods.filter((n) => n.type === '0' || levels.has(n.code)).length;
   const bars = new Set(checkIns.map((c) => c.spotId)).size;
   const spent = checkIns.reduce((s, c) => s + c.pricePaid, 0);
 
@@ -44,7 +46,7 @@ export function MyMap({ bottomSpace }: { bottomSpace: number }) {
         ListHeaderComponent={
           <>
             <View style={styles.stats}>
-              <Stat value={String(visited.length)} label={neighborhoods.length ? `of ${neighborhoods.length} areas` : 'areas'} />
+              <Stat value={String(visited.length)} label={areas ? `of ${areas} areas` : 'areas'} />
               <Stat value={String(bars)} label={bars === 1 ? 'bar' : 'bars'} />
               <Stat value={`$${Math.round(spent)}`} label="at listed prices" />
             </View>

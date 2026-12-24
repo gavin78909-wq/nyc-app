@@ -6,6 +6,7 @@ import {
   activeDeal,
   nextStart,
   categoryOf,
+  formatDuration,
   formatPrice,
   isOnMap,
   itemScore,
@@ -15,6 +16,7 @@ import {
   shareLeft,
   matchesFilter,
   offText,
+  searchable,
   pinLabel,
   tierFor,
   TIER_LABEL,
@@ -248,4 +250,47 @@ test('the deal on a night: 2 AM belongs to the night before', () => {
   // Once the first is over, the late one is next.
   assert.deepEqual(start(new Date(2026, 11, 21, 20)), new Date(2026, 11, 22, 2));
   assert.equal(dealOnNight(place('weekdays'), new Date(2026, 11, 26, 12), monday), undefined);
+});
+
+test('after midnight, the drinks are still the ones from the night it started', () => {
+  const bar = place('late', {
+    windows: [{ days: [4, 5], start: '19:00', end: '02:00' }],
+    items: [
+      { label: 'Thursday drafts', kind: 'beer', price: 2, days: [4] },
+      { label: 'Friday cans', kind: 'beer', price: 5, days: [5] },
+    ],
+  });
+  // Fri Dec 11 2026, 1 AM: Thursday night.
+  assert.equal(activeDeal(bar, new Date(2026, 11, 11, 1), 'best', true)?.best.label, 'Thursday drafts');
+  // Sat 1 AM: Friday night. It used to say nothing was on.
+  assert.equal(activeDeal(bar, new Date(2026, 11, 12, 1), 'best', true)?.best.label, 'Friday cans');
+  assert.equal(activeDeal(bar, new Date(2026, 11, 11, 20), 'best', true)?.best.label, 'Friday cans');
+});
+
+test('search: iPhone apostrophes, accents and "and" do not matter', () => {
+  for (const typed of ['Rudy’s', "Rudy's", 'rudys', ' RUDYS ']) assert.equal(searchable(typed), 'rudys');
+  assert.equal(searchable('Café Habana'), 'cafe habana');
+  assert.equal(searchable('Dog & Bone'), searchable('dog and bone'));
+  assert.equal(searchable('Bed-Stuy'), searchable('bed stuy'));
+  assert.equal(searchable('St. Mazie'), 'st mazie');
+  assert.equal(searchable('$4.50'), '$4.50');
+  assert.equal(searchable(' ’ '), '');
+});
+
+test('search: a plural finds the drink', () => {
+  const items: DealItem[] = [
+    { label: 'Classic margarita', kind: 'cocktail', price: 9 },
+    { label: 'Draft', kind: 'beer', price: 4 },
+  ];
+  assert.deepEqual(itemsNamed(items, 'margaritas').map((i) => i.price), [9]);
+  assert.deepEqual(itemsNamed(items, 'cocktails').map((i) => i.price), [9]);
+  assert.deepEqual(itemsNamed(items, 'Beers').map((i) => i.price), [4]);
+  assert.deepEqual(itemsNamed(items, 'wine'), []);
+});
+
+test('durations never read "60 min" or "1 h 60 min"', () => {
+  assert.equal(formatDuration(59.7), '1 h');
+  assert.equal(formatDuration(119.7), '2 h');
+  assert.equal(formatDuration(90), '1 h 30 min');
+  assert.equal(formatDuration(0.2), '1 min');
 });

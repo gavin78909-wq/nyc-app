@@ -43,5 +43,8 @@ yarn-error.*
 # secrets
 .env
 
+# Python
+__pycache__/
+
 # deal collector output (review before copying into data/deals.json)
 scripts/output/

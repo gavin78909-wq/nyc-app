@@ -90,7 +90,7 @@ To stop the app server, click in the terminal and press `Ctrl + C`. To start aga
 | --- | --- |
 | Phone can't connect / spins forever | Make sure the phone and computer are on the same Wi‑Fi. Or run `npx expo start --tunnel` instead. |
 | "Project is incompatible with this version of Expo Go" | Update Expo Go from the app store. |
-| "Couldn't load neighborhoods" | Check the phone has internet, then tap **Try again**. |
+| "The neighborhood map didn't load" | Check the phone has internet, then close the app and open it again. |
 | Something looks stuck after a code change | In the terminal, press `r` to reload. Or stop it and run `npx expo start --clear`. |
 
 When you edit a file in VS Code and save it, the app on your phone updates by itself.
@@ -201,7 +201,7 @@ Until the job has keys it only checks pages and opens the report. To switch on t
 
 ## Running the deal collector
 
-[`scripts/collect-deals.mjs`](scripts/collect-deals.mjs) finds new happy hours in the three areas:
+[`scripts/collect-deals.mjs`](scripts/collect-deals.mjs) finds new happy hours:
 
 1. Lists bars and restaurants with Google's official **Places API** (it does not scrape Google Maps, which Google's terms forbid).
 2. Reads each place's own website and menu pages (skipping sites whose robots.txt says no).
@@ -249,8 +249,6 @@ npm run collect -- --area greenpoint                         # the real thing
 | Well drink / shot | under $6 | $6 to $7 | $8 |
 | Oysters (each) | $1.50 or less | $2 | up to $3 |
 | Food | $6 or less | up to $10 | up to $15 |
-
-With no chip picked, a drink beats food of the same tier.
 
 ### About the data
 

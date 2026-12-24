@@ -253,7 +253,8 @@ export function activeDeal(
   if (!span) return undefined;
 
   const cat = categoryOf(place);
-  const day = at.getDay();
+  // The night it started, so Friday's drinks still show at 1 AM Saturday.
+  const day = span.startsAt.getDay();
   const items = place.items
     .filter((i) => !i.days || i.days.includes(day))
     .sort((a, b) => itemScore(a, cat) - itemScore(b, cat));
@@ -269,14 +270,38 @@ export function activeDeal(
 }
 
 /**
+ * Makes typed words and names comparable: "Rudy’s" (how an iPhone types it),
+ * "Rudy's" and "rudys" are the same, and so are "Café" and "cafe".
+ */
+export function searchable(text: string) {
+  const known = searchableCache.get(text);
+  if (known !== undefined) return known;
+  const out = text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f'’‘`]/g, '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    // "St. Marks" is "st marks", but "$4.50" keeps its dot.
+    .replace(/\.(?!\d)/g, '')
+    .replace(/[^a-z0-9$.]+/g, ' ')
+    .trim();
+  if (searchableCache.size > 10000) searchableCache.clear();
+  searchableCache.set(text, out);
+  return out;
+}
+/** Every letter typed compares against every bar and drink, so each is only worked out once. */
+const searchableCache = new Map<string, string>();
+
+/**
  * The drinks (or food) on `items` that a search names, best first. Searching
  * "margarita" should show the margarita and its price, not the bar's cheapest beer.
  */
 export function itemsNamed(items: DealItem[], query: string, category: Category = 'happy-hour'): DealItem[] {
-  const q = query.trim().toLowerCase();
+  // "margaritas" should find a margarita.
+  const q = searchable(query).replace(/([a-z]{3})s$/, '$1');
   if (!q) return [];
   return items
-    .filter((i) => i.price !== undefined && (i.label.toLowerCase().includes(q) || i.kind.includes(q)))
+    .filter((i) => i.price !== undefined && (searchable(i.label).includes(q) || i.kind.includes(q)))
     .sort((a, b) => itemScore(a, category) - itemScore(b, category));
 }
 
@@ -376,10 +401,12 @@ export function nextText(category: Category) {
       : 'next starts';
 }
 
-export function formatDuration(min: number) {
-  if (min < 60) return `${Math.max(1, Math.round(min))} min`;
+export function formatDuration(minutes: number) {
+  // Rounded first, or 59.7 would read "60 min" and 119.7 "1 h 60 min".
+  const min = Math.max(1, Math.round(minutes));
+  if (min < 60) return `${min} min`;
   const h = Math.floor(min / 60);
-  const m = Math.round(min % 60);
+  const m = min % 60;
   return m === 0 ? `${h} h` : `${h} h ${m} min`;
 }
 

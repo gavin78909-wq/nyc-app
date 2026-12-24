@@ -11,6 +11,7 @@ import {
   categoryOf,
   itemsOn,
   nextStart,
+  searchable,
   shareLeft,
   travelMinutes,
 } from './deals';
@@ -32,14 +33,14 @@ export type BarRow = Travel & {
 /** The search names the bar itself, its neighborhood, or "happy hour". */
 function matchesPlace(p: Place, q: string) {
   return (
-    p.name.toLowerCase().includes(q) ||
-    AREA_LABEL[p.area].toLowerCase().includes(q) ||
-    CATEGORY_LABEL[categoryOf(p)].toLowerCase().includes(q)
+    searchable(p.name).includes(q) ||
+    searchable(AREA_LABEL[p.area]).includes(q) ||
+    searchable(CATEGORY_LABEL[categoryOf(p)]).includes(q)
   );
 }
 
 export function rowFor(place: Place, at: Date, me?: LatLng, filters: Filters = NO_FILTERS, query = ''): BarRow | undefined {
-  const q = query.trim().toLowerCase();
+  const q = searchable(query);
   // A search that isn't about the bar has to name one of its drinks.
   const drink = q && !matchesPlace(place, q) ? q : '';
   const t = me ? travelMinutes(me, place) : undefined;

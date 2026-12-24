@@ -98,7 +98,8 @@ export async function submitVerification(v: Verification) {
       p_reason: v.reason ?? null,
       p_details: v.details ?? null,
     });
-    if (error) throw error;
+    // Supabase's error is a plain object, which would show as "[object Object]".
+    if (error) throw new Error(error.message);
     const row = Array.isArray(data) ? data[0] : data;
     return { earned: Number(row.earned), balance: Number(row.balance) };
   }

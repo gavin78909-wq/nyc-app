@@ -22,10 +22,15 @@ What's set up in the repo, and the few steps only the Apple account owner can do
 
 1. README, "Turning on accounts", is done, and signing in with Apple and with
    Google both work in TestFlight.
-2. The privacy page is the version that covers accounts, and is live.
+2. The privacy page is the version that covers accounts, and is live. Draft:
+   [privacy-with-accounts.md](privacy-with-accounts.md).
 3. App Privacy in App Store Connect matches it (next section).
 4. The review recording, made on a real iPhone, starts at launch and shows
    signing up, signing out and in, and deleting the account.
+
+5. `version` in `app.json` is higher than the one on the App Store. Once 1.1.0 is approved,
+   Apple takes no more 1.1.0 builds, so the next one needs a new number (such as 1.2.0).
+6. The App Store text and "What's New" in `store.config.json` match the build.
 
 ### App Privacy answers with accounts on
 

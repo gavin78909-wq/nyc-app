@@ -127,7 +127,7 @@ function timeWords({ startsAt, endsAt }: BarRow, at: Date) {
 }
 
 export function travelWords(t: Travel) {
-  if (t.walkMin !== undefined && t.walkMin <= 15) return `${formatDuration(t.walkMin)} walk`;
+  if (t.walkMin !== undefined && (t.walkMin <= 15 || t.walkMin <= (t.transitMin ?? Infinity))) return `${formatDuration(t.walkMin)} walk`;
   if (t.transitMin !== undefined) return `${formatDuration(t.transitMin)} away`;
   return '';
 }
