@@ -120,6 +120,13 @@ export type DealItem = {
   price?: number;
   /** Only on these days (0 = Sunday ... 6 = Saturday). Default: every window. */
   days?: number[];
+  /**
+   * Only sold between these times, 24h "HH:MM", when that's shorter than the
+   * window (e.g. "$9 martinis 6 to 8"). Both or neither. An end earlier than
+   * the start runs past midnight.
+   */
+  start?: string;
+  end?: string;
 };
 
 export type DealWindow = {

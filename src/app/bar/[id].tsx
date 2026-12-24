@@ -68,7 +68,7 @@ function BarPage({ place }: { place: Place }) {
   const cat = categoryOf(place);
   const row = rowFor(place, at, me);
   const travel = me && travelMinutes(me, place);
-  const walk = !!travel && travel.walk <= 15;
+  const walk = !!travel && (travel.walk <= 15 || travel.walk <= travel.transit);
   const photo = usePhoto(place);
   const saved = app.saved.includes(place.id);
   const planned = app.plan.ids.includes(place.id);
@@ -106,8 +106,10 @@ function BarPage({ place }: { place: Place }) {
     [app.places, place, at, me],
   );
 
-  const status = running
-    ? `${cat === 'all-day' ? 'Open' : 'On now'} until ${formatTime(running.endsAt)}, ${formatDuration((running.endsAt.getTime() - at.getTime()) / 60000)} left`
+  // The drink on top can stop before the window does.
+  const endsAt = row?.endsAt ?? running?.endsAt;
+  const status = endsAt
+    ? `${cat === 'all-day' ? 'Open' : 'On now'} until ${formatTime(endsAt)}, ${formatDuration((endsAt.getTime() - at.getTime()) / 60000)} left`
     : row
       ? startWords(row.startsAt, at)
       : 'Not on right now';
@@ -208,9 +210,13 @@ function BarPage({ place }: { place: Place }) {
             ) : (
               <>
                 {windows.map((w) => {
-                  const live = isToday && !!running && formatTime(running.startsAt) === formatTime(timeOn(day, w.start));
+                  const live =
+                    isToday &&
+                    !!running &&
+                    formatTime(running.startsAt) === formatTime(timeOn(day, w.start)) &&
+                    formatTime(running.endsAt) === formatTime(timeOn(day, w.end));
                   return (
-                    <View key={w.start} style={styles.window}>
+                    <View key={`${w.start}-${w.end}`} style={styles.window}>
                       <Text style={styles.hours}>{windowHours(w)}</Text>
                       {live && (
                         <View style={styles.live}>

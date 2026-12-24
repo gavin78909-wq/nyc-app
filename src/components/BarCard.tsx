@@ -4,7 +4,7 @@
 import { memo } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { AREA_LABEL, Place } from '../data/deals';
-import { formatDuration, formatPrice, formatTime, isCheapDrink, itemScore, itemsOn, tierFor } from '../lib/deals';
+import { formatDuration, formatPrice, formatTime, isCheapDrink, itemScore, itemsOn, soldAt, tierFor } from '../lib/deals';
 import { usePhoto } from '../lib/photos';
 import type { BarRow, Travel } from '../lib/rows';
 import { C, F, floating } from '../theme';
@@ -31,7 +31,7 @@ export const BarCard = memo(function BarCard({ row, at, onPress, planned, onPlan
   const tone = !endsAt ? { bg: C.ink, fg: C.white } : TONE[isSuper ? 'super' : 'on'];
   const endsSoon = endsAt && endsAt.getTime() - at.getTime() <= 30 * 60000;
   const rest = itemsOn(place, startsAt)
-    .filter((i) => i !== best && isCheapDrink(i))
+    .filter((i) => i !== best && isCheapDrink(i) && soldAt(i, endsAt ? at : startsAt))
     .sort((a, b) => itemScore(a) - itemScore(b))
     .slice(0, 2);
   const travel = travelWords(row);
@@ -127,7 +127,7 @@ function timeWords({ startsAt, endsAt }: BarRow, at: Date) {
 }
 
 export function travelWords(t: Travel) {
-  if (t.walkMin !== undefined && t.walkMin <= 15) return `${formatDuration(t.walkMin)} walk`;
+  if (t.walkMin !== undefined && (t.walkMin <= 15 || t.walkMin <= (t.transitMin ?? Infinity))) return `${formatDuration(t.walkMin)} walk`;
   if (t.transitMin !== undefined) return `${formatDuration(t.transitMin)} away`;
   return '';
 }

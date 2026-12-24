@@ -222,8 +222,14 @@ export async function runRefresh({
     // With --no-fetch, the last source result stands in for a new one.
     const source = fetched ?? (prev && ['ok', 'changed', 'unreachable'].includes(prev.status) ? prev : undefined);
 
+    // Marked gone by hand after a news report: no count of app users' answers. Guides can list a
+    // closed bar for months, so finding it on the page doesn't bring it back.
+    const closedByHand = prev?.status === 'gone' && prev.no7d === undefined;
+
     let merged;
-    if (community) {
+    if (closedByHand) {
+      merged = { status: 'gone', note: prev.note };
+    } else if (community) {
       merged = mergeCommunity({ source, rows: community.get(place.id) ?? [], now });
     } else if (prev && (prev.status === 'reported' || prev.status === 'gone')) {
       merged = { status: prev.status, note: prev.note, yes7d: prev.yes7d, no7d: prev.no7d }; // keep users' flags
@@ -267,7 +273,7 @@ const STATUS_HELP = {
   changed: 'Source page loaded but our prices/times were not all found. Check the page and edit data/deals.json if the deal changed.',
   unreachable: "Source page didn't load (3 tries). Often temporary; if it keeps happening, find a new source.",
   reported: 'App users said this deal is wrong this week.',
-  gone: 'App users said the place closed or the happy hour ended. Hidden from the map. Remove it or fix it.',
+  gone: 'Reported closed, by app users or in the news, or the happy hour ended. Hidden from the map. Remove it or fix it.',
 };
 
 export function buildReport({ feed, results, proposals, warnings, now, aiEnabled, noFetch, community }) {

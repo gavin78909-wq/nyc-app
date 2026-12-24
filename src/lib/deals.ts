@@ -23,6 +23,6 @@ export function travelMinutes(from: LatLng, to: LatLng): Record<TravelMode, numb
   const walk = (km / 4.8) * 60;
   const bike = (km / 13) * 60 + 3;
   // Short hops: the subway isn't worth it, so it's just the walk.
-  const transit = km < 1.2 ? walk : 8 + 5 + (km / 25) * 60 + 4;
+  const transit = Math.min(walk, 8 + 5 + (km / 25) * 60 + 4);
   return { transit, bike, walk };
 }

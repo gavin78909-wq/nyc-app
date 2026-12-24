@@ -1655,7 +1655,9 @@
         {
           "label": "Food and drinks after 9 PM",
           "kind": "well",
-          "price": 5
+          "price": 5,
+          "start": "21:00",
+          "end": "02:00"
         },
         {
           "label": "Drafts",
@@ -1676,7 +1678,12 @@
       "sourceName": "happy-hour.nyc: Upper East Side",
       "sourceUrl": "https://happy-hour.nyc/manhattan/upper-east-side-happy-hour",
       "lastChecked": "2026-11-15",
-      "googlePlaceId": "ChIJZYGXV6RYwokRuno8NcDKlxc"
+      "googlePlaceId": "ChIJZYGXV6RYwokRuno8NcDKlxc",
+      "freshness": {
+        "status": "gone",
+        "checkedAt": "2026-12-24T11:30:00Z",
+        "note": "Closed for good in December 2026 (Upper East Site, Dec 12)"
+      }
     },
     {
       "id": "ethyls",
@@ -1756,7 +1763,9 @@
         {
           "label": "Select drinks after 10 PM",
           "kind": "cocktail",
-          "price": 10
+          "price": 10,
+          "start": "22:00",
+          "end": "02:00"
         },
         {
           "label": "Cocktails and pinots (weekdays)",
@@ -2127,7 +2136,12 @@
       "note": "Bar and lounge only.",
       "sourceName": "happy-hour.nyc: Upper East Side",
       "sourceUrl": "https://happy-hour.nyc/manhattan/upper-east-side-happy-hour",
-      "lastChecked": "2026-10-28"
+      "lastChecked": "2026-10-28",
+      "freshness": {
+        "status": "gone",
+        "checkedAt": "2026-12-24T11:30:00Z",
+        "note": "Closed on Dec 20, 2026, looking for a new home (Our Town)"
+      }
     },
     {
       "id": "alvin-public-house",
@@ -2776,7 +2790,12 @@
       ],
       "sourceName": "happy-hour.nyc: The Rosemont",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-rosemont",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-11",
+      "freshness": {
+        "status": "gone",
+        "checkedAt": "2026-12-24T11:30:00Z",
+        "note": "Closed in September 2026, not expected to reopen (Time Out)"
+      }
     },
     {
       "id": "lohi-ewburg",
@@ -3620,7 +3639,12 @@
       "note": "Bar only",
       "sourceName": "happy-hour.nyc: Lingo",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/lingo",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-11",
+      "freshness": {
+        "status": "gone",
+        "checkedAt": "2026-12-24T11:30:00Z",
+        "note": "Closed on Oct 25, 2026 (What Now New York, Brooklyn Magazine)"
+      }
     },
     {
       "id": "wanpaku",
@@ -7669,37 +7693,49 @@
           "label": "Bottles",
           "kind": "beer",
           "price": 5,
-          "days": [1, 2, 3, 4, 5]
+          "days": [1, 2, 3, 4, 5],
+          "start": "16:00",
+          "end": "19:00"
         },
         {
           "label": "Wells",
           "kind": "well",
           "price": 8,
-          "days": [1, 2, 3, 4, 5]
+          "days": [1, 2, 3, 4, 5],
+          "start": "16:00",
+          "end": "19:00"
         },
         {
           "label": "Drafts",
           "kind": "beer",
           "price": 7,
-          "days": [1, 2, 3, 4, 5]
+          "days": [1, 2, 3, 4, 5],
+          "start": "16:00",
+          "end": "19:00"
         },
         {
           "label": "Wine",
           "kind": "wine",
           "price": 8,
-          "days": [1, 2, 3, 4, 5]
+          "days": [1, 2, 3, 4, 5],
+          "start": "16:00",
+          "end": "19:00"
         },
         {
           "label": "Espresso martinis",
           "kind": "cocktail",
           "price": 5,
-          "days": [3]
+          "days": [3],
+          "start": "11:00",
+          "end": "21:00"
         },
         {
           "label": "Aperol spritz",
           "kind": "cocktail",
           "price": 5,
-          "days": [4]
+          "days": [4],
+          "start": "16:00",
+          "end": "21:00"
         }
       ],
       "note": "Wed espresso martinis 11am-9pm; Thu Aperol spritz 4-9pm.",
@@ -8655,13 +8691,20 @@
           "days": [1, 2, 3, 4, 5],
           "start": "16:00",
           "end": "20:00"
+        },
+        {
+          "days": [2],
+          "start": "16:00",
+          "end": "23:00"
         }
       ],
       "items": [
         {
           "label": "Cocktails",
           "kind": "cocktail",
-          "price": 10
+          "price": 10,
+          "start": "16:00",
+          "end": "20:00"
         },
         {
           "label": "Margaritas (Tue 4–11pm)",
@@ -8672,22 +8715,30 @@
         {
           "label": "Bottles",
           "kind": "beer",
-          "price": 6
+          "price": 6,
+          "start": "16:00",
+          "end": "20:00"
         },
         {
           "label": "Seltzers",
           "kind": "well",
-          "price": 7
+          "price": 7,
+          "start": "16:00",
+          "end": "20:00"
         },
         {
           "label": "Drafts",
           "kind": "beer",
-          "price": 8
+          "price": 8,
+          "start": "16:00",
+          "end": "20:00"
         },
         {
           "label": "Wine",
           "kind": "wine",
-          "price": 8
+          "price": 8,
+          "start": "16:00",
+          "end": "20:00"
         },
         {
           "label": "Nachos (Tue)",
@@ -8976,7 +9027,12 @@
       "sourceName": "happy-hour.nyc: NoMad",
       "sourceUrl": "https://happy-hour.nyc/manhattan/nomad-happy-hour",
       "lastChecked": "2026-12-14",
-      "googlePlaceId": "ChIJqZpzcqdZwokRslekUxRXqlw"
+      "googlePlaceId": "ChIJqZpzcqdZwokRslekUxRXqlw",
+      "freshness": {
+        "status": "gone",
+        "checkedAt": "2026-12-24T11:30:00Z",
+        "note": "Closed on Aug 16, 2026 (What Now New York)"
+      }
     },
     {
       "id": "turnmill-nomad",
@@ -9527,7 +9583,12 @@
       "sourceName": "happy-hour.nyc: Midtown East",
       "sourceUrl": "https://happy-hour.nyc/manhattan/midtown-east-happy-hour",
       "lastChecked": "2026-12-19",
-      "googlePlaceId": "ChIJNceaAeNYwokRDLhgOBibfV0"
+      "googlePlaceId": "ChIJNceaAeNYwokRDLhgOBibfV0",
+      "freshness": {
+        "status": "gone",
+        "checkedAt": "2026-12-24T11:30:00Z",
+        "note": "Closed for good on Dec 20, 2026 (Our Town, What Now New York)"
+      }
     },
     {
       "id": "cornerstone-tavern-mideast",
@@ -9574,7 +9635,12 @@
       "sourceName": "happy-hour.nyc: Midtown East",
       "sourceUrl": "https://happy-hour.nyc/manhattan/midtown-east-happy-hour",
       "lastChecked": "2026-12-19",
-      "googlePlaceId": "ChIJyW0nAONYwokRCiSBqH28uRQ"
+      "googlePlaceId": "ChIJyW0nAONYwokRCiSBqH28uRQ",
+      "freshness": {
+        "status": "gone",
+        "checkedAt": "2026-12-24T11:30:00Z",
+        "note": "Closed for good on Dec 20, 2026 (Our Town, What Now New York)"
+      }
     },
     {
       "id": "overlook-mideast",
@@ -10074,12 +10140,16 @@
         {
           "label": "House margarita (noon–8pm)",
           "kind": "cocktail",
-          "price": 10
+          "price": 10,
+          "start": "12:00",
+          "end": "20:00"
         },
         {
           "label": "Wine and white peach sangria (noon–8pm)",
           "kind": "wine",
-          "price": 10
+          "price": 10,
+          "start": "12:00",
+          "end": "20:00"
         }
       ],
       "note": "$10 margarita/wine tier only noon–8pm. Source says prices were for the week of 10 August; check the board.",
@@ -10227,7 +10297,9 @@
         {
           "label": "Margaritas",
           "kind": "cocktail",
-          "price": 9
+          "price": 9,
+          "start": "15:00",
+          "end": "19:00"
         },
         {
           "label": "Wine",
@@ -10260,7 +10332,9 @@
         {
           "label": "Negroni, Manhattan or margarita (late window)",
           "kind": "cocktail",
-          "price": 11
+          "price": 11,
+          "start": "22:00",
+          "end": "02:00"
         },
         {
           "label": "Dozen oysters with prosecco",
@@ -15397,7 +15471,12 @@
       "note": "Also $1 off drafts and wine, free PBR or Gansett with a burger or kielbasa reuben. Checked June 2026",
       "sourceName": "happy-hour.nyc: The Brew Inn",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/the-brew-inn",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-20",
+      "freshness": {
+        "status": "gone",
+        "checkedAt": "2026-12-24T11:30:00Z",
+        "note": "Closed in October 2026 (Brooklyn Magazine)"
+      }
     },
     {
       "id": "the-rabbit-hole-ast",
@@ -16721,7 +16800,9 @@
         {
           "label": "Martinis (2-5pm)",
           "kind": "cocktail",
-          "price": 10
+          "price": 10,
+          "start": "14:00",
+          "end": "17:00"
         },
         {
           "label": "Draft beer",
@@ -17483,13 +17564,17 @@
           "label": "Cans (Tue 7-9pm)",
           "kind": "beer",
           "price": 4,
-          "days": [2]
+          "days": [2],
+          "start": "19:00",
+          "end": "21:00"
         },
         {
           "label": "Select pours",
           "kind": "beer",
           "price": 6,
-          "days": [1, 2, 3, 4]
+          "days": [1, 2, 3, 4],
+          "start": "16:00",
+          "end": "19:00"
         }
       ],
       "note": "$10 flights on Wednesdays",
@@ -17725,22 +17810,30 @@
         {
           "label": "Terra lager (10pm-midnight)",
           "kind": "beer",
-          "price": 5
+          "price": 5,
+          "start": "22:00",
+          "end": "00:00"
         },
         {
           "label": "Frozen cocktails (5-6pm)",
           "kind": "cocktail",
-          "price": 12
+          "price": 12,
+          "start": "17:00",
+          "end": "18:00"
         },
         {
           "label": "Jinro bottle (10pm-midnight)",
           "kind": "well",
-          "price": 15
+          "price": 15,
+          "start": "22:00",
+          "end": "00:00"
         },
         {
           "label": "Kimchi fries (5-6pm)",
           "kind": "food",
-          "price": 5
+          "price": 5,
+          "start": "17:00",
+          "end": "18:00"
         }
       ],
       "note": "$5 Terra lager only in the 10pm-midnight window",
@@ -21877,13 +21970,17 @@
           "label": "Drafts",
           "kind": "beer",
           "price": 5,
-          "days": [0]
+          "days": [0],
+          "start": "19:00",
+          "end": "04:00"
         },
         {
           "label": "Wells & shots (Sat noon-5pm, Sun noon-7pm)",
           "kind": "well",
           "price": 6,
-          "days": [6, 0]
+          "days": [6, 0],
+          "start": "12:00",
+          "end": "19:00"
         },
         {
           "label": "Miller High Life or NUTRL + shot (daily, all day)",
@@ -22064,7 +22161,9 @@
         {
           "label": "Power Hour martini (6-8pm)",
           "kind": "cocktail",
-          "price": 9
+          "price": 9,
+          "start": "18:00",
+          "end": "20:00"
         },
         {
           "label": "Draft beers (House Pilsner, Bronx IPA)",
@@ -22818,13 +22917,17 @@
           "label": "Well drinks (Sun 9pm-close)",
           "kind": "well",
           "price": 6,
-          "days": [0]
+          "days": [0],
+          "start": "21:00",
+          "end": "02:00"
         },
         {
           "label": "Featured vodka (Deep Eddy/Tito's/Stoli/Absolut/Skyy, 9pm-close)",
           "kind": "well",
           "price": 8,
-          "days": [1, 2, 3, 4, 5, 6]
+          "days": [1, 2, 3, 4, 5, 6],
+          "start": "21:00",
+          "end": "02:00"
         }
       ],
       "note": "Sunday $4 Bud/Bud Light runs open to close; late specials 9pm until close. Also 2-for-1 drinks Mon-Fri 4-8pm (prices not published).",
@@ -23271,7 +23374,9 @@
         {
           "label": "Spritz (until 6pm)",
           "kind": "cocktail",
-          "price": 6
+          "price": 6,
+          "start": "16:00",
+          "end": "18:00"
         },
         {
           "label": "Lychee Martini (until 7pm)",
@@ -25716,12 +25821,16 @@
         {
           "label": "House shots (tequila, vodka, cognac) until 6pm",
           "kind": "well",
-          "price": 2.99
+          "price": 2.99,
+          "start": "12:00",
+          "end": "18:00"
         },
         {
           "label": "House shots after 6pm",
           "kind": "well",
-          "price": 5
+          "price": 5,
+          "start": "18:00",
+          "end": "02:00"
         },
         {
           "label": "Red or white wine",

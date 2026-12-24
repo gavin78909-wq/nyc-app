@@ -5,7 +5,11 @@ import fs from 'node:fs';
 import { runRefresh, publishFeed } from '../refresh-deals.mjs';
 
 const data = JSON.parse(fs.readFileSync(new URL('../../data/deals.json', import.meta.url), 'utf8'));
-const pick = (id) => data.places.find((p) => p.id === id);
+// The daily check writes new dates and notes to these places, so start them all from the same day.
+const pick = (id) => {
+  const { freshness, ...place } = data.places.find((p) => p.id === id);
+  return { ...place, lastChecked: '2026-10-28' };
+};
 const feed = { version: 1, updatedAt: data.updatedAt, places: ['hole-in-the-wall-wburg', 'mugs-ale-house', 'kokomo'].map(pick) };
 
 const GUIDE = 'https://happy-hour.nyc/brooklyn/williamsburg-happy-hour';
@@ -117,6 +121,18 @@ test('runRefresh keeps users\' gone flag when Supabase cannot be read', async ()
   assert.equal(run.feed.places[0].freshness.status, 'gone');
   assert.equal(run.feed.places[0].lastChecked, flagged.places[0].lastChecked);
   assert.equal(run.warnings.length, 1);
+});
+
+test('a bar marked closed by hand stays closed, even while a guide still lists it', async () => {
+  const closed = structuredClone(feed);
+  closed.places[0].freshness = { status: 'gone', checkedAt: '2026-12-10T15:00:00Z', note: 'Closed in December' };
+  for (const keys of [env, {}]) {
+    const { fetch } = fakeFetch();
+    const run = await runRefresh({ feed: closed, fetch, now, env: keys, only: 'hole-in-the-wall-wburg', sleep: async () => {}, log: () => {} });
+    assert.equal(run.feed.places[0].freshness.status, 'gone');
+    assert.equal(run.feed.places[0].freshness.note, 'Closed in December');
+    assert.equal(run.feed.places[0].lastChecked, closed.places[0].lastChecked);
+  }
 });
 
 test('publishFeed uploads with upsert and a 5 minute cache', async () => {

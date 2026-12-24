@@ -112,7 +112,12 @@ export default function Discover() {
     setSeen((s) => (ids.every((id) => s.has(id)) ? s : new Set([...s, ...ids])));
   }, []);
 
-  const countOn = (d: Date, f: Filters) => places.filter((p) => rowFor(p, d, undefined, f, query)?.endsAt).length;
+  /** How many bars match at that time: on then, and starting later. */
+  const count = (d: Date, f: Filters) => {
+    const rows = places.flatMap((p) => rowFor(p, d, undefined, f, query) ?? []);
+    const on = rows.filter((r) => r.endsAt).length;
+    return { on, later: rows.length - on };
+  };
 
   // ── The bar you tapped on the map ──
   const [pickedId, setPickedId] = useState<string>();
@@ -389,15 +394,22 @@ export default function Discover() {
           value={when}
           onChange={app.setWhen}
           onClose={() => setSheet(undefined)}
-          countAt={(d) => countOn(d, filters)}
+          countAt={(d) => count(d, filters).on}
         />
       )}
       {sheet === 'filters' && (
         <FilterSheet
           value={filters}
-          onChange={setFilters}
+          onChange={(f) => {
+            setFilters(f);
+            // Nothing on now leaves only small dots on the map, so show the list instead.
+            if (count(at, f).on === 0) {
+              setPickedId(undefined);
+              moveSheet('half');
+            }
+          }}
           onClose={() => setSheet(undefined)}
-          count={(f) => countOn(at, f)}
+          count={(f) => count(at, f)}
         />
       )}
       {askEnabled && <Ask visible={sheet === 'ask'} onClose={() => setSheet(undefined)} />}

@@ -215,6 +215,20 @@ function windowSpan(w: DealWindow, at: Date): { startsAt: Date; endsAt: Date } |
   return undefined;
 }
 
+/** When this item's own hours cover `at`, or undefined if they don't. Most items have none. */
+function itemSpan(i: DealItem, at: Date) {
+  return i.start && i.end ? windowSpan({ days: [0, 1, 2, 3, 4, 5, 6], start: i.start, end: i.end }, at) : undefined;
+}
+
+/** Is it sold at this time of day? Yes, unless it has its own hours and they don't cover it. */
+export const soldAt = (i: DealItem, at: Date) => !i.start || !i.end || !!itemSpan(i, at);
+
+/** When this drink stops: the end of the window, or of its own hours if that's sooner. */
+export function itemEndsAt(i: DealItem, windowEndsAt: Date, at: Date) {
+  const own = itemSpan(i, at)?.endsAt;
+  return own && own < windowEndsAt ? own : windowEndsAt;
+}
+
 function addMinutes(d: Date, min: number) {
   const out = new Date(d);
   out.setSeconds(0, 0);
@@ -253,9 +267,10 @@ export function activeDeal(
   if (!span) return undefined;
 
   const cat = categoryOf(place);
-  const day = at.getDay();
+  // The night it started, so Friday's drinks still show at 1 AM Saturday.
+  const day = span.startsAt.getDay();
   const items = place.items
-    .filter((i) => !i.days || i.days.includes(day))
+    .filter((i) => (!i.days || i.days.includes(day)) && soldAt(i, at))
     .sort((a, b) => itemScore(a, cat) - itemScore(b, cat));
   const matching = items.filter((i) => (premise ? matchesMapFilter(i, filter) : matchesFilter(i, filter, cat)));
   if (matching.length === 0) return undefined;
@@ -269,15 +284,43 @@ export function activeDeal(
 }
 
 /**
+ * Makes typed words and names comparable: "Rudy’s" (how an iPhone types it),
+ * "Rudy's" and "rudys" are the same, and so are "Café" and "cafe".
+ */
+export function searchable(text: string) {
+  const known = searchableCache.get(text);
+  if (known !== undefined) return known;
+  const out = text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f'’‘`]/g, '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    // "St. Marks" is "st marks", but "$4.50" keeps its dot.
+    .replace(/\.(?!\d)/g, '')
+    .replace(/[^a-z0-9$.]+/g, ' ')
+    .trim();
+  if (searchableCache.size > 10000) searchableCache.clear();
+  searchableCache.set(text, out);
+  return out;
+}
+/** Every letter typed compares against every bar and drink, so each is only worked out once. */
+const searchableCache = new Map<string, string>();
+
+/**
  * The drinks (or food) on `items` that a search names, best first. Searching
  * "margarita" should show the margarita and its price, not the bar's cheapest beer.
  */
 export function itemsNamed(items: DealItem[], query: string, category: Category = 'happy-hour'): DealItem[] {
-  const q = query.trim().toLowerCase();
+  const q = searchable(query);
   if (!q) return [];
-  return items
-    .filter((i) => i.price !== undefined && (i.label.toLowerCase().includes(q) || i.kind.includes(q)))
-    .sort((a, b) => itemScore(a, category) - itemScore(b, category));
+  const priced = items.filter((i) => i.price !== undefined);
+  let found = priced.filter((i) => searchable(i.label).includes(q) || i.kind.includes(q));
+  if (!found.length && /[a-z]{3}s$/.test(q)) {
+    // "margaritas" should find a margarita, but only as a whole word: "fries" isn't "fried".
+    const one = q.slice(0, -1);
+    found = priced.filter((i) => `${searchable(i.label)} `.includes(`${one} `) || i.kind === one);
+  }
+  return found.sort((a, b) => itemScore(a, category) - itemScore(b, category));
 }
 
 /** How much of the current window is left, 1 = just started, 0 = over. */
@@ -314,20 +357,30 @@ export function dealOnNight(place: Place, day: Date, now: Date): NightDeal | und
   const deals: NightDeal[] = [];
   for (const offset of [0, 1]) {
     const date = new Date(day.getFullYear(), day.getMonth(), day.getDate() + offset);
-    const best = bestMatch(itemsOn(place, date), NO_FILTERS);
-    if (!best) continue;
+    const items = itemsOn(place, date);
     for (const w of place.windows) {
       const [start, end] = [toMin(w.start), toMin(w.end)];
       if (!onDay(w, date) || start < NIGHT_START_MIN !== (offset === 1)) continue;
       const at = (min: number) => new Date(date.getFullYear(), date.getMonth(), date.getDate(), 0, min);
-      deals.push({ place, best, startsAt: at(start), endsAt: at(end <= start ? end + 24 * 60 : end) });
+      const windowEnds = at(end <= start ? end + 24 * 60 : end);
+      // The first moment in the window with a cheap drink: usually its start.
+      const moments = [start, ...items.flatMap((i) => (i.start && toMin(i.start) > start ? [toMin(i.start)] : []))];
+      for (const startsAt of moments.sort((a, b) => a - b).map(at)) {
+        const best = startsAt < windowEnds && bestMatch(items.filter((i) => soldAt(i, startsAt)), NO_FILTERS);
+        if (!best) continue;
+        deals.push({ place, best, startsAt, endsAt: itemEndsAt(best, windowEnds, startsAt) });
+        break;
+      }
     }
   }
   deals.sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime());
   return deals.find((d) => d.endsAt > now) ?? deals.at(-1);
 }
 
-/** Next time this place's window starts, within about 5 weeks (monthly windows). */
+/**
+ * Next time this place's window starts, or a drink with its own hours does,
+ * within about 5 weeks (monthly windows).
+ */
 export function nextStart(place: Place, from: Date): Date | undefined {
   let best: Date | undefined;
   for (let offset = 0; offset < 36; offset++) {
@@ -339,6 +392,13 @@ export function nextStart(place: Place, from: Date): Date | undefined {
       const m = toMin(w.start);
       s.setHours(Math.floor(m / 60), m % 60, 0, 0);
       if (s > from && (!best || s < best)) best = s;
+    }
+    for (const i of itemsOn(place, d)) {
+      if (!i.start) continue;
+      const s = new Date(d);
+      const m = toMin(i.start);
+      s.setHours(Math.floor(m / 60), m % 60, 0, 0);
+      if (s > from && (!best || s < best) && place.windows.some((w) => windowSpan(w, s))) best = s;
     }
     if (best) return best;
   }
@@ -376,10 +436,12 @@ export function nextText(category: Category) {
       : 'next starts';
 }
 
-export function formatDuration(min: number) {
-  if (min < 60) return `${Math.max(1, Math.round(min))} min`;
+export function formatDuration(minutes: number) {
+  // Rounded first, or 59.7 would read "60 min" and 119.7 "1 h 60 min".
+  const min = Math.max(1, Math.round(minutes));
+  if (min < 60) return `${min} min`;
   const h = Math.floor(min / 60);
-  const m = Math.round(min % 60);
+  const m = min % 60;
   return m === 0 ? `${h} h` : `${h} h ${m} min`;
 }
 

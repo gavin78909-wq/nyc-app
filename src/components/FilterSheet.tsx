@@ -10,8 +10,8 @@ type Props = {
   value: Filters;
   onChange: (f: Filters) => void;
   onClose: () => void;
-  /** How many bars would show. */
-  count: (f: Filters) => number;
+  /** How many bars match: on now, and starting later. */
+  count: (f: Filters) => { on: number; later: number };
 };
 
 const DRINKS = [
@@ -28,7 +28,7 @@ const SORTS = [
 
 export function FilterSheet({ value, onChange, onClose, count }: Props) {
   const [f, setF] = useState(value);
-  const n = count(f);
+  const { on, later } = count(f);
   return (
     <Modal visible transparent animationType="slide" onRequestClose={onClose}>
       <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="Close" />
@@ -60,12 +60,13 @@ export function FilterSheet({ value, onChange, onClose, count }: Props) {
         <Choice options={SORTS} value={f.sort} onChange={(sort) => setF({ ...f, sort })} />
 
         <Button
-          label={n === 0 ? 'No bars match' : `Show ${n} ${n === 1 ? 'bar' : 'bars'}`}
+          // Nothing is on in the morning, but the list still has what starts next.
+          label={on ? `Show ${on} ${on === 1 ? 'bar' : 'bars'}` : later ? 'Show bars starting later' : 'No bars match'}
           onPress={() => {
             onChange(f);
             onClose();
           }}
-          disabled={n === 0}
+          disabled={on + later === 0}
           style={{ marginTop: 24 }}
         />
       </View>

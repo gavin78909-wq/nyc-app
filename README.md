@@ -90,7 +90,7 @@ To stop the app server, click in the terminal and press `Ctrl + C`. To start aga
 | --- | --- |
 | Phone can't connect / spins forever | Make sure the phone and computer are on the same Wi‑Fi. Or run `npx expo start --tunnel` instead. |
 | "Project is incompatible with this version of Expo Go" | Update Expo Go from the app store. |
-| "Couldn't load neighborhoods" | Check the phone has internet, then tap **Try again**. |
+| "The neighborhood map didn't load" | Check the phone has internet, then close the app and open it again. |
 | Something looks stuck after a code change | In the terminal, press `r` to reload. Or stop it and run `npx expo start --clear`. |
 
 When you edit a file in VS Code and save it, the app on your phone updates by itself.
@@ -193,7 +193,7 @@ Deals live in one file, [`data/deals.json`](data/deals.json). Every morning a fr
 4. Uploads the result as the live feed. The app downloads it on launch and when you come back to it, so **phones get new deals without a new app release**. Pull down on the deal list to refresh by hand.
 5. Opens a "Daily deal check" pull request with a report of what needs a look. Merge it to keep the repo up to date.
 
-**To change a deal yourself:** edit `data/deals.json` on GitHub (pencil icon), keep the `sourceUrl`, and commit to `main`. The job publishes it within a few minutes.
+**To change a deal yourself:** edit `data/deals.json` on GitHub (pencil icon), keep the `sourceUrl`, and commit to `main`. The job publishes it within a few minutes. If one drink has shorter hours than the bar's happy hour, give that item its own `"start"` and `"end"` (24-hour, like `"18:00"`). If a bar closed, set its `freshness` to `{ "status": "gone", "checkedAt": "...", "note": "where you read it" }`. It's hidden from the app and stays hidden.
 
 Until the job has keys it only checks pages and opens the report. To switch on the live feed and app users' answers, follow [docs/deal-refresh.md](docs/deal-refresh.md) (about 10 minutes: run one SQL file and add 2 or 3 GitHub secrets).
 
@@ -201,7 +201,7 @@ Until the job has keys it only checks pages and opens the report. To switch on t
 
 ## Running the deal collector
 
-[`scripts/collect-deals.mjs`](scripts/collect-deals.mjs) finds new happy hours in the three areas:
+[`scripts/collect-deals.mjs`](scripts/collect-deals.mjs) finds new happy hours:
 
 1. Lists bars and restaurants with Google's official **Places API** (it does not scrape Google Maps, which Google's terms forbid).
 2. Reads each place's own website and menu pages (skipping sites whose robots.txt says no).
@@ -249,8 +249,6 @@ npm run collect -- --area greenpoint                         # the real thing
 | Well drink / shot | under $6 | $6 to $7 | $8 |
 | Oysters (each) | $1.50 or less | $2 | up to $3 |
 | Food | $6 or less | up to $10 | up to $15 |
-
-With no chip picked, a drink beats food of the same tier.
 
 ### About the data
 
