@@ -1,4 +1,4 @@
-# Daily deal check, 2026-12-24
+# Daily deal check, 2026-12-25
 
 Checked 677 of 677 places. 634 got a new "last checked" date.
 
