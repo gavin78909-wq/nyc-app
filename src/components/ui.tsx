@@ -113,15 +113,13 @@ export function Row({ icon, label, sub, right, onPress, color = C.ink, last }: R
 
 /** What a tab shows before there's anything in it. */
 export function Empty({
-  icon,
   art,
   title,
   lines,
   children,
 }: {
-  icon?: IconName;
-  /** A drawing to show instead of the icon. */
-  art?: ReactNode;
+  /** The drawing on top. */
+  art: ReactNode;
   title: string;
   lines: [IconName, string][];
   children?: ReactNode;
@@ -129,11 +127,6 @@ export function Empty({
   return (
     <View style={styles.empty}>
       {art}
-      {icon && (
-        <View style={styles.emptyIcon}>
-          <Icon name={icon} size={36} color={C.blue} />
-        </View>
-      )}
       <Text style={styles.emptyTitle}>{title}</Text>
       <View style={{ gap: 14, marginVertical: 22 }}>
         {lines.map(([i, text]) => (
@@ -176,7 +169,6 @@ const styles = StyleSheet.create({
   rowLabel: { fontSize: 16, fontWeight: '500' },
   rowSub: { fontSize: 13, lineHeight: 18, color: C.muted, marginTop: 1 },
   empty: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12, paddingVertical: 28 },
-  emptyIcon: { width: 76, height: 76, borderRadius: 38, backgroundColor: C.blueSoft, alignItems: 'center', justifyContent: 'center' },
   emptyTitle: { fontFamily: F.bold, fontSize: 30, lineHeight: 36, color: C.ink, marginTop: 14, textAlign: 'center' },
   emptyLine: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   emptyText: { fontSize: 16, lineHeight: 21, color: C.text, flexShrink: 1 },

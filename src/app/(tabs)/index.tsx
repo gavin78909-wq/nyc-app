@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import Svg, { Defs, LinearGradient, Rect, Stop as GradientStop } from 'react-native-svg';
 
+import { AbeCircle } from '../../components/Abe';
 import { AskAI } from '../../components/AskAI';
 import { BarCard } from '../../components/BarCard';
 import { BottomSheet, Stop } from '../../components/BottomSheet';
@@ -361,9 +362,12 @@ export default function Discover() {
                 ) : undefined
               }
               ListEmptyComponent={
-                <Text style={styles.empty}>
-                  {query ? `Nothing here matches "${query}". Try a bar, an area or a drink.` : 'No bars match these filters.'}
-                </Text>
+                <View style={styles.none}>
+                  <AbeCircle size={72} mood="unsure" />
+                  <Text style={styles.empty}>
+                    {query ? `Nothing here matches "${query}". Try a bar, an area or a drink.` : 'Abe looked. No bars match these filters.'}
+                  </Text>
+                </View>
               }
               ListFooterComponent={<Text style={styles.updated}>Prices updated {formatUpdatedAgo(app.feed.updatedAt, app.now)}</Text>}
             />
@@ -527,7 +531,8 @@ const styles = StyleSheet.create({
   title: { fontFamily: F.bold, fontSize: 25, lineHeight: 30, color: C.ink, paddingHorizontal: 18, paddingBottom: 8 },
   list: { paddingHorizontal: 14, paddingTop: 4, gap: 14 },
   section: { fontFamily: F.bold, fontSize: 24, lineHeight: 28, color: C.ink, marginTop: 10, marginLeft: 4 },
-  empty: { color: C.muted, fontSize: 16, lineHeight: 22, padding: 4 },
+  none: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 8 },
+  empty: { flex: 1, color: C.text, fontSize: 16, lineHeight: 22 },
   updated: { fontSize: 13, color: C.muted, marginLeft: 4 },
   picked: { position: 'absolute', left: 14, right: 14, borderRadius: 18, ...floating },
   pickedClose: { alignSelf: 'flex-end', marginBottom: 10 },

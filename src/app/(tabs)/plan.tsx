@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
-import { Abe } from '../../components/Abe';
+import { AbeCircle } from '../../components/Abe';
 import { BarCard } from '../../components/BarCard';
 import { Button } from '../../components/Button';
 import { useTabBarSpace } from '../../components/TabBar';
@@ -56,11 +56,7 @@ function Night() {
   if (places.length === 0) {
     return (
       <Empty
-        art={
-          <View style={styles.abe}>
-            <Abe height={170} />
-          </View>
-        }
+        art={<AbeCircle size={190} />}
         title="Put Abe to work tonight"
         lines={[
           ['plus', 'Tap + on a bar to add it'],
@@ -154,8 +150,8 @@ function Saved() {
   if (rows.length === 0) {
     return (
       <Empty
-        icon="heart"
-        title="Keep your favorites"
+        art={<AbeCircle size={150} mood="happy" />}
+        title="Abe never forgets a bar"
         lines={[
           ['heart', "Tap the heart on a bar's page"],
           ['bell', 'Get a heads up before its deal starts'],
@@ -183,15 +179,6 @@ function Saved() {
 }
 
 const styles = StyleSheet.create({
-  abe: {
-    width: 190,
-    height: 190,
-    borderRadius: 95,
-    backgroundColor: C.blue,
-    alignItems: 'center',
-    justifyContent: 'flex-end',
-    overflow: 'hidden',
-  },
   page: { flexGrow: 1, padding: 16 },
   date: { fontSize: 15, color: C.muted, marginBottom: 10, marginLeft: 2 },
   stop: { flexDirection: 'row', alignItems: 'center', paddingRight: 14 },

@@ -7,7 +7,7 @@ import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 
-import { Abe } from '../../components/Abe';
+import { AbeCircle } from '../../components/Abe';
 import { BarCard, startWords, travelWords } from '../../components/BarCard';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
@@ -50,6 +50,9 @@ export default function BarScreen() {
   if (place) return <BarPage key={id} place={place} />;
   return (
     <View style={styles.gone}>
+      <View style={{ alignItems: 'center' }}>
+        <AbeCircle size={150} mood="unsure" />
+      </View>
       <Text style={styles.goneText}>This bar isn't on the map anymore.</Text>
       <Button label="Back to the map" onPress={close} />
     </View>
@@ -74,7 +77,7 @@ function BarPage({ place }: { place: Place }) {
   const photo = usePhoto(place);
   const saved = app.saved.includes(place.id);
   const planned = app.plan.ids.includes(place.id);
-  const [message, setMessage] = useState<string>();
+  const [message, setMessage] = useState<{ ok: boolean; text: string }>();
   const [checking, setChecking] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -177,9 +180,7 @@ function BarPage({ place }: { place: Place }) {
 
           {abes && (
             <View style={styles.abes} accessible>
-              <View style={styles.abesFace}>
-                <Abe height={42} headOnly />
-              </View>
+              <AbeCircle size={54} />
               <View style={{ flex: 1 }}>
                 <Text style={styles.abesTitle}>{abes.title}</Text>
                 <Text style={styles.abesText}>{abes.text}</Text>
@@ -370,9 +371,12 @@ function BarPage({ place }: { place: Place }) {
 
       <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 12) }]}>
         {!!message && (
-          <Text style={styles.message} maxFontSizeMultiplier={1.3} accessibilityLiveRegion="polite">
-            {message}
-          </Text>
+          <View style={styles.message}>
+            {message.ok && <AbeCircle size={44} mood="happy" />}
+            <Text style={styles.messageText} maxFontSizeMultiplier={1.3} accessibilityLiveRegion="polite">
+              {message.text}
+            </Text>
+          </View>
         )}
         <View style={styles.actions}>
           <Button
@@ -388,7 +392,7 @@ function BarPage({ place }: { place: Place }) {
             disabled={checking}
             onPress={async () => {
               setChecking(true);
-              setMessage('Checking where you are…');
+              setMessage({ ok: false, text: 'Checking where you are…' });
               setMessage(await app.checkIn(place));
               setChecking(false);
             }}
@@ -492,7 +496,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     marginTop: 16,
   },
-  abesFace: { width: 54, height: 54, borderRadius: 27, backgroundColor: C.blue, alignItems: 'center', justifyContent: 'center' },
   abesTitle: { fontFamily: F.bold, fontSize: 23, lineHeight: 27, color: C.ink },
   abesText: { fontSize: 14, lineHeight: 19, color: C.text },
   gone: { flex: 1, justifyContent: 'center', padding: 24, gap: 16, backgroundColor: C.page },
@@ -570,6 +573,7 @@ const styles = StyleSheet.create({
   barSolid: { backgroundColor: C.white, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.line },
   barTitle: { flex: 1, fontFamily: F.bold, fontSize: 23, color: C.ink },
   footer: { backgroundColor: C.white, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.line, paddingHorizontal: 16, paddingTop: 10 },
-  message: { fontSize: 14, lineHeight: 19, color: C.ink, fontWeight: '600', marginBottom: 10 },
+  message: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 10 },
+  messageText: { flex: 1, fontSize: 14, lineHeight: 19, color: C.ink, fontWeight: '600' },
   actions: { flexDirection: 'row', gap: 10 },
 });

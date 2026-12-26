@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
-import { Abe } from '../../components/Abe';
+import { AbeCircle } from '../../components/Abe';
 import { Icon, IconName } from '../../components/Icon';
 import { LevelCard } from '../../components/LevelCard';
 import { MyMap } from '../../components/MyMap';
@@ -112,10 +112,8 @@ function AbeBadge({ badge: b }: { badge: Badge }) {
   const earned = b.have >= b.need;
   return (
     <View style={styles.abeBadge} accessible>
-      <View style={[styles.abeIcon, earned && { backgroundColor: C.blue }]}>
-        <View style={!earned && { opacity: 0.45 }}>
-          <Abe height={62} headOnly />
-        </View>
+      <View style={!earned && { opacity: 0.4 }}>
+        <AbeCircle size={80} mood={earned ? 'happy' : 'calm'} />
       </View>
       <View style={{ flex: 1 }}>
         <Text style={styles.abeName}>{b.name}</Text>
@@ -142,7 +140,6 @@ const styles = StyleSheet.create({
   wayLabel: { fontSize: 15, fontWeight: '600', color: C.ink, marginTop: 10, textAlign: 'center' },
   wayPoints: { fontSize: 14, color: C.blue, fontWeight: '600', marginTop: 3 },
   abeBadge: { ...tile, flexBasis: '100%', flexDirection: 'row', gap: 16, padding: 16 },
-  abeIcon: { width: 80, height: 80, borderRadius: 40, backgroundColor: C.fill, alignItems: 'center', justifyContent: 'center' },
   abeName: { fontFamily: F.bold, fontSize: 26, lineHeight: 30, color: C.ink },
   abeHow: { fontSize: 14, lineHeight: 19, color: C.muted },
   badge: { ...tile, flexBasis: '30%', paddingVertical: 16, paddingHorizontal: 6 },

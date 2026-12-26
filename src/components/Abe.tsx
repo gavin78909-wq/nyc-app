@@ -1,11 +1,13 @@
 // Abe, the face on the $5 bill. An original drawing, blocky like the pint.
 //
-// He's a wink, not a mascot on every screen: the welcome page, a line on each
-// bar's page, the empty plan and one badge. Keep him off the 21+ page, and
-// never show him drinking (App Review is strict about alcohol).
+// He's the app's mascot (Gavin, Dec 26 2026). He shows you around, thanks you,
+// and turns up when there's nothing to show. Keep him off the map, the bar
+// cards and the 21+ page, and never show him drinking (App Review is strict
+// about alcohol).
 //
 // Made by store/abe/gen_tsx.py. Change the drawing in store/abe/art.py.
 
+import { StyleSheet, View } from 'react-native';
 import Svg, { G, Path } from 'react-native-svg';
 import { C } from '../theme';
 
@@ -28,14 +30,37 @@ const FACE: Shape[] = [
   [SHADE, 'M122 336 L152 352 L146 392 L128 384 Z M278 336 L248 352 L254 392 L272 384 Z'],
   [SHADE, 'M140 280 H184 V300 L170 312 H150 L140 300 Z M260 280 H216 V300 L230 312 H250 L260 300 Z'],
   [C.ink, 'M108 206 H292 L298 250 L292 300 L280 300 L272 254 L250 232 L186 226 L150 236 L130 256 L120 300 L108 300 L102 250 Z'],
-  [C.ink, 'M134 281 L148 271 L184 271 V282 L150 283 L137 290 Z M266 272 L252 260 L216 263 V274 L250 272 L263 281 Z'],
-  [C.ink, 'M153 293 H175 V301 L170 306 H158 L153 301 Z M225 293 H247 V301 L242 306 H230 L225 301 Z'],
   [SHADE, 'M200 284 L212 284 L222 344 L214 356 H200 Z'],
   [C.ink, 'M180 350 L188 356 H212 L220 350 L216 362 H184 Z'],
   [C.ink, 'M108 296 H122 L130 352 L148 394 L170 402 H230 L252 394 L270 352 L278 296 H292 L292 356 L280 414 L254 452 L226 474 H174 L146 452 L120 414 L108 356 Z'],
-  [C.ink, 'M166 378 L180 383 H218 L238 370 L240 377 L222 392 H178 L165 385 Z'],
   [C.ink, 'M150 358 h8 v8 h-8 Z'],
 ];
+
+/** Brows, eyes and mouth. */
+const MOODS = {
+  calm: [
+    'M134 281 L148 271 L184 271 V282 L150 283 L137 290 Z M266 272 L252 260 L216 263 V274 L250 272 L263 281 Z',
+    'M153 293 H175 V301 L170 306 H158 L153 301 Z M225 293 H247 V301 L242 306 H230 L225 301 Z',
+    'M166 378 L180 383 H218 L238 370 L240 377 L222 392 H178 L165 385 Z',
+  ],
+  happy: [
+    'M136 272 L150 260 L184 262 V272 L152 270 L140 281 Z M264 272 L250 260 L216 262 V272 L248 270 L260 281 Z',
+    'M150 304 L156 292 H172 L178 304 L170 304 L166 299 H162 L158 304 Z M222 304 L228 292 H244 L250 304 L242 304 L238 299 H234 L230 304 Z',
+    'M160 370 H240 L234 386 L220 397 H180 L166 386 Z',
+  ],
+  unsure: [
+    'M134 284 L150 278 L184 268 V279 L152 289 L137 293 Z M264 266 L250 256 L216 260 V270 L248 267 L261 275 Z',
+    'M162 293 H184 V301 L179 306 H167 L162 301 Z M234 293 H256 V301 L251 306 H239 L234 301 Z',
+    'M174 381 L228 375 V384 L174 390 Z',
+  ],
+  wink: [
+    'M134 281 L148 271 L184 271 V282 L150 283 L137 290 Z M266 280 L252 270 L216 273 V283 L250 280 L262 288 Z',
+    'M153 293 H175 V301 L170 306 H158 L153 301 Z M222 296 L230 301 H242 L250 296 V303 L242 308 H230 L222 303 Z',
+    'M164 376 L180 382 H216 L240 364 L243 372 L222 392 H178 L164 384 Z',
+  ],
+};
+
+export type Mood = keyof typeof MOODS;
 
 const HAT: Shape[] = [
   [C.ink, 'M112 26 H288 L280 206 H120 Z'],
@@ -59,9 +84,10 @@ type Props = {
   headOnly?: boolean;
   /** Wear the pint instead of the top hat. */
   pint?: boolean;
+  mood?: Mood;
 };
 
-export function Abe({ height, headOnly, pint }: Props) {
+export function Abe({ height, headOnly, pint, mood = 'calm' }: Props) {
   const top = pint ? -110 : 14;
   const [x, w, bottom] = headOnly ? [56, 288, 476] : [0, 400, 620];
   const width = height === '100%' ? '100%' : (height * w) / (bottom - top);
@@ -69,6 +95,7 @@ export function Abe({ height, headOnly, pint }: Props) {
     <Svg width={width} height={height} viewBox={`${x} ${top} ${w} ${bottom - top}`} preserveAspectRatio="xMidYMax meet">
       {!headOnly && draw(BODY)}
       {draw(FACE)}
+      {draw(MOODS[mood].map((d): Shape => [C.ink, d]))}
       {pint ? (
         <>
           <G transform="translate(200 206) scale(1.42) translate(-128 -228)">{draw(PINT_HAT)}</G>
@@ -80,3 +107,18 @@ export function Abe({ height, headOnly, pint }: Props) {
     </Svg>
   );
 }
+
+/** Abe in a blue circle: just his head, or down to his bow tie when it's big. */
+export function AbeCircle({ size, mood }: { size: number; mood?: Mood }) {
+  const big = size > 100;
+  // Small, the top of his hat is cut off so his face stays readable.
+  return (
+    <View style={[styles.circle, { width: size, height: size, borderRadius: size / 2, paddingBottom: big ? 0 : size * 0.07 }]}>
+      <Abe height={Math.round(size * (big ? 0.9 : 1.1))} headOnly={!big} mood={mood} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  circle: { backgroundColor: C.blue, alignItems: 'center', justifyContent: 'flex-end', overflow: 'hidden' },
+});
