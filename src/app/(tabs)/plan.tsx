@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
+import { Abe } from '../../components/Abe';
 import { BarCard } from '../../components/BarCard';
 import { Button } from '../../components/Button';
 import { useTabBarSpace } from '../../components/TabBar';
@@ -55,8 +56,12 @@ function Night() {
   if (places.length === 0) {
     return (
       <Empty
-        icon="list"
-        title="Line up your night"
+        art={
+          <View style={styles.abe}>
+            <Abe height={170} />
+          </View>
+        }
+        title="Put Abe to work tonight"
         lines={[
           ['plus', 'Tap + on a bar to add it'],
           ['clock', "We'll put them in happy hour order"],
@@ -178,6 +183,15 @@ function Saved() {
 }
 
 const styles = StyleSheet.create({
+  abe: {
+    width: 190,
+    height: 190,
+    borderRadius: 95,
+    backgroundColor: C.blue,
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    overflow: 'hidden',
+  },
   page: { flexGrow: 1, padding: 16 },
   date: { fontSize: 15, color: C.muted, marginBottom: 10, marginLeft: 2 },
   stop: { flexDirection: 'row', alignItems: 'center', paddingRight: 14 },

@@ -41,8 +41,8 @@ export type Badge = { key: string; name: string; how: string; have: number; need
 export function badgesFor(a: Activity): Badge[] {
   const checks = a.confirmed + a.corrected;
   const list = [
+    { key: 'checker', name: 'Honest Abe', how: 'Check 5 prices', have: checks, need: 5 },
     { key: 'first', name: 'First round', how: 'Check in at a bar', have: a.bars, need: 1 },
-    { key: 'checker', name: 'Price checker', how: 'Check 5 prices', have: checks, need: 5 },
     { key: 'explorer', name: 'Explorer', how: 'Visit 5 neighborhoods', have: a.neighborhoods, need: 5 },
     { key: 'local', name: 'Local', how: 'Fill in a neighborhood', have: a.local, need: 1 },
     { key: 'editor', name: 'Editor', how: 'Fix 3 wrong prices', have: a.corrected, need: 3 },

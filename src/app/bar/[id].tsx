@@ -7,6 +7,7 @@ import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 
+import { Abe } from '../../components/Abe';
 import { BarCard, startWords, travelWords } from '../../components/BarCard';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
@@ -20,6 +21,7 @@ import { AREA_LABEL, DealItem, Place } from '../../data/deals';
 import { useApp } from '../../lib/AppState';
 import {
   CATEGORY_LABEL,
+  abesFor,
   activeDeal,
   categoryOf,
   describeWindows,
@@ -114,6 +116,7 @@ function BarPage({ place }: { place: Place }) {
       ? startWords(row.startsAt, at)
       : 'Not on right now';
 
+  const abes = row && abesFor(row.best);
   const isSuper = !!row && tierFor(row.best) === 'steal';
   const tone = running ? TONE[isSuper ? 'super' : 'on'] : { bg: C.ink, fg: C.white };
 
@@ -171,6 +174,18 @@ function BarPage({ place }: { place: Place }) {
             {[AREA_LABEL[place.area], CATEGORY_LABEL[cat], row && travelWords(row)].filter(Boolean).join(' · ')}
           </Text>
           <Text style={[styles.status, { color: running ? C.blue : C.text }]}>{status}</Text>
+
+          {abes && (
+            <View style={styles.abes} accessible>
+              <View style={styles.abesFace}>
+                <Abe height={42} headOnly />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.abesTitle}>{abes.title}</Text>
+                <Text style={styles.abesText}>{abes.text}</Text>
+              </View>
+            </View>
+          )}
 
           <Section right={`Checked ${shortDate(place.lastChecked)}`}>{cat === 'all-day' ? 'Prices' : 'Happy hour'}</Section>
           <View style={styles.week}>
@@ -467,6 +482,19 @@ function Mode({ name, min, onPress }: { name: string; min: number; onPress: () =
 }
 
 const styles = StyleSheet.create({
+  abes: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    backgroundColor: C.white,
+    borderRadius: 18,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    marginTop: 16,
+  },
+  abesFace: { width: 54, height: 54, borderRadius: 27, backgroundColor: C.blue, alignItems: 'center', justifyContent: 'center' },
+  abesTitle: { fontFamily: F.bold, fontSize: 23, lineHeight: 27, color: C.ink },
+  abesText: { fontSize: 14, lineHeight: 19, color: C.text },
   gone: { flex: 1, justifyContent: 'center', padding: 24, gap: 16, backgroundColor: C.page },
   goneText: { fontSize: 18, textAlign: 'center', color: C.ink },
   hero: { justifyContent: 'center', paddingLeft: 20, overflow: 'hidden' },

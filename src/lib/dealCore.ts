@@ -498,3 +498,14 @@ export function pinLabel(item: DealItem) {
   const p = formatPrice(item);
   return p ? `${p} ${NOUN[item.kind]}` : 'Deal';
 }
+
+/** The price in $5 bills: "One Abe, $1 back". Nothing for food, wine or free things. */
+export function abesFor(item: DealItem) {
+  if (!item.price || !isCheapDrink(item)) return undefined;
+  const one = item.price <= 5;
+  const back = (one ? 5 : 10) - item.price;
+  return {
+    title: (one ? 'One Abe' : 'Two Abes') + (back ? `, ${formatPrice({ ...item, price: back })} back` : ''),
+    text: `${one ? 'A $5 bill covers' : 'Two $5 bills cover'} a ${NOUN[item.kind]} before tip.`,
+  };
+}

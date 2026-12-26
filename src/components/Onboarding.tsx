@@ -15,6 +15,7 @@ import { canAskForAlerts } from '../lib/alerts';
 import { MAX_BEER, MAX_COCKTAIL } from '../lib/deals';
 import { PRIVACY_URL, TERMS_URL, open } from '../lib/links';
 import { C, F } from '../theme';
+import { Abe } from './Abe';
 import { Button } from './Button';
 import { DISCOVER_TOP_H } from './DiscoverTop';
 import { Icon, IconName } from './Icon';
@@ -123,10 +124,16 @@ function Age({ onYes }: { onYes: () => void }) {
 
 function Welcome({ onNext }: { onNext: () => void }) {
   const { accountsEnabled, signedIn } = useApp();
+  const { top } = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
   return (
     <Page>
-      <View style={styles.middleLeft}>
-        <Text style={styles.headline}>New York's cheap drinks on one map</Text>
+      {/* Abe gives up his room first on small phones and with large text. */}
+      <View style={[styles.abe, { marginTop: -(top + 12), paddingTop: top + 12 }]}>
+        <Abe height="100%" pint headOnly={height < 700} />
+      </View>
+      <View style={styles.welcome}>
+        <Text style={styles.headline}>${MAX_BEER} still buys a beer{'\n'}in New York</Text>
         <Lines
           big
           lines={[
@@ -191,10 +198,10 @@ function Ask({ icon, title, lines, onContinue }: AskProps) {
 
 function Lines({ lines, big }: { lines: [IconName, string][]; big?: boolean }) {
   return (
-    <View style={{ gap: big ? 24 : 18, marginTop: big ? 34 : 24 }}>
+    <View style={{ gap: 18, marginTop: big ? 20 : 24 }}>
       {lines.map(([icon, text]) => (
         <View key={text} style={styles.line}>
-          <Icon name={icon} size={big ? 28 : 22} color={C.blue} />
+          <Icon name={icon} size={big ? 26 : 22} color={C.blue} />
           <Text style={big ? styles.lineBig : styles.lineText}>{text}</Text>
         </View>
       ))}
@@ -315,7 +322,8 @@ function Tour({ onDone }: { onDone: () => void }) {
 const styles = StyleSheet.create({
   page: { paddingHorizontal: 24 },
   middle: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  middleLeft: { flex: 1, justifyContent: 'center' },
+  abe: { flex: 1, minHeight: 0, marginHorizontal: -24, backgroundColor: C.blue, overflow: 'hidden' },
+  welcome: { paddingTop: 22, paddingBottom: 24 },
   brand: { fontFamily: F.bold, fontSize: 48, lineHeight: 52, color: C.white, marginTop: 8 },
   tag: { fontSize: 17, lineHeight: 24, color: C.white, textAlign: 'center', marginTop: 8, maxWidth: 290 },
   question: { fontSize: 20, fontWeight: '700', color: C.white, textAlign: 'center' },
@@ -325,9 +333,9 @@ const styles = StyleSheet.create({
   no: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   noText: { fontSize: 17, fontWeight: '600', color: C.white },
   responsibly: { fontSize: 13, color: C.white, textAlign: 'center', marginTop: 12 },
-  headline: { fontFamily: F.bold, fontSize: 48, lineHeight: 50, color: C.blue },
+  headline: { fontFamily: F.bold, fontSize: 44, lineHeight: 47, color: C.blue },
   line: { flexDirection: 'row', alignItems: 'center', gap: 16 },
-  lineBig: { flexShrink: 1, fontSize: 18, lineHeight: 24, fontWeight: '600', color: C.ink },
+  lineBig: { flexShrink: 1, fontSize: 17, lineHeight: 23, fontWeight: '600', color: C.ink },
   lineText: { flexShrink: 1, fontSize: 16, lineHeight: 22, color: C.text },
   why: { fontSize: 15, color: C.muted, textAlign: 'center', marginBottom: 14 },
   guest: { minHeight: 50, alignItems: 'center', justifyContent: 'center', marginVertical: 4 },

@@ -112,12 +112,28 @@ export function Row({ icon, label, sub, right, onPress, color = C.ink, last }: R
 }
 
 /** What a tab shows before there's anything in it. */
-export function Empty({ icon, title, lines, children }: { icon: IconName; title: string; lines: [IconName, string][]; children?: ReactNode }) {
+export function Empty({
+  icon,
+  art,
+  title,
+  lines,
+  children,
+}: {
+  icon?: IconName;
+  /** A drawing to show instead of the icon. */
+  art?: ReactNode;
+  title: string;
+  lines: [IconName, string][];
+  children?: ReactNode;
+}) {
   return (
     <View style={styles.empty}>
-      <View style={styles.emptyIcon}>
-        <Icon name={icon} size={36} color={C.blue} />
-      </View>
+      {art}
+      {icon && (
+        <View style={styles.emptyIcon}>
+          <Icon name={icon} size={36} color={C.blue} />
+        </View>
+      )}
       <Text style={styles.emptyTitle}>{title}</Text>
       <View style={{ gap: 14, marginVertical: 22 }}>
         {lines.map(([i, text]) => (

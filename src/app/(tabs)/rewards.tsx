@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
+import { Abe } from '../../components/Abe';
 import { Icon, IconName } from '../../components/Icon';
 import { LevelCard } from '../../components/LevelCard';
 import { MyMap } from '../../components/MyMap';
@@ -10,7 +11,7 @@ import { useTabBarSpace } from '../../components/TabBar';
 import { PageHeader, Section, Segments } from '../../components/ui';
 import { useApp } from '../../lib/AppState';
 import { Badge, POINTS, badgesFor } from '../../lib/points';
-import { C } from '../../theme';
+import { C, F } from '../../theme';
 
 export default function Rewards() {
   const [tab, setTab] = useState<'points' | 'map'>('points');
@@ -76,9 +77,9 @@ function Points() {
       </View>
       <Section>Badges</Section>
       <View style={styles.grid}>
-        {badgesFor(activity).map((b) => (
-          <BadgeTile key={b.key} badge={b} />
-        ))}
+        {badgesFor(activity).map((b) =>
+          b.key === 'checker' ? <AbeBadge key={b.key} badge={b} /> : <BadgeTile key={b.key} badge={b} />,
+        )}
       </View>
     </>
   );
@@ -86,7 +87,6 @@ function Points() {
 
 const BADGE_ICON: Record<string, IconName> = {
   first: 'pin',
-  checker: 'check',
   explorer: 'map',
   local: 'heart',
   editor: 'pencil',
@@ -107,6 +107,25 @@ function BadgeTile({ badge: b }: { badge: Badge }) {
   );
 }
 
+/** Honest Abe gets a wide spot: right prices are what the app runs on. */
+function AbeBadge({ badge: b }: { badge: Badge }) {
+  const earned = b.have >= b.need;
+  return (
+    <View style={styles.abeBadge} accessible>
+      <View style={[styles.abeIcon, earned && { backgroundColor: C.blue }]}>
+        <View style={!earned && { opacity: 0.45 }}>
+          <Abe height={62} headOnly />
+        </View>
+      </View>
+      <View style={{ flex: 1 }}>
+        <Text style={styles.abeName}>{b.name}</Text>
+        <Text style={styles.abeHow}>{b.how}, so the next person pays what the app says</Text>
+        <Text style={[styles.badgeCount, earned && { color: C.blue }]}>{earned ? 'Earned' : `${b.have} of ${b.need}`}</Text>
+      </View>
+    </View>
+  );
+}
+
 const tile = {
   backgroundColor: C.white,
   borderRadius: 18,
@@ -122,6 +141,10 @@ const styles = StyleSheet.create({
   wayIcon: { width: 46, height: 46, borderRadius: 23, backgroundColor: C.blueSoft, alignItems: 'center', justifyContent: 'center' },
   wayLabel: { fontSize: 15, fontWeight: '600', color: C.ink, marginTop: 10, textAlign: 'center' },
   wayPoints: { fontSize: 14, color: C.blue, fontWeight: '600', marginTop: 3 },
+  abeBadge: { ...tile, flexBasis: '100%', flexDirection: 'row', gap: 16, padding: 16 },
+  abeIcon: { width: 80, height: 80, borderRadius: 40, backgroundColor: C.fill, alignItems: 'center', justifyContent: 'center' },
+  abeName: { fontFamily: F.bold, fontSize: 26, lineHeight: 30, color: C.ink },
+  abeHow: { fontSize: 14, lineHeight: 19, color: C.muted },
   badge: { ...tile, flexBasis: '30%', paddingVertical: 16, paddingHorizontal: 6 },
   badgeIcon: { width: 50, height: 50, borderRadius: 25, backgroundColor: C.fill, alignItems: 'center', justifyContent: 'center' },
   badgeName: { fontSize: 15, fontWeight: '700', color: C.ink, marginTop: 8, textAlign: 'center' },
