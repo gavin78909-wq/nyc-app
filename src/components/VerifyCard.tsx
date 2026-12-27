@@ -7,6 +7,7 @@ import { WRONG_REASONS, WrongReason } from '../lib/credits';
 import { POINTS } from '../lib/points';
 import { accountsEnabled } from '../lib/supabase';
 import { C } from '../theme';
+import { AbeCircle } from './Abe';
 import { Button } from './Button';
 import { Icon } from './Icon';
 
@@ -50,7 +51,7 @@ export function VerifyCard({ alreadyToday, needsSignIn, onSignIn, onSubmit, chil
     setError(undefined);
     try {
       const { earned } = await onSubmit(answer, r, d);
-      setResult(`Thanks! +${earned} points${accountsEnabled ? '' : ', saved on this phone'}`);
+      setResult(`Honest work, thanks! +${earned} points${accountsEnabled ? '' : ', saved on this phone'}`);
       setStep('done');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -132,7 +133,12 @@ export function VerifyCard({ alreadyToday, needsSignIn, onSignIn, onSubmit, chil
         </>
       )}
 
-      {step === 'done' && <Text style={styles.doneText}>{result}</Text>}
+      {step === 'done' && (
+        <View style={styles.done}>
+          <AbeCircle size={54} mood="happy" />
+          <Text style={[styles.doneText, { flex: 1 }]}>{result}</Text>
+        </View>
+      )}
       {busy && <ActivityIndicator style={{ marginTop: 8 }} />}
       {error && <Text style={styles.error}>{error}</Text>}
     </View>
@@ -172,6 +178,7 @@ const styles = StyleSheet.create({
     textAlignVertical: 'top',
   },
   back: { color: C.blue, fontSize: 16, textAlign: 'center', paddingVertical: 12, fontWeight: '600' },
+  done: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   doneText: { fontSize: 16, color: C.ink, fontWeight: '600' },
   error: { color: C.red, marginTop: 8 },
 });

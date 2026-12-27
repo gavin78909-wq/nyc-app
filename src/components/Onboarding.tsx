@@ -15,6 +15,7 @@ import { canAskForAlerts } from '../lib/alerts';
 import { MAX_BEER, MAX_COCKTAIL } from '../lib/deals';
 import { PRIVACY_URL, TERMS_URL, open } from '../lib/links';
 import { C, F } from '../theme';
+import { Abe, AbeCircle, Mood } from './Abe';
 import { Button } from './Button';
 import { DISCOVER_TOP_H } from './DiscoverTop';
 import { Icon, IconName } from './Icon';
@@ -49,7 +50,7 @@ export function Onboarding() {
       return (
         <Ask
           key="location"
-          icon="locate"
+          mood="calm"
           title="Find the closest deals"
           lines={[
             ['pin', 'The cheapest drinks around you come first'],
@@ -67,7 +68,7 @@ export function Onboarding() {
       return (
         <Ask
           key="alerts"
-          icon="bell"
+          mood="happy"
           title="Know before it starts"
           lines={[
             ['heart', "A heads up 30 minutes before a saved bar's deal"],
@@ -123,10 +124,16 @@ function Age({ onYes }: { onYes: () => void }) {
 
 function Welcome({ onNext }: { onNext: () => void }) {
   const { accountsEnabled, signedIn } = useApp();
+  const { top } = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
   return (
     <Page>
-      <View style={styles.middleLeft}>
-        <Text style={styles.headline}>New York's cheap drinks on one map</Text>
+      {/* Abe gives up his room first on small phones and with large text. */}
+      <View style={[styles.abe, { marginTop: -(top + 12), paddingTop: top + 12 }]}>
+        <Abe height="100%" pint headOnly={height < 700} />
+      </View>
+      <View style={styles.welcome}>
+        <Text style={styles.headline}>${MAX_BEER} still buys a beer{'\n'}in New York</Text>
         <Lines
           big
           lines={[
@@ -164,16 +171,14 @@ function Welcome({ onNext }: { onNext: () => void }) {
 
 // ─────────────────────────── Location and alerts ───────────────────────────
 
-type AskProps = { icon: IconName; title: string; lines: [IconName, string][]; onContinue: () => Promise<void> };
+type AskProps = { mood: Mood; title: string; lines: [IconName, string][]; onContinue: () => Promise<void> };
 
-function Ask({ icon, title, lines, onContinue }: AskProps) {
+function Ask({ mood, title, lines, onContinue }: AskProps) {
   const [busy, setBusy] = useState(false);
   return (
     <Page>
       <View style={styles.middle}>
-        <View style={styles.askIcon}>
-          <Icon name={icon} size={44} color={C.white} />
-        </View>
+        <AbeCircle size={150} mood={mood} />
         <Text style={styles.askTitle}>{title}</Text>
         <Lines lines={lines} />
       </View>
@@ -191,10 +196,10 @@ function Ask({ icon, title, lines, onContinue }: AskProps) {
 
 function Lines({ lines, big }: { lines: [IconName, string][]; big?: boolean }) {
   return (
-    <View style={{ gap: big ? 24 : 18, marginTop: big ? 34 : 24 }}>
+    <View style={{ gap: 18, marginTop: big ? 20 : 24 }}>
       {lines.map(([icon, text]) => (
         <View key={text} style={styles.line}>
-          <Icon name={icon} size={big ? 28 : 22} color={C.blue} />
+          <Icon name={icon} size={big ? 26 : 22} color={C.blue} />
           <Text style={big ? styles.lineBig : styles.lineText}>{text}</Text>
         </View>
       ))}
@@ -225,7 +230,7 @@ const STEPS = [
     route: '/',
     tab: 0,
     title: 'Every pin is a cheap drink',
-    text: 'Orange is a Super deal, blue is on now. Tap one to see the bar, or pull up the list.',
+    text: "I'm Abe, from the $5 bill. Orange is a Super deal, blue is on now. Tap one, or pull up the list.",
   },
   {
     route: '/',
@@ -252,6 +257,9 @@ const STEPS = [
     text: 'Your account, alerts and settings are here. You can replay this tour here too.',
   },
 ] as const;
+
+/** Abe's face on each step. */
+const TOUR_MOODS: Mood[] = ['happy', 'calm', 'wink', 'happy', 'wink'];
 
 function Tour({ onDone }: { onDone: () => void }) {
   const [n, setN] = useState(0);
@@ -297,9 +305,12 @@ function Tour({ onDone }: { onDone: () => void }) {
             below ? { top: -9, borderBottomWidth: 10, borderBottomColor: C.white } : { bottom: -9, borderTopWidth: 10, borderTopColor: C.white },
           ]}
         />
-        <Text style={styles.bubbleTitle} accessibilityRole="header">
-          {step.title}
-        </Text>
+        <View style={styles.bubbleTop}>
+          <AbeCircle size={64} mood={TOUR_MOODS[n]} />
+          <Text style={[styles.bubbleTitle, { flex: 1 }]} accessibilityRole="header">
+            {step.title}
+          </Text>
+        </View>
         <Text style={styles.bubbleText}>{step.text}</Text>
         <View style={styles.bubbleFoot}>
           <Text style={styles.count}>
@@ -315,7 +326,8 @@ function Tour({ onDone }: { onDone: () => void }) {
 const styles = StyleSheet.create({
   page: { paddingHorizontal: 24 },
   middle: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  middleLeft: { flex: 1, justifyContent: 'center' },
+  abe: { flex: 1, minHeight: 0, marginHorizontal: -24, backgroundColor: C.blue, overflow: 'hidden' },
+  welcome: { paddingTop: 22, paddingBottom: 24 },
   brand: { fontFamily: F.bold, fontSize: 48, lineHeight: 52, color: C.white, marginTop: 8 },
   tag: { fontSize: 17, lineHeight: 24, color: C.white, textAlign: 'center', marginTop: 8, maxWidth: 290 },
   question: { fontSize: 20, fontWeight: '700', color: C.white, textAlign: 'center' },
@@ -325,21 +337,21 @@ const styles = StyleSheet.create({
   no: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   noText: { fontSize: 17, fontWeight: '600', color: C.white },
   responsibly: { fontSize: 13, color: C.white, textAlign: 'center', marginTop: 12 },
-  headline: { fontFamily: F.bold, fontSize: 48, lineHeight: 50, color: C.blue },
+  headline: { fontFamily: F.bold, fontSize: 44, lineHeight: 47, color: C.blue },
   line: { flexDirection: 'row', alignItems: 'center', gap: 16 },
-  lineBig: { flexShrink: 1, fontSize: 18, lineHeight: 24, fontWeight: '600', color: C.ink },
+  lineBig: { flexShrink: 1, fontSize: 17, lineHeight: 23, fontWeight: '600', color: C.ink },
   lineText: { flexShrink: 1, fontSize: 16, lineHeight: 22, color: C.text },
   why: { fontSize: 15, color: C.muted, textAlign: 'center', marginBottom: 14 },
   guest: { minHeight: 50, alignItems: 'center', justifyContent: 'center', marginVertical: 4 },
   guestText: { fontSize: 16, fontWeight: '600', color: C.text },
   legal: { fontSize: 12, color: C.muted, textAlign: 'center' },
   legalLink: { color: C.blue, fontWeight: '600' },
-  askIcon: { width: 92, height: 92, borderRadius: 46, backgroundColor: C.blue, alignItems: 'center', justifyContent: 'center' },
   askTitle: { fontFamily: F.bold, fontSize: 38, lineHeight: 42, color: C.ink, textAlign: 'center', marginTop: 20 },
   skip: { position: 'absolute', right: 16, backgroundColor: C.white, borderRadius: 18, height: 36, paddingHorizontal: 14, justifyContent: 'center' },
   skipText: { fontSize: 15, fontWeight: '600', color: C.ink },
   bubble: { position: 'absolute', left: 14, right: 14, backgroundColor: C.white, borderRadius: 20, padding: 20 },
   arrow: { position: 'absolute', width: 0, height: 0, borderLeftWidth: 9, borderRightWidth: 9, borderLeftColor: 'transparent', borderRightColor: 'transparent' },
+  bubbleTop: { flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 6 },
   bubbleTitle: { fontFamily: F.bold, fontSize: 27, lineHeight: 31, color: C.ink },
   bubbleText: { fontSize: 16, lineHeight: 22, color: C.text, marginTop: 4 },
   bubbleFoot: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 14 },

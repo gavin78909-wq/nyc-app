@@ -7,6 +7,7 @@ import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 
+import { AbeCircle } from '../../components/Abe';
 import { BarCard, startWords, travelWords } from '../../components/BarCard';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
@@ -20,6 +21,7 @@ import { AREA_LABEL, DealItem, Place } from '../../data/deals';
 import { useApp } from '../../lib/AppState';
 import {
   CATEGORY_LABEL,
+  abesFor,
   activeDeal,
   categoryOf,
   describeWindows,
@@ -48,6 +50,9 @@ export default function BarScreen() {
   if (place) return <BarPage key={id} place={place} />;
   return (
     <View style={styles.gone}>
+      <View style={{ alignItems: 'center' }}>
+        <AbeCircle size={150} mood="unsure" />
+      </View>
       <Text style={styles.goneText}>This bar isn't on the map anymore.</Text>
       <Button label="Back to the map" onPress={close} />
     </View>
@@ -72,7 +77,7 @@ function BarPage({ place }: { place: Place }) {
   const photo = usePhoto(place);
   const saved = app.saved.includes(place.id);
   const planned = app.plan.ids.includes(place.id);
-  const [message, setMessage] = useState<string>();
+  const [message, setMessage] = useState<{ ok: boolean; text: string }>();
   const [checking, setChecking] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -114,6 +119,7 @@ function BarPage({ place }: { place: Place }) {
       ? startWords(row.startsAt, at)
       : 'Not on right now';
 
+  const abes = row && abesFor(row.best);
   const isSuper = !!row && tierFor(row.best) === 'steal';
   const tone = running ? TONE[isSuper ? 'super' : 'on'] : { bg: C.ink, fg: C.white };
 
@@ -171,6 +177,16 @@ function BarPage({ place }: { place: Place }) {
             {[AREA_LABEL[place.area], CATEGORY_LABEL[cat], row && travelWords(row)].filter(Boolean).join(' · ')}
           </Text>
           <Text style={[styles.status, { color: running ? C.blue : C.text }]}>{status}</Text>
+
+          {abes && (
+            <View style={styles.abes} accessible>
+              <AbeCircle size={54} />
+              <View style={{ flex: 1 }}>
+                <Text style={styles.abesTitle}>{abes.title}</Text>
+                <Text style={styles.abesText}>{abes.text}</Text>
+              </View>
+            </View>
+          )}
 
           <Section right={`Checked ${shortDate(place.lastChecked)}`}>{cat === 'all-day' ? 'Prices' : 'Happy hour'}</Section>
           <View style={styles.week}>
@@ -355,9 +371,12 @@ function BarPage({ place }: { place: Place }) {
 
       <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 12) }]}>
         {!!message && (
-          <Text style={styles.message} maxFontSizeMultiplier={1.3} accessibilityLiveRegion="polite">
-            {message}
-          </Text>
+          <View style={styles.message}>
+            {message.ok && <AbeCircle size={44} mood="happy" />}
+            <Text style={styles.messageText} maxFontSizeMultiplier={1.3} accessibilityLiveRegion="polite">
+              {message.text}
+            </Text>
+          </View>
         )}
         <View style={styles.actions}>
           <Button
@@ -373,7 +392,7 @@ function BarPage({ place }: { place: Place }) {
             disabled={checking}
             onPress={async () => {
               setChecking(true);
-              setMessage('Checking where you are…');
+              setMessage({ ok: false, text: 'Checking where you are…' });
               setMessage(await app.checkIn(place));
               setChecking(false);
             }}
@@ -467,6 +486,18 @@ function Mode({ name, min, onPress }: { name: string; min: number; onPress: () =
 }
 
 const styles = StyleSheet.create({
+  abes: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    backgroundColor: C.white,
+    borderRadius: 18,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    marginTop: 16,
+  },
+  abesTitle: { fontFamily: F.bold, fontSize: 23, lineHeight: 27, color: C.ink },
+  abesText: { fontSize: 14, lineHeight: 19, color: C.text },
   gone: { flex: 1, justifyContent: 'center', padding: 24, gap: 16, backgroundColor: C.page },
   goneText: { fontSize: 18, textAlign: 'center', color: C.ink },
   hero: { justifyContent: 'center', paddingLeft: 20, overflow: 'hidden' },
@@ -542,6 +573,7 @@ const styles = StyleSheet.create({
   barSolid: { backgroundColor: C.white, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.line },
   barTitle: { flex: 1, fontFamily: F.bold, fontSize: 23, color: C.ink },
   footer: { backgroundColor: C.white, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.line, paddingHorizontal: 16, paddingTop: 10 },
-  message: { fontSize: 14, lineHeight: 19, color: C.ink, fontWeight: '600', marginBottom: 10 },
+  message: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 10 },
+  messageText: { flex: 1, fontSize: 14, lineHeight: 19, color: C.ink, fontWeight: '600' },
   actions: { flexDirection: 'row', gap: 10 },
 });

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Alert, Linking, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { Icon } from '../../components/Icon';
+import { AbeCircle } from '../../components/Abe';
 import { LevelCard } from '../../components/LevelCard';
 import { SignInButtons } from '../../components/SignInButtons';
 import { useTabBarSpace } from '../../components/TabBar';
@@ -44,9 +44,7 @@ export default function Profile() {
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: space + 10 }}>
         {app.signedIn && (
           <View style={styles.who}>
-            <View style={styles.avatar}>
-              <Icon name="user" size={28} color={C.blue} />
-            </View>
+            <AbeCircle size={56} />
             <View style={{ flex: 1 }}>
               <Text style={styles.name} numberOfLines={1}>
                 {app.name ?? 'Signed in'}
@@ -125,7 +123,6 @@ export default function Profile() {
 
 const styles = StyleSheet.create({
   who: { flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 16 },
-  avatar: { width: 56, height: 56, borderRadius: 28, backgroundColor: C.blueSoft, alignItems: 'center', justifyContent: 'center' },
   name: { fontFamily: F.bold, fontSize: 26, lineHeight: 31, color: C.ink },
   email: { fontSize: 15, color: C.muted },
   signIn: { padding: 18, marginBottom: 16 },

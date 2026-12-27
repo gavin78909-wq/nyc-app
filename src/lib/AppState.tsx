@@ -209,10 +209,10 @@ function useAppState() {
   }, [mine.checkIns]);
 
   /** Checks in if you're there. Returns what happened, to show on the bar's page. */
-  const checkIn = async (place: Place): Promise<string> => {
+  const checkIn = async (place: Place): Promise<{ ok: boolean; text: string }> => {
     try {
       const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') return 'Location permission is needed to check in.';
+      if (status !== 'granted') return { ok: false, text: 'Location permission is needed to check in.' };
       // Balanced can be off by a block, which is most of the check-in distance.
       // Indoors the finer reading can fail, so take the rougher one then.
       const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High }).catch(() =>
@@ -223,9 +223,9 @@ function useAppState() {
       if (meters > CHECK_IN_RADIUS_M && !__DEV__) {
         // With Precise Location off, the phone only says roughly which part of town you're in.
         if ((pos.coords.accuracy ?? 0) > 1000 && meters < (pos.coords.accuracy ?? 0) * 2) {
-          return 'Your phone only gave a rough location. Try again, or check that Precise Location is on for this app in Settings.';
+          return { ok: false, text: 'Your phone only gave a rough location. Try again, or check that Precise Location is on for this app in Settings.' };
         }
-        return `You're about ${awayWords(meters)} away. Check in when you're at the bar.`;
+        return { ok: false, text: `You're about ${awayWords(meters)} away. Check in when you're at the bar.` };
       }
       let hoods = neighborhoods;
       if (!hoods.length) {
@@ -234,7 +234,7 @@ function useAppState() {
         setNeighborhoodsFailed(false);
       }
       const hood = findNeighborhood(place, hoods);
-      if (!hood) return "Couldn't tell which neighborhood this is in.";
+      if (!hood) return { ok: false, text: "Couldn't tell which neighborhood this is in." };
       const time = new Date();
       let before: CheckIn[] = [];
       let again = false;
@@ -250,13 +250,13 @@ function useAppState() {
         again = before.some((c) => c.spotId === place.id && new Date(c.at).toDateString() === time.toDateString());
         return again ? undefined : { checkIns: [...before, visit] };
       });
-      if (again) return 'Already checked in here today.';
+      if (again) return { ok: false, text: 'Already checked in here today.' };
       const isNew = !before.some((c) => c.spotId === place.id);
       const level = levelFor([...before, visit].filter((c) => c.neighborhoodCode === hood.code));
       const points = isNew ? ` +${POINTS.newBar} points.` : '';
-      return `Checked in.${points} ${hood.name} is now ${LEVEL_LABEL[level]} on your map.`;
+      return { ok: true, text: `Checked in.${points} ${hood.name} is now ${LEVEL_LABEL[level]} on your map.` };
     } catch (e) {
-      return `Couldn't check in: ${e instanceof Error ? e.message : e}`;
+      return { ok: false, text: `Couldn't check in: ${e instanceof Error ? e.message : e}` };
     }
   };
 

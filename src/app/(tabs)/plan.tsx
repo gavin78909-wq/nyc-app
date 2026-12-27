@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
+import { AbeCircle } from '../../components/Abe';
 import { BarCard } from '../../components/BarCard';
 import { Button } from '../../components/Button';
 import { useTabBarSpace } from '../../components/TabBar';
@@ -55,8 +56,8 @@ function Night() {
   if (places.length === 0) {
     return (
       <Empty
-        icon="list"
-        title="Line up your night"
+        art={<AbeCircle size={190} />}
+        title="Put Abe to work tonight"
         lines={[
           ['plus', 'Tap + on a bar to add it'],
           ['clock', "We'll put them in happy hour order"],
@@ -149,8 +150,8 @@ function Saved() {
   if (rows.length === 0) {
     return (
       <Empty
-        icon="heart"
-        title="Keep your favorites"
+        art={<AbeCircle size={150} mood="happy" />}
+        title="Abe never forgets a bar"
         lines={[
           ['heart', "Tap the heart on a bar's page"],
           ['bell', 'Get a heads up before its deal starts'],

@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { DealItem, Place } from '../data/deals';
 import {
+  abesFor,
   activeDeal,
   nextStart,
   categoryOf,
@@ -338,4 +339,17 @@ test('durations never read "60 min" or "1 h 60 min"', () => {
   assert.equal(formatDuration(119.7), '2 h');
   assert.equal(formatDuration(90), '1 h 30 min');
   assert.equal(formatDuration(0.2), '1 min');
+});
+
+test('prices in $5 bills', () => {
+  const drink = (kind: DealItem['kind'], price?: number): DealItem => ({ label: 'x', kind, price });
+  assert.equal(abesFor(drink('beer', 5))?.title, 'One Abe');
+  assert.equal(abesFor(drink('beer', 4))?.title, 'One Abe, $1 back');
+  assert.equal(abesFor(drink('beer', 3.5))?.title, 'One Abe, $1.50 back');
+  assert.equal(abesFor(drink('cocktail', 8))?.title, 'Two Abes, $2 back');
+  assert.equal(abesFor(drink('cocktail', 10))?.text, 'Two $5 bills cover a cocktail before tip.');
+  // Not a cheap drink, or no price to go on.
+  assert.equal(abesFor(drink('beer', 7)), undefined);
+  assert.equal(abesFor(drink('beer')), undefined);
+  assert.equal(abesFor(food(5)), undefined);
 });

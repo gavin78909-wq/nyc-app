@@ -3,6 +3,7 @@
 import { memo, useRef } from 'react';
 import { FlatList, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import MapView, { Polygon, PROVIDER_GOOGLE, Region } from 'react-native-maps';
+import { AbeCircle } from './Abe';
 import { NYC_REGION, USE_GOOGLE_MAPS_ON_IOS } from '../config';
 import { useApp } from '../lib/AppState';
 import { LEVEL_FILL, LEVEL_LABEL, LEVEL_STROKE, Level, levelFor, toNextLevel } from '../lib/levels';
@@ -63,11 +64,14 @@ export function MyMap({ bottomSpace }: { bottomSpace: number }) {
           </>
         }
         ListEmptyComponent={
-          <Text style={styles.empty}>
-            {failed
+          <View style={styles.none}>
+            <AbeCircle size={64} mood={failed ? 'unsure' : 'wink'} />
+            <Text style={styles.empty}>
+              {failed
               ? "The neighborhood map didn't load. Check your connection and reopen the app."
               : 'Pick a bar, go there and tap Check in. Its neighborhood fills in on the map.'}
-          </Text>
+            </Text>
+          </View>
         }
         renderItem={({ item: { n, visits } }) => {
           const level = levelFor(visits);
@@ -141,7 +145,8 @@ const styles = StyleSheet.create({
   keyItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   keyText: { fontSize: 13, color: C.text },
   swatch: { width: 14, height: 14, borderRadius: 4, borderWidth: 1.5 },
-  empty: { fontSize: 15, lineHeight: 21, color: C.text, marginTop: 8 },
+  none: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 12 },
+  empty: { flex: 1, fontSize: 15, lineHeight: 21, color: C.text },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
