@@ -4,7 +4,8 @@
 //
 // How it works:
 //   1. Google Places API (the official one, not scraping Google Maps) lists
-//      bars and restaurants in each area, with exact location and website.
+//      bars and restaurants in each area, with address and website. The pin comes
+//      from the city's address list, not Google, whose terms limit saving it.
 //   2. We read each place's OWN website: the home page plus any "happy hour",
 //      "menu", "drinks" or "specials" page. We skip sites whose robots.txt
 //      says no.
@@ -29,6 +30,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { makeWeb, htmlToText } from './lib/web.mjs';
 import { makeExtractor, normalizeQuote as normalize } from './lib/claude.mjs';
+import { lookupAddresses } from './lib/city-addresses.mjs';
 
 const AREAS = {
   williamsburg: {
@@ -88,7 +90,7 @@ async function searchPlaces(query, area) {
         'Content-Type': 'application/json',
         'X-Goog-Api-Key': PLACES_KEY,
         'X-Goog-FieldMask':
-          'places.id,places.displayName,places.formattedAddress,places.location,places.websiteUri,places.businessStatus,places.primaryType,nextPageToken',
+          'places.id,places.displayName,places.formattedAddress,places.websiteUri,places.businessStatus,places.primaryType,nextPageToken',
       },
       body: JSON.stringify({
         textQuery: `${query} in ${area.label}`,
@@ -165,9 +167,12 @@ async function main() {
   }
 
   const places = [...seen.values()].slice(0, LIMIT);
+  // No match, no pin: "npm run locations" lists it once it's in data/deals.json.
+  const pins = await lookupAddresses(places.map((p) => p.formattedAddress));
   const results = [];
   let i = 0;
   for (const p of places) {
+    const pin = pins[i].point;
     i++;
     const name = p.displayName?.text ?? 'Unknown';
     const base = {
@@ -175,8 +180,8 @@ async function main() {
       name,
       area: p.area,
       address: p.formattedAddress,
-      latitude: p.location?.latitude,
-      longitude: p.location?.longitude,
+      latitude: pin?.latitude,
+      longitude: pin?.longitude,
       website: p.websiteUri,
     };
     if (!p.websiteUri) {
