@@ -1,11 +1,11 @@
 // A bar in a list: its own photo with the price on it, or just the price, then
 // when the deal runs and what's cheap.
 
-import { memo } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { memo, useRef } from 'react';
+import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { AREA_LABEL, Place } from '../data/deals';
 import { formatDuration, formatPrice, formatTime, isCheapDrink, itemScore, itemsOn, soldAt, tierFor } from '../lib/deals';
-import { usePhoto } from '../lib/photos';
+import { keepsPhotoRoom, usePhoto } from '../lib/photos';
 import type { BarRow, Travel } from '../lib/rows';
 import { C, F, floating, resting } from '../theme';
 import { BarPicture } from './BarPicture';
@@ -28,7 +28,11 @@ type Props = {
 
 export const BarCard = memo(function BarCard({ row, at, onPress, planned, onPlan, wantPhoto = true, priceMayBeOld, short }: Props) {
   const { place, best, startsAt, endsAt } = row;
-  const photo = usePhoto(place, wantPhoto);
+  const { photo, loading } = usePhoto(place, wantPhoto);
+  // The card's shape is settled before the photo comes, so the list never jumps.
+  const room = keepsPhotoRoom(place.id, !!photo || loading);
+  // A photo that arrives late fades in over the price. One that's already here just shows.
+  const shown = useRef(new Animated.Value(photo ? 1 : 0)).current;
   const isSuper = tierFor(best) === 'steal';
   const toneName = !endsAt ? 'off' : isSuper ? 'super' : 'on';
   const tone = TONE[toneName];
@@ -47,43 +51,55 @@ export const BarCard = memo(function BarCard({ row, at, onPress, planned, onPlan
         accessibilityRole="button"
         accessibilityLabel={`${place.name}, ${AREA_LABEL[place.area]}. ${formatPrice(best)} ${best.label}. ${timeWords(row, at)}`}
       >
-        {photo && (
+        {room && (
           <View style={[styles.top, short && { height: 140 }]}>
-            <Image source={photo.card} style={styles.photo} resizeMode="cover" />
-            {!!photo.credit && (
-              <Text style={styles.credit} numberOfLines={1}>
-                Photo: {photo.credit}
-              </Text>
+            <Text style={[styles.bigPrice, isSuper && !!endsAt && { color: C.orangeText }]} maxFontSizeMultiplier={1.1}>
+              {formatPrice(best) || 'Deal'}
+            </Text>
+            {photo && (
+              <Animated.View style={[StyleSheet.absoluteFill, { opacity: shown }]}>
+                <Animated.Image
+                  source={photo.card}
+                  style={styles.photo}
+                  resizeMode="cover"
+                  onLoad={() => Animated.timing(shown, { toValue: 1, duration: 220, useNativeDriver: true }).start()}
+                />
+                {!!photo.credit && (
+                  <Text style={styles.credit} numberOfLines={1}>
+                    Photo: {photo.credit}
+                  </Text>
+                )}
+                <View style={[styles.priceChip, { backgroundColor: tone.bg }]}>
+                  <Text style={[styles.priceChipText, { color: tone.fg }]}>{formatPrice(best)}</Text>
+                </View>
+              </Animated.View>
             )}
-            <View style={[styles.priceChip, { backgroundColor: tone.bg }]}>
-              <Text style={[styles.priceChipText, { color: tone.fg }]}>{formatPrice(best)}</Text>
-            </View>
           </View>
         )}
 
-        <View style={[styles.body, !photo && styles.bodyRow]}>
-          {!photo && <BarPicture id={place.id} price={formatPrice(best)} tone={toneName} size={76} />}
+        <View style={[styles.body, !room && styles.bodyRow]}>
+          {!room && <BarPicture id={place.id} price={formatPrice(best)} tone={toneName} size={76} />}
           <View style={{ flex: 1 }}>
-            <View style={[styles.line, !photo && { paddingRight: 46 }]}>
+            <View style={[styles.line, !room && { paddingRight: 46 }]}>
               <Text style={styles.name} numberOfLines={1}>
                 {place.name}
               </Text>
-              {!!photo && !!travel && <Text style={styles.travel}>{travel}</Text>}
+              {!!room && !!travel && <Text style={styles.travel}>{travel}</Text>}
             </View>
-            <Text style={[styles.area, !photo && { paddingRight: 46 }]} numberOfLines={1}>
-              {[AREA_LABEL[place.area], !photo && travel, priceMayBeOld && 'price may be old'].filter(Boolean).join(', ')}
+            <Text style={[styles.area, !room && { paddingRight: 46 }]} numberOfLines={1}>
+              {[AREA_LABEL[place.area], !room && travel, priceMayBeOld && 'price may be old'].filter(Boolean).join(', ')}
             </Text>
             <View style={styles.when}>
               {endsAt && <Text style={[styles.kind, { color: isSuper ? C.orangeText : C.link }]}>{isSuper ? 'Super deal' : 'On now'}</Text>}
               <Text style={[styles.time, endsSoon && { color: C.warnText }]}>{timeWords(row, at)}</Text>
             </View>
             {/* Without a photo, its price is already the picture. */}
-            {!photo && (
+            {!room && (
               <Text style={styles.lead} numberOfLines={2}>
                 {best.label}
               </Text>
             )}
-            {(photo ? [best, ...rest] : rest).map((i) => (
+            {(room ? [best, ...rest] : rest).map((i) => (
               <View key={i.label} style={styles.item}>
                 <Text style={styles.itemPrice}>{formatPrice(i)}</Text>
                 <Text style={styles.itemLabel} numberOfLines={1}>
@@ -101,7 +117,7 @@ export const BarCard = memo(function BarCard({ row, at, onPress, planned, onPlan
           onPress={() => onPlan(place.id)}
           size={38}
           color={C.white}
-          bg={planned ? C.blue : photo ? 'rgba(10,16,23,0.72)' : C.fill}
+          bg={planned ? C.blue : room ? 'rgba(10,16,23,0.72)' : C.fill}
           selected={planned}
         />
       </View>
@@ -130,7 +146,8 @@ export function startWords(start: Date, at: Date) {
 
 const styles = StyleSheet.create({
   card: { backgroundColor: C.card, borderRadius: 18, ...resting },
-  top: { height: 196, borderTopLeftRadius: 18, borderTopRightRadius: 18, overflow: 'hidden' },
+  top: { height: 196, borderTopLeftRadius: 18, borderTopRightRadius: 18, overflow: 'hidden', backgroundColor: C.fill, alignItems: 'center', justifyContent: 'center' },
+  bigPrice: { fontFamily: F.bold, fontSize: 84, lineHeight: 96, color: C.ink },
   photo: { width: '100%', height: '100%' },
   priceChip: { position: 'absolute', left: 12, top: 12, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 2 },
   priceChipText: { fontFamily: F.bold, fontSize: 26, lineHeight: 32 },

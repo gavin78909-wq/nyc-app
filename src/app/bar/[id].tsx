@@ -73,7 +73,7 @@ function BarPage({ place }: { place: Place }) {
   const row = rowFor(place, at, me);
   const travel = me && travelMinutes(me, place);
   const walk = !!travel && (travel.walk <= 15 || travel.walk <= travel.transit);
-  const photo = usePhoto(place);
+  const { photo, loading } = usePhoto(place);
   const saved = app.saved.includes(place.id);
   const planned = app.plan.ids.includes(place.id);
   const [message, setMessage] = useState<{ ok: boolean; text: string }>();
@@ -121,7 +121,8 @@ function BarPage({ place }: { place: Place }) {
   const abes = row && abesFor(row.best);
   const isSuper = !!row && tierFor(row.best) === 'steal';
   // The photos are square. Without one, the page starts with the bar's name.
-  const heroH = photo ? Math.min(width, Math.round(height * 0.5)) : top + 56;
+  const hasHero = !!photo || loading;
+  const heroH = hasHero ? Math.min(width, Math.round(height * 0.5)) : top + 56;
 
   return (
     <View style={{ flex: 1, backgroundColor: C.page }}>
@@ -142,7 +143,7 @@ function BarPage({ place }: { place: Place }) {
           )}
         </View>
 
-        <View style={[styles.sheet, !!photo && { marginTop: -46 }]}>
+        <View style={[styles.sheet, hasHero && { marginTop: -46 }]}>
           <Text style={styles.name} accessibilityRole="header">
             {place.name}
           </Text>
