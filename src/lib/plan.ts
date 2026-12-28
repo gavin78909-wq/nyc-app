@@ -249,6 +249,8 @@ export function buildNight(
     const longer = nights.flatMap(({ stops, score }) =>
       optionsAfter(stops.at(-1), plan, all, taste, EASY_HOP)
         .filter((o) => !stops.some((s) => s.place.id === o.place.id))
+        .map((o) => ({ ...o, score: o.score + walkBack(stops, o.place) / 3 }))
+        .sort((a, b) => a.score - b.score)
         .slice(0, 6)
         .map((o) => ({ stops: [...stops, o], score: score + o.score })),
     );
@@ -258,7 +260,13 @@ export function buildNight(
   return nights[0] ? shortestWay(plan, first, nights[0].stops.map((s) => s.place), taste) : [];
 }
 
-/** The same bars with the least walking, so the route doesn't double back, as long as every deal is still on. */
+/** Minutes you'd walk back past where you've been: how much closer it was to an earlier stop. */
+function walkBack(stops: PlanStop[], to: Place): number {
+  const now = hopBetween(stops[stops.length - 1].place, to).min;
+  return Math.max(0, ...stops.slice(0, -1).map((s) => now - hopBetween(s.place, to).min));
+}
+
+/** The same bars with the least walking, as long as every deal is still on. */
 function shortestWay(plan: Pick<NightPlan, 'night' | 'start'>, first: Place[], places: Place[], taste: Taste): string[] {
   const starts = new Set(first.map((p) => p.id));
   const walk = (stops: PlanStop[]) => stops.reduce((n, s) => n + (s.hop?.min ?? 0), 0);

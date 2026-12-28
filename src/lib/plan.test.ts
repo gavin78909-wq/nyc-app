@@ -149,3 +149,11 @@ test('offers a better order when this one has a long wait', () => {
   const long = bar('long', 1, [['16:00', '23:30']]);
   assert.deepEqual(betterOrder(plan(['late', 'long']), map(late, long)), ['long', 'late']);
 });
+
+test('goes on to the next bar over a cheaper one back the way you came', () => {
+  const first = bar('first', 0, [['16:00', '20:00']]);
+  const second = bar('second', 4, [['16:00', '23:00']], 2);
+  const back = bar('back', -6, [['16:00', '23:00']], 3);
+  const on = bar('on', 10, [['16:00', '23:00']], 4);
+  assert.deepEqual(buildNight(plan([], 19), [first], [first, second, back, on], 3, { drink: 'best' }), ['first', 'second', 'on']);
+});
