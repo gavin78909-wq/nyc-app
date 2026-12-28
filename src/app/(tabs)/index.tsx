@@ -1,14 +1,14 @@
 // Discover: the map of cheap drinks, and the same bars as a list.
 
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, Keyboard, Linking, Pressable, RefreshControl, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Keyboard, Linking, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import MapView, { Marker, Region } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 
-import { AbeCircle } from '../../components/Abe';
 import { AskAI } from '../../components/AskAI';
 import { BarCard } from '../../components/BarCard';
+import { BarList, ListItem } from '../../components/BarList';
 import { BarShelf } from '../../components/BarShelf';
 import { BottomSheet, Stop } from '../../components/BottomSheet';
 import { DISCOVER_PEEK, DISCOVER_TOP_H, DiscoverTop } from '../../components/DiscoverTop';
@@ -42,7 +42,7 @@ import {
   tierFor,
   travelMinutes,
 } from '../../lib/deals';
-import { formatUpdatedAgo, needsCheck } from '../../lib/feedCore';
+import { needsCheck } from '../../lib/feedCore';
 import type { LatLng } from '../../lib/geo';
 import { nearView, pricePins } from '../../lib/pinLayout';
 import { keptPhoto } from '../../lib/photos';
@@ -53,11 +53,6 @@ import { C, F, floating } from '../../theme';
 const LEGEND_H = 96;
 /** About how tall a bar's card is, for centering its pin above it. */
 const CARD_H = 210;
-
-/** Most of the card in view for a moment. */
-const SEEN = { itemVisiblePercentThreshold: 60, minimumViewTime: 350 };
-
-type ListItem = { kind: 'bar'; row: BarRow } | { kind: 'title'; text: string };
 
 const openBar = (p: Place) => router.push(`/bar/${p.id}`);
 
@@ -117,13 +112,6 @@ export default function Discover() {
   }, [on, later]);
 
   const onAt = useCallback((d: Date) => places.filter((p) => isOn(p, d, filters, query)).length, [places, filters, query]);
-
-  // Photo loads are limited, so a card gets its photo once you've stopped on it.
-  const [seen, setSeen] = useState<Set<string>>(new Set());
-  const onSeen = useCallback(({ viewableItems }: { viewableItems: { item: ListItem }[] }) => {
-    const ids = viewableItems.flatMap(({ item }) => (item.kind === 'bar' ? [item.row.place.id] : []));
-    setSeen((s) => (ids.every((id) => s.has(id)) ? s : new Set([...s, ...ids])));
-  }, []);
 
   /** How many bars match at that time: on then, and starting later. */
   const count = (d: Date, f: Filters) => {
@@ -325,49 +313,14 @@ export default function Discover() {
           peekContent={shelf.length > 0 && <BarShelf rows={shelf} at={at} onPress={openBar} />}
         >
           {(scroll) => (
-            <FlatList
-              data={list}
-              keyExtractor={(i) => (i.kind === 'title' ? i.text : i.row.place.id)}
-              renderItem={({ item }) =>
-                item.kind === 'title' ? (
-                  <Text style={styles.section}>{item.text}</Text>
-                ) : (
-                  <BarCard
-                    row={item.row}
-                    at={at}
-                    onPress={openBar}
-                    planned={app.plan.ids.includes(item.row.place.id)}
-                    onPlan={app.togglePlan}
-                    wantPhoto={seen.has(item.row.place.id)}
-                    priceMayBeOld={needsCheck(item.row.place, app.now)}
-                  />
-                )
-              }
-              contentContainerStyle={[styles.list, { paddingBottom: space + 8 }]}
-              onViewableItemsChanged={onSeen}
-              viewabilityConfig={SEEN}
-              extraData={seen}
-              initialNumToRender={4}
-              maxToRenderPerBatch={4}
-              windowSize={3}
-              keyboardShouldPersistTaps="handled"
-              keyboardDismissMode="on-drag"
+            <BarList
+              items={list}
+              at={at}
+              onPress={openBar}
+              space={space}
+              query={query}
               scrollEnabled={scroll.scrollEnabled}
-              onScrollEndDrag={(e) => !app.feed.canRefresh && scroll.onDragEnd(e.nativeEvent.contentOffset.y)}
-              refreshControl={
-                app.feed.canRefresh ? (
-                  <RefreshControl refreshing={app.feed.refreshing} onRefresh={app.feed.refresh} tintColor={C.muted} />
-                ) : undefined
-              }
-              ListEmptyComponent={
-                <View style={styles.none}>
-                  <AbeCircle size={72} mood="unsure" />
-                  <Text style={styles.empty}>
-                    {query ? `Nothing here matches "${query}". Try a bar, an area or a drink.` : 'Abe looked. No bars match these filters.'}
-                  </Text>
-                </View>
-              }
-              ListFooterComponent={<Text style={styles.updated}>Prices updated {formatUpdatedAgo(app.feed.updatedAt, app.now)}</Text>}
+              onDragEnd={scroll.onDragEnd}
             />
           )}
         </BottomSheet>
@@ -527,11 +480,6 @@ const styles = StyleSheet.create({
   legendDot: { width: 11, height: 11, borderRadius: 6, borderWidth: 1.5 },
   legendText: { fontSize: 13, lineHeight: 16, fontWeight: '500', color: C.ink },
   legendHide: { fontSize: 13, lineHeight: 16, color: C.muted },
-  list: { paddingHorizontal: 14, paddingTop: 4, gap: 14 },
-  section: { fontFamily: F.bold, fontSize: 24, lineHeight: 28, color: C.ink, marginTop: 10, marginLeft: 4 },
-  none: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 8 },
-  empty: { flex: 1, color: C.text, fontSize: 16, lineHeight: 22 },
-  updated: { fontSize: 13, color: C.muted, marginLeft: 4 },
   picked: { position: 'absolute', left: 14, right: 14, borderRadius: 18, ...floating },
   pickedClose: { alignSelf: 'flex-end', marginBottom: 10 },
 });
