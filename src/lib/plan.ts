@@ -3,7 +3,7 @@
 // so it can be tested in Node.
 
 import type { DealItem, Place } from '../data/deals';
-import { NO_FILTERS, activeDeal, bestMatch, dealsOnNight, itemEndsAt, itemScore } from './dealCore.ts';
+import { NO_FILTERS, activeDeal, bestMatch, dealsOnNight, itemEndsAt, itemScore, matchesMapFilter } from './dealCore.ts';
 import { type LatLng, distanceMeters, travelMinutes } from './geo.ts';
 import { dayOf, nightOf } from './nights.ts';
 import { TIMES, dayFor, minutesFor, timeOnDay } from './times.ts';
@@ -108,18 +108,18 @@ export function insertStop(plan: NightPlan, place: Place, byId: Map<string, Plac
   return best;
 }
 
-/** The same bars in a better order, if there's one that catches more deals. */
+/** The same bars in a better order, if there's one that catches more deals or saves a long wait. */
 export function betterOrder(plan: NightPlan, byId: Map<string, Place>): string[] | undefined {
   const places = plan.ids.flatMap((id) => byId.get(id) ?? []);
-  const missed = (stops: PlanStop[]) => stops.filter((s) => !s.best).length;
-  const now = missed(schedule(plan, places));
-  if (now === 0) return undefined;
+  const lost = (stops: PlanStop[]) => stops.reduce((n, s) => n + (s.best ? s.wait : 1000), 0);
+  const now = lost(schedule(plan, places));
+  if (now <= MAX_WAIT) return undefined;
   // The ones that end first go in first.
   const day = dayOf(plan.night);
   const end = (p: Place) => dealsOnNight(p, day).at(-1)?.endsAt.getTime() ?? Infinity;
   let ids: string[] = [];
   for (const p of [...places].sort((a, b) => end(a) - end(b))) ids = insertStop({ ...plan, ids }, p, byId);
-  return missed(schedule(plan, ids.map((id) => byId.get(id)!))) < now ? ids : undefined;
+  return lost(schedule(plan, ids.map((id) => byId.get(id)!))) < now - MAX_WAIT ? ids : undefined;
 }
 
 /** The night and start for a plan that begins with this bar: the time you picked, or when its deal is on. */
@@ -135,6 +135,27 @@ export function startFor(place: Place, at: Date, picked: boolean): { night: stri
   const last = Math.max(fromMidnight(deal.startsAt), fromMidnight(deal.endsAt) - STAY_MIN);
   const start = Math.min(Math.max(DEFAULT_START, fromMidnight(deal.startsAt)), last);
   return { night, start: Math.max(start, soonest) };
+}
+
+/**
+ * Plans saved before they had a start time: puts the bars in order and starts
+ * when that means the least waiting, as close to 6 PM as it can.
+ */
+export function withStart(plan: NightPlan, byId: Map<string, Place>): NightPlan {
+  if (plan.start !== undefined || !plan.ids.length) return plan;
+  const day = dayOf(plan.night);
+  const ends = (p: Place) => dealsOnNight(p, day)[0]?.endsAt.getTime() ?? Infinity;
+  const places = plan.ids.flatMap((id) => byId.get(id) ?? []).sort((a, b) => ends(a) - ends(b));
+  if (!places.length) return plan;
+  let best = plan;
+  let least = Infinity;
+  for (const start of TIMES) {
+    let p: NightPlan = { ...plan, start, ids: [] };
+    for (const place of places) p = { ...p, ids: insertStop(p, place, byId) };
+    const n = trouble(schedule(p, p.ids.map((id) => byId.get(id)!))) + Math.abs(start - DEFAULT_START) / 10;
+    if (n < least) [best, least] = [p, n];
+  }
+  return best;
 }
 
 /** What a new plan starts out with: 6 PM tonight, or now if it's later than that. */
@@ -177,7 +198,8 @@ function scoreOf(s: PlanStop, t: Taste): number {
 /** Less time than this and it's not worth going in. */
 const MIN_LEFT = 20;
 const MAX_WAIT = 30;
-const worthIt = (s: PlanStop) => !!s.best && s.wait <= MAX_WAIT && minutesBetween(s.arrive, s.until!) >= MIN_LEFT;
+const worthIt = (s: PlanStop, drink: PlanDrink) =>
+  !!s.best && (drink === 'best' || matchesMapFilter(s.best, drink)) && s.wait <= MAX_WAIT && minutesBetween(s.arrive, s.until!) >= MIN_LEFT;
 
 /** Bars with something cheap when you'd get there from `before` (or at the start), best first. */
 export function optionsAfter(
@@ -195,7 +217,7 @@ export function optionsAfter(
     const s = before
       ? nextStop(before, p, day, taste.drink, true)
       : stopAt(p, timeOnDay(day, plan.start ?? DEFAULT_START), undefined, day, taste.drink, true);
-    if (worthIt(s)) out.push({ ...s, score: scoreOf(s, taste) });
+    if (worthIt(s, taste.drink)) out.push({ ...s, score: scoreOf(s, taste) });
   }
   return out.sort((a, b) => a.score - b.score);
 }
@@ -227,14 +249,40 @@ export function buildNight(
     const longer = nights.flatMap(({ stops, score }) =>
       optionsAfter(stops.at(-1), plan, all, taste, EASY_HOP)
         .filter((o) => !stops.some((s) => s.place.id === o.place.id))
+        .map((o) => ({ ...o, score: o.score + walkBack(stops, o.place) / 3 }))
+        .sort((a, b) => a.score - b.score)
         .slice(0, 6)
         .map((o) => ({ stops: [...stops, o], score: score + o.score })),
     );
     if (!longer.length) break;
     nights = longer.sort((a, b) => a.score - b.score).slice(0, KEEP);
   }
-  return nights[0]?.stops.map((s) => s.place.id) ?? [];
+  return nights[0] ? shortestWay(plan, first, nights[0].stops.map((s) => s.place), taste) : [];
 }
+
+/** Minutes you'd walk back past where you've been: how much closer it was to an earlier stop. */
+function walkBack(stops: PlanStop[], to: Place): number {
+  const now = hopBetween(stops[stops.length - 1].place, to).min;
+  return Math.max(0, ...stops.slice(0, -1).map((s) => now - hopBetween(s.place, to).min));
+}
+
+/** The same bars with the least walking, as long as every deal is still on. */
+function shortestWay(plan: Pick<NightPlan, 'night' | 'start'>, first: Place[], places: Place[], taste: Taste): string[] {
+  const starts = new Set(first.map((p) => p.id));
+  const walk = (stops: PlanStop[]) => stops.reduce((n, s) => n + (s.hop?.min ?? 0), 0);
+  let best = places;
+  let least = walk(schedule({ ...plan, drink: taste.drink }, places));
+  for (const order of ordersOf(places)) {
+    if (!starts.has(order[0].id)) continue;
+    const stops = schedule({ ...plan, drink: taste.drink }, order);
+    if (stops.every((s) => worthIt(s, taste.drink)) && walk(stops) < least) [best, least] = [order, walk(stops)];
+  }
+  return best.map((p) => p.id);
+}
+
+/** Every order they can go in. Four bars have 24. */
+const ordersOf = (places: Place[]): Place[][] =>
+  places.length < 2 ? [places] : places.flatMap((p, i) => ordersOf(places.filter((_, j) => j !== i)).map((rest) => [p, ...rest]));
 
 export const nearTo = (from: LatLng, places: Place[]) => places.filter((p) => distanceMeters(from, p) <= NEAR_M);
 

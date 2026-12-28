@@ -29,7 +29,6 @@ import { C, F } from '../../theme';
 const openBar = (p: Place) => router.push(`/bar/${p.id}`);
 
 export default function Plan() {
-  const { plan, now } = useApp();
   const [tab, setTab] = useState<'plan' | 'saved'>('plan');
   const { space } = useTabBarSpace();
   return (
@@ -37,7 +36,7 @@ export default function Plan() {
       <PageHeader title="Plan">
         <Segments
           options={[
-            { key: 'plan', label: plan.ids.length ? nightName(plan.night, now) : 'Your night' },
+            { key: 'plan', label: 'Your night' },
             { key: 'saved', label: 'Saved' },
           ]}
           value={tab}
@@ -167,7 +166,7 @@ function Night() {
       {shown?.same && <Text style={styles.note}>That's the best Abe can do for then and there. Another time or neighborhood gives him more to work with.</Text>}
       {better && (
         <View style={styles.fix}>
-          <Text style={styles.fixText}>A different order catches more of these deals.</Text>
+          <Text style={styles.fixText}>A different order fits these deals better.</Text>
           <Pressable onPress={() => setPlan({ ...plan, ids: better })} hitSlop={12} accessibilityRole="button">
             <Text style={styles.link}>Fix the order</Text>
           </Pressable>
