@@ -72,7 +72,7 @@ export default function Profile() {
             icon="bell"
             label="Deal alerts"
             sub="30 minutes before a saved or planned bar's deal starts"
-            right={<Switch value={app.alerts} onValueChange={changeAlerts} trackColor={{ true: C.blue, false: undefined }} accessibilityLabel="Deal alerts" />}
+            right={<Switch value={app.alerts} onValueChange={changeAlerts} trackColor={{ true: C.link, false: undefined }} accessibilityLabel="Deal alerts" />}
           />
           <Row icon="locate" label="Location" sub="Only used while the app is open" onPress={() => Linking.openSettings()} last />
         </Card>

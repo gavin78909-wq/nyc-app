@@ -16,13 +16,13 @@ import { MAX_BEER, MAX_COCKTAIL } from '../lib/deals';
 import { PRIVACY_URL, TERMS_URL, open } from '../lib/links';
 import { C, F, floating, lifted } from '../theme';
 import { AbeCircle, Mood } from './Abe';
-import { Bill, Lathe } from './Bill';
 import { Button } from './Button';
-import { DISCOVER_TOP_H } from './DiscoverTop';
+import { DISCOVER_PEEK } from './DiscoverTop';
+import { Fade } from './Fade';
 import { PricePin } from './Pins';
-import { Pint } from './Pint';
 import { SignInButtons } from './SignInButtons';
 import { TABS, TAB_BAR_H, TAB_BAR_SIDE, useTabBarSpace } from './TabBar';
+import { TIME_SLIDER_H } from './TimeSlider';
 
 export function Onboarding() {
   const { stage, setStage, changeAlerts } = useApp();
@@ -42,7 +42,7 @@ export function Onboarding() {
     case 'done':
       return null;
     case 'loading':
-      return <View style={[StyleSheet.absoluteFill, { backgroundColor: C.blue }]} />;
+      return <View style={[StyleSheet.absoluteFill, { backgroundColor: C.page }]} />;
     case 'age':
       return <Age onYes={() => setStage('welcome')} />;
     case 'welcome':
@@ -84,9 +84,9 @@ export function Onboarding() {
 function Age({ onYes }: { onYes: () => void }) {
   const [under, setUnder] = useState(false);
   return (
-    <Page blue>
+    <Page>
       <View style={styles.middle}>
-        <Pint size={168} />
+        <Image source={require('../../assets/icon.png')} style={styles.bigIcon} />
         <Text style={styles.brand}>Five Dollar Pint</Text>
         <Text style={styles.tag}>
           Beer for ${MAX_BEER} or less and cocktails for ${MAX_COCKTAIL} or less, across New York.
@@ -117,46 +117,36 @@ function Age({ onYes }: { onYes: () => void }) {
 
 function Welcome({ onNext }: { onNext: () => void }) {
   const { accountsEnabled, signedIn, places } = useApp();
-  const { top } = useSafeAreaInsets();
-  const { width, height } = useWindowDimensions();
-  const [room, setRoom] = useState(0);
+  const { height } = useWindowDimensions();
   const askSignIn = accountsEnabled && !signedIn;
   return (
     <Page>
-      <View style={[styles.top, { marginTop: -(top + 12), paddingTop: top + 12 }]}>
-        <Lathe />
-        {/* The bill shrinks to the room left over: small phones, large text. */}
-        <View style={styles.room} onLayout={(e) => setRoom(e.nativeEvent.layout.height)}>
-          {room > 0 && (
-            <View style={{ marginTop: room * 0.14 }}>
-              <Bill width={Math.min(width - 12, room * 1.2)} />
-            </View>
-          )}
-        </View>
+      {/* The only pint and $5 bill in the app. The bill is made up (31 CFR 411 limits copies of real ones). */}
+      <View style={[styles.hero, { height: Math.round(height * (askSignIn ? 0.64 : 0.78)) }]}>
+        <Image
+          source={require('../../assets/night/hero.webp')}
+          style={styles.heroPicture}
+          resizeMode="cover"
+          accessibilityLabel="A cold pint of beer on a made-up five dollar bill, with the New York skyline at night"
+        />
+        <Fade height={Math.round(height * 0.24)} />
       </View>
-      <View style={styles.sheet}>
-        <Text style={styles.headline}>${MAX_BEER} still buys a beer{'\n'}in New York</Text>
-        {/* Small phones need its room for the sign-in buttons. */}
-        {!(askSignIn && height < 700) && (
-          <Receipt
-            rows={[
-              ['Beer', `$${MAX_BEER} or less`],
-              ['Cocktails', `$${MAX_COCKTAIL} or less`],
-              ['Bars on the map', String(places.length)],
-            ]}
-          />
-        )}
-      </View>
+      <View style={{ flex: 1 }} />
+      <Text style={styles.headline} accessibilityRole="header">
+        ${MAX_BEER} still buys a{'\n'}beer in New York
+      </Text>
+      <Text style={styles.lead}>
+        Beer for ${MAX_BEER} or less and cocktails for ${MAX_COCKTAIL} or less, at {places.length} bars.
+      </Text>
       {askSignIn ? (
         <>
-          <Text style={styles.why}>Sign in to keep your bars on any phone</Text>
           <SignInButtons onDone={onNext} />
           <Pressable onPress={onNext} style={styles.guest} accessibilityRole="button">
             <Text style={styles.guestText}>Continue as guest</Text>
           </Pressable>
         </>
       ) : (
-        <Button label="Get started" onPress={onNext} style={{ marginBottom: 20 }} />
+        <Button label="Get started" onPress={onNext} style={{ marginBottom: 18, minHeight: 56 }} />
       )}
       <Text style={styles.legal}>
         By continuing you agree to our{' '}
@@ -179,11 +169,9 @@ type AskProps = { scene: ReactNode; title: string; text: string; onContinue: () 
 
 function Ask({ scene, title, text, onContinue }: AskProps) {
   const [busy, setBusy] = useState(false);
-  const { top } = useSafeAreaInsets();
   return (
     <Page>
-      <View style={[styles.top, { marginTop: -(top + 12), paddingTop: top + 12 }]}>
-        <Lathe />
+      <View style={styles.top}>
         {scene}
       </View>
       <View style={styles.sheet}>
@@ -207,7 +195,7 @@ function MapScene() {
   const pins = [
     [46, 40, '$5', C.blue, C.white],
     [150, 22, '$4', C.blue, C.white],
-    [212, 92, '$3', C.orange, C.ink],
+    [212, 92, '$3', C.orange, C.onOrange],
     [66, 132, '$8', C.blue, C.white],
     [186, 168, '$5', C.blue, C.white],
   ] as const;
@@ -215,11 +203,11 @@ function MapScene() {
     <View style={[styles.card, styles.map, lifted]} accessible accessibilityRole="image" accessibilityLabel="An example map with drink prices around you">
       <View style={styles.mapClip}>
         <Svg width="100%" height="100%" viewBox="0 0 270 230" preserveAspectRatio="xMidYMid slice">
-          <Path fill="#EEF0E8" d="M0 0H270V230H0Z" />
-          <Path fill="#BFDDF0" d="M236 0H270V230H214Q240 150 226 90Q222 40 236 0Z" />
-          <Path fill="#CFE5C4" d="M88 78L142 92L130 140L76 126Z" />
-          <Path stroke={C.white} strokeWidth={5} d="M-10 20L230 82M-10 62L228 123M-10 104L230 166M-10 146L222 206M-10 188L160 232M34 -10L-26 230M88 -10L28 240M142 -10L80 240M196 -10L134 240M240 20L188 240" />
-          <Path stroke="#F6D79B" strokeWidth={9} d="M-10 -6L262 250" />
+          <Path fill="#17212C" d="M0 0H270V230H0Z" />
+          <Path fill="#06223A" d="M236 0H270V230H214Q240 150 226 90Q222 40 236 0Z" />
+          <Path fill="#12301F" d="M88 78L142 92L130 140L76 126Z" />
+          <Path stroke={C.raised} strokeWidth={5} d="M-10 20L230 82M-10 62L228 123M-10 104L230 166M-10 146L222 206M-10 188L160 232M34 -10L-26 230M88 -10L28 240M142 -10L80 240M196 -10L134 240M240 20L188 240" />
+          <Path stroke="#6B4E22" strokeWidth={9} d="M-10 -6L262 250" />
         </Svg>
       </View>
       {pins.map(([left, top, label, bg, fg]) => (
@@ -269,39 +257,14 @@ function AlertScene() {
   );
 }
 
-/** A bar tab: torn along the bottom, a little crooked, lying on the page. */
-function Receipt({ rows }: { rows: [string, string][] }) {
-  const [w, setW] = useState(0);
-  const teeth = Math.max(1, Math.round(w / 12));
-  const step = w / teeth;
-  return (
-    <View style={[styles.receipt, lifted]} onLayout={(e) => setW(e.nativeEvent.layout.width)}>
-      {rows.map(([name, value]) => (
-        <View key={name} style={styles.row}>
-          <Text style={styles.rowName}>{name}</Text>
-          <Text style={styles.dots} numberOfLines={1} ellipsizeMode="clip" accessible={false}>
-            {'.'.repeat(80)}
-          </Text>
-          <Text style={styles.rowValue}>{value}</Text>
-        </View>
-      ))}
-      {w > 0 && (
-        <Svg width={w} height={8} style={styles.torn}>
-          <Path fill={C.white} d={`M0 0H${w}${Array.from({ length: teeth }, (_, k) => `L${w - (k + 0.5) * step} 7L${w - (k + 1) * step} 0`).join('')}Z`} />
-        </Svg>
-      )}
-    </View>
-  );
-}
-
-function Page({ blue, children }: { blue?: boolean; children: ReactNode }) {
+function Page({ children }: { children: ReactNode }) {
   const { top, bottom } = useSafeAreaInsets();
   return (
     <View
       style={[
         StyleSheet.absoluteFill,
         styles.page,
-        { backgroundColor: blue ? C.blue : C.page, paddingTop: top + 12, paddingBottom: bottom + 16 },
+        { paddingTop: top + 12, paddingBottom: bottom + 16 },
       ]}
       accessibilityViewIsModal
     >
@@ -321,9 +284,9 @@ const STEPS = [
   },
   {
     route: '/',
-    tab: undefined, // the search and filters
+    tab: undefined, // the time slider
     title: 'Going later?',
-    text: 'Pick the day and time. Search for a bar or a drink, or filter down to beer or Super deals.',
+    text: 'Slide along the night and the map follows. Tap the time to pick another day.',
   },
   {
     route: '/plan',
@@ -352,7 +315,7 @@ function Tour({ onDone }: { onDone: () => void }) {
   const [n, setN] = useState(0);
   const step = STEPS[n];
   const insets = useSafeAreaInsets();
-  const { fromBottom } = useTabBarSpace();
+  const { fromBottom, space } = useTabBarSpace();
   const { width: W, height: H } = useWindowDimensions();
 
   useEffect(() => {
@@ -363,35 +326,26 @@ function Tour({ onDone }: { onDone: () => void }) {
   const tabW = (W - TAB_BAR_SIDE * 2 - 10) / TABS.length;
   const hole =
     step.tab === undefined
-      ? { x: 8, y: insets.top + 2, w: W - 16, h: DISCOVER_TOP_H + 12, r: 18 }
+      ? { x: 6, y: H - space - DISCOVER_PEEK + 10, w: W - 12, h: TIME_SLIDER_H + 14, r: 18 }
       : { x: TAB_BAR_SIDE + 5 + step.tab * tabW, y: H - fromBottom - TAB_BAR_H + 5, w: tabW, h: TAB_BAR_H - 10, r: 27 };
   const { x, y, w, h, r } = hole;
   const lit = `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}z`;
-  const below = step.tab === undefined;
   const last = n === STEPS.length - 1;
   const finish = () => {
     router.navigate('/');
     onDone();
   };
-  // On step 2 the search is at the top, so Skip moves out of its way.
-  const skipTop = below ? { bottom: fromBottom + 12 } : { top: insets.top + 8 };
 
   return (
     <View style={StyleSheet.absoluteFill} accessibilityViewIsModal>
       <Svg width={W} height={H} style={StyleSheet.absoluteFill}>
-        <Path d={`M0 0H${W}V${H}H0Z${lit}`} fill={C.ink} fillOpacity={0.62} fillRule="evenodd" />
+        <Path d={`M0 0H${W}V${H}H0Z${lit}`} fill="#000000" fillOpacity={0.7} fillRule="evenodd" />
       </Svg>
-      <Pressable style={[styles.skip, skipTop]} onPress={finish} hitSlop={8} accessibilityRole="button">
+      <Pressable style={[styles.skip, { top: insets.top + 8 }]} onPress={finish} hitSlop={8} accessibilityRole="button">
         <Text style={styles.skipText}>Skip tour</Text>
       </Pressable>
-      <View style={[styles.bubble, below ? { top: y + h + 14 } : { bottom: H - y + 14 }]}>
-        <View
-          style={[
-            styles.arrow,
-            { left: x + w / 2 - 14 - 9 },
-            below ? { top: -9, borderBottomWidth: 10, borderBottomColor: C.white } : { bottom: -9, borderTopWidth: 10, borderTopColor: C.white },
-          ]}
-        />
+      <View style={[styles.bubble, { bottom: H - y + 14 }]}>
+        <View style={[styles.arrow, { left: x + w / 2 - 14 - 9 }]} />
         <View style={styles.bubbleTop}>
           <AbeCircle size={64} mood={TOUR_MOODS[n]} />
           <Text style={[styles.bubbleTitle, { flex: 1 }]} accessibilityRole="header">
@@ -411,52 +365,48 @@ function Tour({ onDone }: { onDone: () => void }) {
 }
 
 const styles = StyleSheet.create({
-  page: { paddingHorizontal: 24 },
+  page: { paddingHorizontal: 24, backgroundColor: C.page },
+  hero: { position: 'absolute', top: 0, left: 0, right: 0, overflow: 'hidden' },
+  heroPicture: { width: '100%', height: '100%' },
+  bigIcon: { width: 120, height: 120, borderRadius: 27, marginBottom: 22 },
   middle: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  top: { flex: 1, minHeight: 0, marginHorizontal: -24, paddingHorizontal: 24, backgroundColor: C.blue, alignItems: 'center', justifyContent: 'center' },
-  room: { flex: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
+  top: { flex: 1, minHeight: 0, marginHorizontal: -24, paddingHorizontal: 24, alignItems: 'center', justifyContent: 'center' },
   sheet: { paddingTop: 22, paddingBottom: 26 },
-  card: { backgroundColor: C.white, borderRadius: 18 },
+  card: { backgroundColor: C.fill, borderRadius: 18 },
   map: { width: 282, height: 242, padding: 6, transform: [{ rotate: '-3deg' }] },
   mapClip: { flex: 1, borderRadius: 12, overflow: 'hidden' },
   pin: { position: 'absolute' },
-  walk: { position: 'absolute', left: 146, top: 124, backgroundColor: C.white, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
+  walk: { position: 'absolute', left: 146, top: 124, backgroundColor: C.card, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
   walkText: { fontSize: 12, fontWeight: '700', color: C.ink },
   you: { position: 'absolute', left: 122, top: 108, width: 20, height: 20, borderRadius: 10, backgroundColor: C.blue, borderWidth: 3, borderColor: C.white },
-  stamp: { position: 'absolute', right: -26, bottom: -22, borderRadius: 46, borderWidth: 4, borderColor: C.white, backgroundColor: C.white },
+  stamp: { position: 'absolute', right: -26, bottom: -22, borderRadius: 46, borderWidth: 4, borderColor: C.fill, backgroundColor: C.fill },
   alert: { flexDirection: 'row', gap: 12, padding: 14 },
   appIcon: { width: 42, height: 42, borderRadius: 10 },
   alertTop: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
   alertTitle: { flex: 1, fontSize: 16, fontWeight: '700', color: C.ink },
   alertAt: { fontSize: 13, color: C.muted },
   alertBody: { fontSize: 15, lineHeight: 20, color: C.text, marginTop: 2 },
-  receipt: { marginTop: 18, backgroundColor: C.white, paddingHorizontal: 18, paddingTop: 12, paddingBottom: 8, marginBottom: 6, transform: [{ rotate: '-0.8deg' }] },
-  torn: { position: 'absolute', left: 0, bottom: -7 },
-  row: { flexDirection: 'row', alignItems: 'baseline', paddingVertical: 4 },
-  rowName: { fontSize: 17, fontWeight: '600', color: C.ink },
-  dots: { flex: 1, marginHorizontal: 6, color: C.off, fontSize: 14, letterSpacing: 3 },
-  rowValue: { fontFamily: F.bold, fontSize: 23, lineHeight: 26, color: C.ink },
   brand: { fontFamily: F.bold, fontSize: 48, lineHeight: 52, color: C.white, marginTop: 8 },
   tag: { fontSize: 17, lineHeight: 24, color: C.white, textAlign: 'center', marginTop: 8, maxWidth: 290 },
   question: { fontSize: 20, fontWeight: '700', color: C.white, textAlign: 'center' },
   sorry: { fontSize: 16, lineHeight: 22, color: C.white, textAlign: 'center', marginTop: 8 },
-  yes: { marginTop: 16, backgroundColor: C.orange, borderRadius: 14, minHeight: 52, alignItems: 'center', justifyContent: 'center' },
-  yesText: { fontSize: 17, fontWeight: '700', color: C.ink },
+  yes: { marginTop: 16, backgroundColor: C.blue, borderRadius: 14, minHeight: 52, alignItems: 'center', justifyContent: 'center' },
+  yesText: { fontSize: 17, fontWeight: '700', color: C.white },
   no: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   noText: { fontSize: 17, fontWeight: '600', color: C.white },
   responsibly: { fontSize: 13, color: C.white, textAlign: 'center', marginTop: 12 },
-  headline: { fontFamily: F.bold, fontSize: 44, lineHeight: 47, color: C.blue },
-  why: { fontSize: 15, color: C.muted, textAlign: 'center', marginBottom: 14 },
+  headline: { fontFamily: F.bold, fontSize: 46, lineHeight: 48, color: C.ink },
+  lead: { fontSize: 17, lineHeight: 23, color: C.muted, marginTop: 8, marginBottom: 18 },
   guest: { minHeight: 50, alignItems: 'center', justifyContent: 'center', marginVertical: 4 },
   guestText: { fontSize: 16, fontWeight: '600', color: C.text },
   legal: { fontSize: 12, color: C.muted, textAlign: 'center' },
-  legalLink: { color: C.blue, fontWeight: '600' },
+  legalLink: { color: C.link, fontWeight: '600' },
   askTitle: { fontFamily: F.bold, fontSize: 38, lineHeight: 42, color: C.ink },
   askText: { fontSize: 17, lineHeight: 24, color: C.text, marginTop: 8 },
-  skip: { position: 'absolute', right: 16, backgroundColor: C.white, borderRadius: 18, height: 36, paddingHorizontal: 14, justifyContent: 'center' },
+  skip: { position: 'absolute', right: 16, backgroundColor: C.fill, borderRadius: 18, height: 36, paddingHorizontal: 14, justifyContent: 'center' },
   skipText: { fontSize: 15, fontWeight: '600', color: C.ink },
-  bubble: { position: 'absolute', left: 14, right: 14, backgroundColor: C.white, borderRadius: 20, padding: 20, ...lifted },
-  arrow: { position: 'absolute', width: 0, height: 0, borderLeftWidth: 9, borderRightWidth: 9, borderLeftColor: 'transparent', borderRightColor: 'transparent' },
+  bubble: { position: 'absolute', left: 14, right: 14, backgroundColor: C.fill, borderRadius: 20, padding: 20, ...lifted },
+  arrow: { position: 'absolute', width: 0, height: 0, borderLeftWidth: 9, borderRightWidth: 9, borderLeftColor: 'transparent', borderRightColor: 'transparent', bottom: -9, borderTopWidth: 10, borderTopColor: C.fill },
   bubbleTop: { flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 6 },
   bubbleTitle: { fontFamily: F.bold, fontSize: 27, lineHeight: 31, color: C.ink },
   bubbleText: { fontSize: 16, lineHeight: 22, color: C.text, marginTop: 4 },

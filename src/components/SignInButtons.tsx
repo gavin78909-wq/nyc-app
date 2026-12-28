@@ -7,7 +7,7 @@ import Svg, { Path } from 'react-native-svg';
 import { appleSignInAvailable, signInWithApple, signInWithGoogle } from '../lib/auth';
 import { C } from '../theme';
 
-export function SignInButtons({ onDone, onDark }: { onDone?: () => void; onDark?: boolean }) {
+export function SignInButtons({ onDone }: { onDone?: () => void }) {
   const [apple, setApple] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
@@ -36,26 +36,22 @@ export function SignInButtons({ onDone, onDark }: { onDone?: () => void; onDark?
       {apple && (
         <AppleAuthentication.AppleAuthenticationButton
           buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
-          buttonStyle={
-            onDark
-              ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE
-              : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK
-          }
+          buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE}
           cornerRadius={14}
           style={{ height: 52 }}
           onPress={() => run(signInWithApple)}
         />
       )}
       <Pressable
-        style={({ pressed }) => [styles.google, pressed && { backgroundColor: C.fill }]}
+        style={({ pressed }) => [styles.google, pressed && { opacity: 0.8 }]}
         onPress={() => run(signInWithGoogle)}
         accessibilityRole="button"
       >
         <GoogleG />
         <Text style={styles.googleText}>Continue with Google</Text>
       </Pressable>
-      {busy && <ActivityIndicator color={onDark ? C.white : C.blue} />}
-      {error && <Text style={[styles.error, onDark && { color: C.white }]}>{error}</Text>}
+      {busy && <ActivityIndicator color={C.white} />}
+      {error && <Text style={styles.error}>{error}</Text>}
     </View>
   );
 }
@@ -90,10 +86,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 14,
-    borderWidth: 1,
-    borderColor: C.line,
     backgroundColor: C.white,
   },
-  googleText: { fontSize: 19, fontWeight: '600', color: C.ink },
+  googleText: { fontSize: 19, fontWeight: '600', color: C.onOrange },
   error: { fontSize: 14, lineHeight: 19, color: C.red, textAlign: 'center' },
 });

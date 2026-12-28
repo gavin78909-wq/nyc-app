@@ -41,12 +41,25 @@ function matchesPlace(p: Place, q: string) {
   );
 }
 
-export function rowFor(place: Place, at: Date, me?: LatLng, filters: Filters = NO_FILTERS, query = ''): BarRow | undefined {
+/** The drink the search names, '' when it's about the bar or there's no search, undefined when nothing can match. */
+function drinkSearch(place: Place, query: string): string | undefined {
   const q = searchable(query);
   // Only symbols, or letters no bar here uses: nothing matches, not everything.
   if (!q && query.trim()) return undefined;
   // A search that isn't about the bar has to name one of its drinks.
-  const drink = q && !matchesPlace(place, q) ? q : '';
+  return q && !matchesPlace(place, q) ? q : '';
+}
+
+/** Is a drink that passes the filters on at `at`? Quicker than `rowFor`, for counting a whole night. */
+export function isOn(place: Place, at: Date, filters: Filters = NO_FILTERS, query = ''): boolean {
+  const drink = drinkSearch(place, query);
+  const on = drink !== undefined && activeDeal(place, at, 'best', true);
+  return !!on && !!bestMatch(on.items, filters, drink);
+}
+
+export function rowFor(place: Place, at: Date, me?: LatLng, filters: Filters = NO_FILTERS, query = ''): BarRow | undefined {
+  const drink = drinkSearch(place, query);
+  if (drink === undefined) return undefined;
   const t = me ? travelMinutes(me, place) : undefined;
   const travel = { transitMin: t?.transit, walkMin: t?.walk };
 

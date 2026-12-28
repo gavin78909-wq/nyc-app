@@ -86,6 +86,6 @@ const styles = StyleSheet.create({
   title: { fontFamily: F.bold, fontSize: 36, lineHeight: 42, color: C.ink, marginTop: 18 },
   text: { fontSize: 16, lineHeight: 22, color: C.text, marginTop: 4, marginBottom: 10 },
   label: { fontSize: 15, fontWeight: '600', color: C.ink, marginBottom: 6 },
-  input: { height: 50, borderRadius: 14, backgroundColor: C.white, borderWidth: 1, borderColor: C.line, paddingHorizontal: 14, fontSize: 16, color: C.ink },
+  input: { height: 50, borderRadius: 14, backgroundColor: C.card, borderWidth: 1, borderColor: C.line, paddingHorizontal: 14, fontSize: 16, color: C.ink },
   error: { fontSize: 14, color: C.red, marginTop: 12 },
 });

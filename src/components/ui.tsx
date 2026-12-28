@@ -37,7 +37,7 @@ export function Segments<T extends string>({ options, value, onChange }: Segment
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
           >
-            <Text style={[styles.segmentText, on && { color: C.blue }]}>{o.label}</Text>
+            <Text style={[styles.segmentText, on && { color: C.link }]}>{o.label}</Text>
           </Pressable>
         );
       })}
@@ -56,7 +56,7 @@ type RoundProps = {
   selected?: boolean;
 };
 
-export function RoundButton({ icon, name, onPress, size = 40, color = C.ink, fill, bg = C.white, selected }: RoundProps) {
+export function RoundButton({ icon, name, onPress, size = 40, color = C.ink, fill, bg = C.card, selected }: RoundProps) {
   return (
     <Pressable
       onPress={onPress}
@@ -99,7 +99,7 @@ export function Row({ icon, label, sub, right, onPress, color = C.ink, last }: R
       style={({ pressed }) => [styles.row, pressed && { backgroundColor: C.fill }]}
       accessibilityRole={onPress ? 'button' : undefined}
     >
-      <Icon name={icon} size={21} color={color === C.ink ? C.blue : color} />
+      <Icon name={icon} size={21} color={color === C.ink ? C.link : color} />
       <View style={[styles.rowBody, last && { borderBottomWidth: 0 }]}>
         <View style={{ flex: 1 }}>
           <Text style={[styles.rowLabel, { color }]}>{label}</Text>
@@ -131,7 +131,7 @@ export function Empty({
       <View style={{ gap: 14, marginVertical: 22 }}>
         {lines.map(([i, text]) => (
           <View key={text} style={styles.emptyLine}>
-            <Icon name={i} size={21} color={C.blue} />
+            <Icon name={i} size={21} color={C.link} />
             <Text style={styles.emptyText}>{text}</Text>
           </View>
         ))}
@@ -142,15 +142,15 @@ export function Empty({
 }
 
 const styles = StyleSheet.create({
-  header: { backgroundColor: C.white, paddingHorizontal: 18, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.line },
+  header: { backgroundColor: C.page, paddingHorizontal: 18, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.line },
   titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 50, paddingBottom: 6 },
   title: { fontFamily: F.bold, fontSize: 38, lineHeight: 44, color: C.ink },
   segments: { flexDirection: 'row' },
   segment: { flex: 1, alignItems: 'center', paddingVertical: 12, borderBottomWidth: 3, borderBottomColor: 'transparent' },
-  segmentOn: { borderBottomColor: C.blue },
+  segmentOn: { borderBottomColor: C.link },
   segmentText: { fontSize: 16, fontWeight: '600', color: C.muted },
   round: { alignItems: 'center', justifyContent: 'center', ...floating },
-  card: { backgroundColor: C.white, borderRadius: 18, overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth, borderColor: C.line, ...resting },
+  card: { backgroundColor: C.card, borderRadius: 18, overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth, borderColor: C.line, ...resting },
   section: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 26, marginBottom: 10 },
   sectionText: { fontFamily: F.bold, fontSize: 24, lineHeight: 28, color: C.ink },
   sectionRight: { fontSize: 13, color: C.muted },

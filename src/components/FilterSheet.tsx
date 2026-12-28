@@ -100,9 +100,9 @@ function Choice<T extends string>({ options, value, onChange }: ChoiceProps<T>) 
 }
 
 const styles = StyleSheet.create({
-  backdrop: { flex: 1, backgroundColor: 'rgba(20,32,43,0.4)' },
+  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)' },
   sheet: {
-    backgroundColor: C.white,
+    backgroundColor: C.card,
     borderTopLeftRadius: 22,
     borderTopRightRadius: 22,
     paddingHorizontal: 18,
@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
   },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   title: { fontFamily: F.bold, fontSize: 30, lineHeight: 36, color: C.ink },
-  reset: { fontSize: 16, fontWeight: '600', color: C.blue },
+  reset: { fontSize: 16, fontWeight: '600', color: C.link },
   label: { fontSize: 15, fontWeight: '700', color: C.ink, marginTop: 18, marginBottom: 8 },
   choices: { flexDirection: 'row', gap: 8 },
   choice: { flex: 1, height: 46, borderRadius: 12, backgroundColor: C.fill, alignItems: 'center', justifyContent: 'center' },

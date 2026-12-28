@@ -1,25 +1,28 @@
 // Discover: the map of cheap drinks, and the same bars as a list.
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, Keyboard, Linking, Platform, Pressable, RefreshControl, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import MapView, { Marker, PROVIDER_GOOGLE, Region } from 'react-native-maps';
+import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { FlatList, Keyboard, Linking, Pressable, RefreshControl, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import MapView, { Marker, Region } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import Svg, { Defs, LinearGradient, Rect, Stop as GradientStop } from 'react-native-svg';
 
 import { AbeCircle } from '../../components/Abe';
 import { AskAI } from '../../components/AskAI';
 import { BarCard } from '../../components/BarCard';
+import { BarShelf } from '../../components/BarShelf';
 import { BottomSheet, Stop } from '../../components/BottomSheet';
-import { DISCOVER_TOP_H, DiscoverTop } from '../../components/DiscoverTop';
+import { DISCOVER_PEEK, DISCOVER_TOP_H, DiscoverTop } from '../../components/DiscoverTop';
+import { Fade } from '../../components/Fade';
 import { FilterSheet } from '../../components/FilterSheet';
 import { Icon } from '../../components/Icon';
 import { BIG_PIN_UP, BOTTOM, CENTER, Dot, PIN_UP, PricePin } from '../../components/Pins';
 import { TONE } from '../../components/PriceTag';
 import { useTabBarSpace } from '../../components/TabBar';
 import { TimePicker } from '../../components/TimePicker';
+import { TimeSlider } from '../../components/TimeSlider';
+import { APPLE_MAPS, NIGHT_MAP } from '../../components/nightMap';
 import { RoundButton } from '../../components/ui';
-import { DEALS_REGION, USE_GOOGLE_MAPS_ON_IOS } from '../../config';
+import { DEALS_REGION } from '../../config';
 import { AREA_LABEL, Place } from '../../data/deals';
 import { useApp } from '../../lib/AppState';
 import { AskContextDeal, askDeals } from '../../lib/ask';
@@ -42,14 +45,14 @@ import {
 import { formatUpdatedAgo, needsCheck } from '../../lib/feedCore';
 import type { LatLng } from '../../lib/geo';
 import { nearView, pricePins } from '../../lib/pinLayout';
-import { BarRow, rowFor } from '../../lib/rows';
+import { keptPhoto } from '../../lib/photos';
+import { BarRow, isOn, rowFor } from '../../lib/rows';
 import { askEnabled } from '../../lib/supabase';
 import { C, F, floating } from '../../theme';
 
-const APPLE_MAPS = Platform.OS === 'ios' && !USE_GOOGLE_MAPS_ON_IOS;
 const LEGEND_H = 96;
 /** About how tall a bar's card is, for centering its pin above it. */
-const CARD_H = 270;
+const CARD_H = 210;
 
 /** Most of the card in view for a moment. */
 const SEEN = { itemVisiblePercentThreshold: 60, minimumViewTime: 350 };
@@ -69,7 +72,7 @@ export default function Discover() {
   const [query, setQuery] = useState('');
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const [sheet, setSheet] = useState<'time' | 'filters' | 'ask'>();
-  const [legend, setLegend] = useState(true);
+  const [legend, setLegend] = useState(false);
 
   // ── Your location: the map goes there once, and when you ask ──
   const goToMe = (p: LatLng) =>
@@ -105,6 +108,15 @@ export default function Discover() {
     const next = later.slice(0, 40).map(bar);
     return [...on.map(bar), ...(next.length ? [{ kind: 'title', text: 'Starting next' } as const] : []), ...next];
   }, [on, later]);
+
+  // The row under the slider: bars with a photo of their own first.
+  const shelf = useMemo(() => {
+    const rows = on.length > 0 ? on : later;
+    const has = rows.filter((r) => keptPhoto(r.place.id));
+    return [...has, ...rows.filter((r) => !keptPhoto(r.place.id))].slice(0, 12);
+  }, [on, later]);
+
+  const onAt = useCallback((d: Date) => places.filter((p) => isOn(p, d, filters, query)).length, [places, filters, query]);
 
   // Photo loads are limited, so a card gets its photo once you've stopped on it.
   const [seen, setSeen] = useState<Set<string>>(new Set());
@@ -172,7 +184,7 @@ export default function Discover() {
           {later.map(({ place: p }) =>
             p.id === pickedId || !nearView(p, region) ? null : (
               <Marker key={`later-${p.id}`} coordinate={p} anchor={CENTER} tracksViewChanges={false} zIndex={1} onPress={() => pickRef.current(p)}>
-                <Dot color={C.white} ring={C.off} size={9} />
+                <Dot color={C.off} ring={C.page} size={9} />
               </Marker>
             ),
           )}
@@ -195,7 +207,7 @@ export default function Discover() {
                 {isPriced ? (
                   <PricePin label={formatPrice(best)} bg={tone.bg} fg={tone.fg} />
                 ) : (
-                  <Dot color={tone.bg} ring={C.white} size={12} />
+                  <Dot color={isSuper ? C.orange : C.link} ring={C.page} size={11} glow />
                 )}
               </Marker>
             );
@@ -209,14 +221,6 @@ export default function Discover() {
   const topH = insets.top + 8 + DISCOVER_TOP_H;
   const [target, setTarget] = useState<{ key: string; stop: Stop }>({ key: '0', stop: 'peek' });
   const moveSheet = (to: Stop) => setTarget((t) => ({ key: String(Number(t.key) + 1), stop: to }));
-  const atWords = when ? `at ${formatTime(at)}` : 'now';
-  const title =
-    on.length > 0
-      ? `${on.length} ${on.length === 1 ? 'bar' : 'bars'} with a deal ${atWords}`
-      : query || filterCount(filters)
-        ? `No matches ${atWords}`
-        : `Nothing on ${atWords}`;
-
   const note = app.locationProblem && LOCATION_NOTE[app.locationProblem];
 
   return (
@@ -226,13 +230,9 @@ export default function Discover() {
         style={StyleSheet.absoluteFill}
         initialRegion={DEALS_REGION}
         onRegionChangeComplete={setRegion}
-        // Apple Maps' quieter colors, so the prices stand out.
-        mapType={APPLE_MAPS ? 'mutedStandard' : 'standard'}
-        provider={USE_GOOGLE_MAPS_ON_IOS ? PROVIDER_GOOGLE : undefined}
+        {...NIGHT_MAP}
         // Turning this on asks for your location, so not before onboarding has.
         showsUserLocation={app.stage === 'tour' || app.stage === 'done'}
-        showsPointsOfInterests={false}
-        toolbarEnabled={false}
         onPress={(e) => {
           if (e.nativeEvent.action !== 'marker-press') setPickedId(undefined);
         }}
@@ -247,27 +247,18 @@ export default function Discover() {
             tracksViewChanges={pinsLive}
             zIndex={1000}
           >
-            <PricePin label={pinLabel(picked.best)} bg={C.ink} fg={C.white} big />
+            <PricePin label={pinLabel(picked.best)} bg={C.white} fg={C.onOrange} big />
           </Marker>
         )}
       </MapView>
 
       {/* Quiets the pins behind the status bar and search field. */}
-      <Svg style={styles.fade} width={screenW} height={topH + 20} pointerEvents="none">
-        <Defs>
-          <LinearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-            <GradientStop offset="0.5" stopColor="#FFFFFF" stopOpacity="0.9" />
-            <GradientStop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
-          </LinearGradient>
-        </Defs>
-        <Rect width={screenW} height={topH + 20} fill="url(#fade)" />
-      </Svg>
+      <View style={[styles.fade, { height: topH + 40 }]} pointerEvents="none">
+        <Fade top height={topH + 40} strength={0.92} />
+      </View>
 
       <View style={[styles.top, { paddingTop: insets.top + 8 }]} pointerEvents="box-none">
         <DiscoverTop
-          when={when}
-          now={app.now}
-          onPressWhen={() => setSheet('time')}
           query={query}
           onQuery={setQuery}
           onFocus={() => {
@@ -288,7 +279,7 @@ export default function Discover() {
         {note && (
           <View style={styles.note}>
             <Text
-              style={[styles.noteText, note.settings && { color: C.blue }]}
+              style={[styles.noteText, note.settings && { color: C.link }]}
               onPress={note.settings ? () => Linking.openSettings() : undefined}
               accessibilityRole={note.settings ? 'button' : undefined}
             >
@@ -304,8 +295,8 @@ export default function Discover() {
       {/* Hidden, not removed, so the list keeps its place while you look at a bar. */}
       <View style={[StyleSheet.absoluteFill, !!picked && { display: 'none' }]} pointerEvents="box-none">
         <BottomSheet
-          peek={space + 84}
-          half={Math.round(screenH * 0.58)}
+          peek={space + DISCOVER_PEEK}
+          half={Math.max(Math.round(screenH * 0.62), space + DISCOVER_PEEK + 60)}
           topGap={topH + 10}
           goTo={target}
           floatingHeight={LEGEND_H}
@@ -313,18 +304,25 @@ export default function Discover() {
             <>
               <Legend open={legend} onToggle={() => setLegend(!legend)} />
               <View style={{ flex: 1 }} />
-              {askEnabled && <RoundButton icon="chat" name="Ask AI" size={48} color={C.blue} onPress={() => setSheet('ask')} />}
-              <RoundButton icon="locate" name="Go to my location" size={48} color={C.blue} onPress={async () => {
+              {askEnabled && <RoundButton icon="chat" name="Ask AI" size={48} color={C.link} onPress={() => setSheet('ask')} />}
+              <RoundButton icon="locate" name="Go to my location" size={48} color={C.link} onPress={async () => {
                 const p = await app.locate();
                 if (p) goToMe(p);
               }} />
             </>
           }
           header={
-            <Text style={styles.title} accessibilityRole="header" numberOfLines={1}>
-              {title}
-            </Text>
+            <TimeSlider
+              at={at}
+              when={when}
+              count={on.length}
+              countAt={onAt}
+              // The map can lag a step behind your finger, so sliding stays smooth.
+              onPick={(d) => startTransition(() => app.setWhen(d))}
+              onPressWhen={() => setSheet('time')}
+            />
           }
+          peekContent={shelf.length > 0 && <BarShelf rows={shelf} at={at} onPress={openBar} />}
         >
           {(scroll) => (
             <FlatList
@@ -388,6 +386,7 @@ export default function Discover() {
             planned={app.plan.ids.includes(picked.place.id)}
             onPlan={app.togglePlan}
             priceMayBeOld={needsCheck(picked.place, app.now)}
+            short
           />
         </View>
       )}
@@ -434,14 +433,14 @@ function Legend({ open, onToggle }: { open: boolean; onToggle: () => void }) {
       style={styles.legend}
       onPress={onToggle}
       accessibilityRole="button"
-      accessibilityLabel={open ? 'Orange, Super deal. Blue, on now. White, later. Hide the key' : 'Show what the pin colors mean'}
+      accessibilityLabel={open ? 'Orange, Super deal. Blue, on now. Grey, later. Hide the key' : 'Show what the pin colors mean'}
     >
       {open &&
         (
           [
             [C.orange, C.orange, 'Super deal'],
-            [C.blue, C.blue, 'On now'],
-            [C.white, C.off, 'Later'],
+            [C.link, C.link, 'On now'],
+            [C.off, C.off, 'Later'],
           ] as const
         ).map(([color, ring, label]) => (
           <View key={label} style={styles.legendRow}>
@@ -509,26 +508,25 @@ function Ask({ visible, onClose }: { visible: boolean; onClose: () => void }) {
 }
 
 const styles = StyleSheet.create({
-  fade: { position: 'absolute', top: 0, left: 0 },
+  fade: { position: 'absolute', top: 0, left: 0, right: 0 },
   top: { position: 'absolute', left: 0, right: 0, top: 0, paddingHorizontal: 14, gap: 8 },
   note: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
     alignSelf: 'flex-start',
-    backgroundColor: C.white,
+    backgroundColor: C.card,
     paddingHorizontal: 12,
     height: 36,
     borderRadius: 12,
     ...floating,
   },
   noteText: { color: C.text, fontSize: 14, fontWeight: '600' },
-  legend: { alignSelf: 'flex-end', backgroundColor: C.white, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 8, gap: 4, ...floating },
+  legend: { alignSelf: 'flex-end', backgroundColor: C.card, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 8, gap: 4, ...floating },
   legendRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   legendDot: { width: 11, height: 11, borderRadius: 6, borderWidth: 1.5 },
   legendText: { fontSize: 13, lineHeight: 16, fontWeight: '500', color: C.ink },
   legendHide: { fontSize: 13, lineHeight: 16, color: C.muted },
-  title: { fontFamily: F.bold, fontSize: 25, lineHeight: 30, color: C.ink, paddingHorizontal: 18, paddingBottom: 8 },
   list: { paddingHorizontal: 14, paddingTop: 4, gap: 14 },
   section: { fontFamily: F.bold, fontSize: 24, lineHeight: 28, color: C.ink, marginTop: 10, marginLeft: 4 },
   none: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 8 },

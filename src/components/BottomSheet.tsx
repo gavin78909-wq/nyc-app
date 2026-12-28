@@ -17,6 +17,8 @@ export type SheetScroll = {
 type Props = {
   header: ReactNode;
   children: (scroll: SheetScroll) => ReactNode;
+  /** Lies over the content while the sheet is down, and fades out as it's pulled up. */
+  peekContent?: ReactNode;
   /** Rides on top of the sheet (map buttons). */
   floating?: ReactNode;
   floatingHeight?: number;
@@ -31,7 +33,7 @@ type Props = {
   onStop?: (stop: Stop) => void;
 };
 
-export function BottomSheet({ header, children, floating, floatingHeight = 48, peek, half, topGap, goTo, onStop }: Props) {
+export function BottomSheet({ header, children, peekContent, floating, floatingHeight = 48, peek, half, topGap, goTo, onStop }: Props) {
   const { height: screenH } = useWindowDimensions();
   const fullH = screenH - topGap;
   const heights = useMemo(
@@ -134,6 +136,19 @@ export function BottomSheet({ header, children, floating, floatingHeight = 48, p
             scrollEnabled: isFull,
             onDragEnd: (offsetY) => offsetY < -50 && snap('half'),
           })}
+          {peekContent && (
+            <Animated.View
+              pointerEvents={stop === 'peek' ? 'auto' : 'none'}
+              accessibilityElementsHidden={stop !== 'peek'}
+              importantForAccessibility={stop === 'peek' ? 'auto' : 'no-hide-descendants'}
+              style={[
+                styles.peek,
+                { opacity: y.interpolate({ inputRange: [fullH - heights.peek - 60, fullH - heights.peek], outputRange: [0, 1], extrapolate: 'clamp' }) },
+              ]}
+            >
+              {peekContent}
+            </Animated.View>
+          )}
         </View>
       </Animated.View>
     </>
@@ -150,13 +165,14 @@ const styles = StyleSheet.create({
     backgroundColor: C.page,
     borderTopLeftRadius: 22,
     borderTopRightRadius: 22,
-    shadowColor: C.ink,
-    shadowOpacity: 0.14,
+    shadowColor: '#000000',
+    shadowOpacity: 0.5,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: -2 },
     elevation: 12,
   },
   handleArea: { alignItems: 'center', paddingTop: 8, paddingBottom: 8 },
-  handle: { width: 36, height: 5, borderRadius: 3, backgroundColor: '#CDD3D8' },
+  handle: { width: 36, height: 5, borderRadius: 3, backgroundColor: C.raised },
   body: { flex: 1 },
+  peek: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: C.page },
 });

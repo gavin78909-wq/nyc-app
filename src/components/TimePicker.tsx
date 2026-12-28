@@ -4,6 +4,7 @@
 import { ComponentRef, useRef, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { formatTime } from '../lib/deals';
+import { TIMES, minutesFor } from '../lib/times';
 import { C, F } from '../theme';
 import { Button } from './Button';
 
@@ -15,10 +16,6 @@ type Props = {
   /** How many bars have a deal on at that time. */
   countAt: (d: Date) => number;
 };
-
-// 11 AM to 2 AM, every 30 minutes. Minutes after midnight.
-const TIMES: number[] = [];
-for (let m = 11 * 60; m <= 26 * 60; m += 30) TIMES.push(m);
 
 export function TimePicker({ visible, value, onChange, onClose, countAt }: Props) {
   // Before 4 AM it's still last night, so the list starts there.
@@ -136,12 +133,6 @@ function roundedNow() {
   return Math.min(Math.max(m, TIMES[0]), TIMES[TIMES.length - 1]);
 }
 
-function minutesFor(d: Date) {
-  let m = d.getHours() * 60 + d.getMinutes();
-  if (m < 4 * 60) m += 24 * 60;
-  return m;
-}
-
 function dayIndexFor(d: Date, days: Date[]) {
   const night = new Date(d);
   if (d.getHours() < 4) night.setDate(night.getDate() - 1);
@@ -153,9 +144,9 @@ const TIME_W = 84;
 const TIME_STEP = TIME_W + 8;
 
 const styles = StyleSheet.create({
-  backdrop: { flex: 1, backgroundColor: 'rgba(20,32,43,0.4)' },
+  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)' },
   sheet: {
-    backgroundColor: C.white,
+    backgroundColor: C.card,
     borderTopLeftRadius: 22,
     borderTopRightRadius: 22,
     paddingHorizontal: 16,
@@ -164,7 +155,7 @@ const styles = StyleSheet.create({
   },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   title: { fontFamily: F.bold, fontSize: 28, color: C.ink },
-  now: { fontSize: 16, fontWeight: '600', color: C.blue },
+  now: { fontSize: 16, fontWeight: '600', color: C.link },
   days: { flexDirection: 'row', gap: 4, marginTop: 14 },
   day: { flex: 1, alignItems: 'center', borderRadius: 10, paddingVertical: 8 },
   dayName: { fontSize: 13, color: C.muted },

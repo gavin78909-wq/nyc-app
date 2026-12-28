@@ -42,8 +42,8 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
             accessibilityState={{ selected: on }}
             accessibilityLabel={t.label}
           >
-            <Icon name={t.icon} size={23} color={on ? C.blue : C.ink} weight={on ? 2.5 : 2} />
-            <Text style={[styles.label, on && { color: C.blue }]} maxFontSizeMultiplier={1.1}>
+            <Icon name={t.icon} size={23} color={on ? C.ink : C.muted} weight={on ? 2.5 : 2} />
+            <Text style={[styles.label, on && { color: C.ink }]} maxFontSizeMultiplier={1.1}>
               {t.label}
             </Text>
           </Pressable>
@@ -61,13 +61,13 @@ const styles = StyleSheet.create({
     height: TAB_BAR_H,
     flexDirection: 'row',
     padding: 5,
-    backgroundColor: C.white,
+    backgroundColor: C.fill,
     borderRadius: TAB_BAR_H / 2,
     ...floating,
-    shadowOpacity: 0.2,
+    shadowOpacity: 0.5,
     shadowRadius: 14,
   },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 2, borderRadius: 27 },
-  tabOn: { backgroundColor: C.blueSoft },
-  label: { fontSize: 11, fontWeight: '600', color: C.ink },
+  tabOn: { backgroundColor: C.raised },
+  label: { fontSize: 11, fontWeight: '600', color: C.muted },
 });
