@@ -2,7 +2,8 @@
 
 import { Linking, Platform, Share } from 'react-native';
 import { AREA_LABEL, Place } from '../data/deals';
-import { NightDeal, TravelMode, describeWindows, formatPrice, formatTime } from './deals';
+import { TravelMode, describeWindows, formatPrice, formatTime } from './deals';
+import type { PlanStop } from './plan';
 
 const APP_STORE = 'https://apps.apple.com/app/id6850012335';
 
@@ -43,14 +44,16 @@ export function shareBar(p: Place, lines: string[]) {
   );
 }
 
-export function sharePlan(night: string, stops: NightDeal[], others: Place[]) {
-  const lines = stops.map(
-    (s) =>
-      `${formatTime(s.startsAt)} to ${formatTime(s.endsAt)}: ${s.place.name}, ${s.place.address} (${formatPrice(s.best)} ${s.best.label})`,
+export function sharePlan(night: string, stops: PlanStop[]) {
+  const lines = stops.map((s) =>
+    [
+      `${formatTime(s.arrive)}: ${s.place.name}, ${s.place.address}`,
+      s.best && s.until && ` (${formatPrice(s.best)} ${s.best.label}, until ${formatTime(s.until)})`,
+    ]
+      .filter(Boolean)
+      .join(''),
   );
-  return share(
-    [`${night}:`, ...lines, ...others.map((p) => `${p.name}, ${p.address}`), '', `From Five Dollar Pint: ${APP_STORE}`].join('\n'),
-  );
+  return share([`${night}:`, ...lines, '', `From Five Dollar Pint: ${APP_STORE}`].join('\n'));
 }
 
 /** "Oct 28", or "Oct 28, 2025" when it's another year. */
