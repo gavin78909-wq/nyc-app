@@ -1,8 +1,8 @@
 """Draws the $5 bill on the welcome page, as PNGs in assets/.
 
-bill.png is the note. bill-abe.png is Abe, engraved like the note, with his
-pint hat standing out past the top edge. The app moves the two apart a little,
-so he lifts off the paper.
+bill.png is the note, with Abe and his pint hat printed inside its oval. Keep the
+pint inside: Gavin didn't like it standing out past the edge (Dec 28 2026).
+lathe.png is the pattern behind it.
 
 The note is made up: our own layout, names and seal, and it says it isn't real
 money. Keep it that way. US law limits color copies of real bills (31 CFR 411).
@@ -14,9 +14,8 @@ import base64, math, os, random, subprocess, sys, tempfile
 import portrait as p
 
 W, H = 1800, 780          # the note
-UP = 330                  # room above it for the hat, in both PNGs' units
 INK, GREEN, PAPER, PALE = '#17291F', '#2C6A4C', '#EDF1DF', '#C9D9BF'
-CX, CY, RX, RY = 900, 400, 232, 292   # the portrait oval
+CX, CY, RX, RY = 900, 388, 228, 298   # the portrait oval
 HERE = os.path.dirname(os.path.abspath(__file__))
 random.seed(5)
 
@@ -182,8 +181,7 @@ DEFS = f'''<defs>
 <linearGradient id="beer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A26"/><stop offset="1" stop-color="#F27400"/></linearGradient>
 <pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3H6" stroke="{PAPER}" stroke-width="1" opacity=".55"/></pattern>
 <pattern id="shade" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><path d="M0 2H9" stroke="{INK}" stroke-width="2.8"/><path d="M2 0V9" stroke="{INK}" stroke-width="1" opacity=".6"/></pattern>
-<clipPath id="oval"><ellipse cx="{CX}" cy="{CY}" rx="{RX - 3}" ry="{RY - 3}"/></clipPath>
-<clipPath id="stand"><path d="M0 -{UP}H{W}V{CY}H{CX + RX - 3}A{RX - 3} {RY - 3} 0 0 1 {CX - RX + 3} {CY}H0Z"/></clipPath></defs>'''
+<clipPath id="oval"><ellipse cx="{CX}" cy="{CY}" rx="{RX - 3}" ry="{RY - 3}"/></clipPath></defs>'''
 
 
 def svg(body, top, height):
@@ -196,15 +194,11 @@ if __name__ == '__main__':
                             + base64.b64encode(open(f'{mods}/{f}-latin-{w}-normal.woff2', 'rb').read()).decode() + ')}')
     css = face('Playfair', 'playfair-display-sc/files/playfair-display-sc', 700) + face('Playfair', 'playfair-display-sc/files/playfair-display-sc', 900) \
         + face('Pinyon', 'pinyon-script/files/pinyon-script', 400)
-    k = .7
-    stand = f'<g clip-path="url(#stand)"><g transform="translate({CX - 480 * k:.1f} {-58}) scale({k})">{abe()}</g></g>'
-    # His shadow, for the paper under him.
-    cast = f'<filter id="cast" x="-20%" y="-20%" width="140%" height="140%"><feColorMatrix values="0 0 0 0 .04  0 0 0 0 .1  0 0 0 0 .07  0 0 0 .75 0"/><feGaussianBlur stdDeviation="13"/></filter>'
-    shadow = f'<clipPath id="note"><rect width="{W}" height="{H}" rx="10"/></clipPath>{cast}<g clip-path="url(#note)"><g filter="url(#cast)">{stand}</g></g>'
+    k = .525
+    inside = f'<g clip-path="url(#oval)"><g transform="translate({CX - 494 * k:.1f} 150) scale({k})">{abe()}</g></g>'
     # Lathe work for the blue behind the note.
     back = rosette(W / 2, 500, 420, 150, 16, 14, '#FFFFFF', 2.4, 1.5, .9) + rosette(W / 2, 500, 760, 90, 30, 10, '#FFFFFF', 2.2, 1.3, .8)
-    jobs = [('bill', svg(note(), 0, H), H), ('bill-abe', svg(stand, -UP, H + UP), H + UP),
-            ('bill-shadow', svg(shadow, -UP, H + UP), H + UP), ('lathe', svg(back, -100, 1200), 1200)]
+    jobs = [('bill', svg(note() + inside, 0, H), H), ('lathe', svg(back, -100, 1200), 1200)]
     with tempfile.TemporaryDirectory() as tmp:
         for name, s, h in jobs:
             open(f'{tmp}/{name}.html', 'w').write(f'<style>{css}body{{margin:0;background:transparent}}svg{{display:block}}</style>{s}')
@@ -217,6 +211,6 @@ if __name__ == '__main__':
     for name, _, _ in jobs:
         f = f'{HERE}/../../assets/{name}.png'
         img = Image.open(f)
-        if name in ('bill-shadow', 'lathe'):
+        if name == 'lathe':
             img = img.resize((img.width // 2, img.height // 2), Image.LANCZOS)
         img.quantize(256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(f, optimize=True)

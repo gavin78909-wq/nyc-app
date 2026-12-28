@@ -1,5 +1,5 @@
-// The $5 bill on the welcome page: a fan of notes, with Abe's pint hat standing
-// up off the front one. It tilts slowly, like money held up to the light.
+// The $5 bill on the welcome page: a fan of notes. The front one tilts slowly,
+// like money held up to the light.
 //
 // The pictures come from store/abe/bill.py. The note is made up and says it
 // isn't real money. Keep it that way (31 CFR 411 limits copies of real bills).
@@ -10,13 +10,10 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { C, lifted } from '../theme';
 
 const NOTE = require('../../assets/bill.png');
-const ABE = require('../../assets/bill-abe.png');
-const SHADOW = require('../../assets/bill-shadow.png');
 const LATHE = require('../../assets/lathe.png');
 
-/** The note's height, and the room above it for the hat, as shares of its width. */
+/** The note's height, as a share of its width. */
 const TALL = 780 / 1800;
-const HAT = 330 / 1800;
 
 export function Bill({ width }: { width: number }) {
   const height = width * TALL;
@@ -58,7 +55,6 @@ export function Bill({ width }: { width: number }) {
   const turn = (value: Animated.Value, from: number, to: number) =>
     value.interpolate({ inputRange: range(value), outputRange: [`${from}deg`, `${to}deg`] });
   const note = { width, height, borderRadius: width * 0.006 };
-  const layer = { position: 'absolute' as const, left: 0, top: -width * HAT, width, height: height + width * HAT };
 
   return (
     <View style={{ width, height }} accessible accessibilityRole="image" accessibilityLabel="A made-up five dollar bill with Abe Lincoln wearing a pint of beer as his hat">
@@ -111,9 +107,6 @@ export function Bill({ width }: { width: number }) {
             </Svg>
           </Animated.View>
         </View>
-        {/* His shadow slides one way and he slides the other, so he stands off the paper. */}
-        <Animated.Image source={SHADOW} style={[layer, { transform: [{ translateX: by(tilt, 12, 0) }, { translateY: 6 }] }]} />
-        <Animated.Image source={ABE} style={[layer, { transform: [{ translateX: by(tilt, -6, 6) }] }]} />
       </Animated.View>
     </View>
   );
