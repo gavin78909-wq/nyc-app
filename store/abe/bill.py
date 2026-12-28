@@ -84,7 +84,7 @@ def seal(cx, cy, r, color):
     return (f'<path fill="{color}" d="{path(teeth, True)}"/><circle cx="{cx}" cy="{cy}" r="{r - 10}" fill="none" stroke="{PAPER}" stroke-width="2.5"/>'
             f'<circle cx="{cx}" cy="{cy}" r="{r - 36}" fill="{PAPER}"/>'
             f'<path id="s{cx}" fill="none" d="M{cx - r + 29} {cy} a{r - 29} {r - 29} 0 1 1 {2 * r - 58} 0 a{r - 29} {r - 29} 0 1 1 {58 - 2 * r} 0"/>'
-            f'<text font-family="Playfair" font-weight="700" font-size="17.5" fill="{PAPER}" letter-spacing="6.2"><textPath href="#s{cx}">FIVE DOLLAR PINT * NEW YORK CITY *</textPath></text>'
+            f'<text font-family="Playfair" font-weight="700" font-size="17.5" fill="{PAPER}"><textPath href="#s{cx}" textLength="{6.283 * (r - 29) - 6:.0f}">FIVE DOLLAR PINT * NEW YORK CITY *</textPath></text>'
             + skyline_pint(cx, cy + 12, .30, color, color, color))
 
 
