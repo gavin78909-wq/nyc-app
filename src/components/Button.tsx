@@ -44,8 +44,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  primary: { backgroundColor: C.blue },
-  primaryDown: { backgroundColor: C.blueDark },
+  // A darker lower edge, which closes when you press it.
+  primary: { backgroundColor: C.blue, borderBottomWidth: 3, borderBottomColor: C.blueDark },
+  primaryDown: { backgroundColor: C.blueDark, borderBottomColor: C.blueDark },
   secondary: { backgroundColor: C.blueSoft },
   secondaryDown: { backgroundColor: '#D3E4F2' },
   text: { fontSize: 16, fontWeight: '600' },

@@ -23,7 +23,7 @@ T = '''// Abe in side profile, like the penny. An original drawing, same as the 
 
 import { StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { C } from '../theme';
+import { C, lifted } from '../theme';
 
 type Shape = [fill: string, d: string];
 
@@ -92,7 +92,7 @@ export function AbeCircle({ size, mood }: { size: number; mood?: Mood }) {
   const big = size > 100;
   // Small, the hat and coat are cropped so his face stays readable.
   const view = big ? '-30 -20 1000 1000' : '105 205 730 730';
-  return (
+  const circle = (
     <View style={[styles.circle, { width: size, height: size, borderRadius: size / 2 }]}>
       <Svg width={size} height={size} viewBox={view}>
         {draw(NECK)}
@@ -104,10 +104,12 @@ export function AbeCircle({ size, mood }: { size: number; mood?: Mood }) {
       </Svg>
     </View>
   );
+  return big ? <View style={[styles.rim, lifted]}>{circle}</View> : circle;
 }
 
 const styles = StyleSheet.create({
   circle: { backgroundColor: C.blue, overflow: 'hidden' },
+  rim: { padding: 5, borderRadius: 999, backgroundColor: C.white },
 });
 '''
 for k, v in dict(SHADE=p.SHADE, NECK=shapes(bust['neck']), CUT=shapes(cut['neck']), HEAD=shapes(bust['head']),

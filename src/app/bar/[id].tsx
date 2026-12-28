@@ -42,7 +42,7 @@ import { distanceMeters } from '../../lib/geo';
 import { directions, open, ride, shareBar, shortDate } from '../../lib/links';
 import { usePhoto } from '../../lib/photos';
 import { rowFor } from '../../lib/rows';
-import { C, F } from '../../theme';
+import { C, F, resting } from '../../theme';
 
 export default function BarScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -487,6 +487,7 @@ function Mode({ name, min, onPress }: { name: string; min: number; onPress: () =
 
 const styles = StyleSheet.create({
   abes: {
+    ...resting,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
@@ -526,7 +527,7 @@ const styles = StyleSheet.create({
   name: { fontFamily: F.bold, fontSize: 36, lineHeight: 40, color: C.ink },
   meta: { fontSize: 16, lineHeight: 21, color: C.muted, marginTop: 3 },
   status: { fontSize: 16, fontWeight: '700', marginTop: 5 },
-  week: { flexDirection: 'row', backgroundColor: C.white, borderRadius: 16, padding: 4, borderWidth: StyleSheet.hairlineWidth, borderColor: C.line },
+  week: { flexDirection: 'row', backgroundColor: C.white, borderRadius: 16, padding: 4, borderWidth: StyleSheet.hairlineWidth, borderColor: C.line, ...resting },
   day: { flex: 1, height: 52, borderRadius: 12, alignItems: 'center', justifyContent: 'center', gap: 4 },
   dayPicked: { backgroundColor: C.blue },
   dayText: { fontSize: 14, fontWeight: '600', color: C.ink },
