@@ -28,7 +28,7 @@ import { LatLng, distanceMeters } from './geo';
 import { LEVEL_LABEL, Level, levelFor } from './levels';
 import { Neighborhood, findNeighborhood, loadNeighborhoods } from './neighborhoods';
 import { dayOf, nightName, nightOf } from './nights';
-import { NightPlan, insertStop, schedule, startFor } from './plan';
+import { NightPlan, insertStop, schedule, startFor, withStart } from './plan';
 import { Activity, POINTS, pointsFor } from './points';
 import { remindersFor } from './reminders';
 import { accountsEnabled, supabase } from './supabase';
@@ -158,8 +158,8 @@ function useAppState() {
   const tonight = nightOf(now);
   // Last night's plan is over.
   const plan = useMemo(
-    (): NightPlan => (mine.plan.night >= tonight ? mine.plan : { night: tonight, ids: [] }),
-    [mine.plan, tonight],
+    (): NightPlan => (mine.plan.night >= tonight ? withStart(mine.plan, byId) : { night: tonight, ids: [] }),
+    [mine.plan, tonight, byId],
   );
 
   // Stable functions, so the cards that get them don't redraw every time.

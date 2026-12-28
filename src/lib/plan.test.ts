@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { DealWindow, Place } from '../data/deals.ts';
-import { type NightPlan, betterOrder, buildNight, defaultTime, insertStop, optionsAfter, schedule, startFor } from './plan.ts';
+import { type NightPlan, betterOrder, buildNight, defaultTime, insertStop, optionsAfter, schedule, startFor, withStart } from './plan.ts';
 import { readState } from './userState.ts';
 
 const EVERY = [0, 1, 2, 3, 4, 5, 6];
@@ -122,4 +122,30 @@ test('the time and drink are kept with the plan', () => {
   const kept = { night: '2026-12-29', ids: ['a'], start: 1140, drink: 'beer' };
   assert.deepEqual(readState({ plan: kept }).plan, kept);
   assert.deepEqual(readState({ plan: { night: '2026-12-29', ids: ['a'] } }).plan, { night: '2026-12-29', ids: ['a'] });
+});
+
+test('the route does not double back', () => {
+  // Cheapest in the middle, so picking by price alone would start there.
+  const all = [bar('middle', 5, [['16:00', '23:00']], 2), bar('south', 0, [['16:00', '23:00']]), bar('north', 10, [['16:00', '23:00']])];
+  const ids = buildNight(plan([]), all, all, 3, { drink: 'best' });
+  assert.equal(ids[1], 'middle');
+  // Unless the walk would cost you a deal.
+  const early = [bar('middle', 5, [['16:00', '19:00']], 2), all[1], all[2]];
+  assert.equal(buildNight(plan([]), early, early, 3, { drink: 'best' })[0], 'middle');
+});
+
+test('a plan saved without a time gets one that means the least waiting', () => {
+  const late = bar('late', 0, [['21:00', '23:30']]);
+  const early = bar('early', 3, [['16:00', '20:00']]);
+  const old = withStart({ night: '2026-12-29', ids: ['late', 'early'] }, map(late, early));
+  assert.deepEqual(old.ids, ['early', 'late']);
+  assert.ok(schedule(old, [early, late]).every((s) => s.best && s.wait <= 30));
+  const kept = plan(['late', 'early']);
+  assert.equal(withStart(kept, map(late, early)), kept);
+});
+
+test('offers a better order when this one has a long wait', () => {
+  const late = bar('late', 0, [['21:00', '23:30']]);
+  const long = bar('long', 1, [['16:00', '23:30']]);
+  assert.deepEqual(betterOrder(plan(['late', 'long']), map(late, long)), ['long', 'late']);
 });
