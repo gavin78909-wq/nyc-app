@@ -2,11 +2,12 @@
 // copy in your account. No React Native imports, so it can be tested in Node.
 
 import type { CheckIn } from './checkins';
+import type { NightPlan } from './plan';
 
 export type UserState = {
   /** Bars you saved, newest first. */
   saved: string[];
-  plan: { night: string; ids: string[] };
+  plan: NightPlan;
   checkIns: CheckIn[];
   /** Bars you've suggested. */
   suggested: number;
@@ -27,7 +28,12 @@ export function readState(raw: unknown): UserState {
   const ids = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
   return {
     saved: ids(r.saved),
-    plan: { night: typeof r.plan?.night === 'string' ? r.plan.night : '', ids: ids(r.plan?.ids) },
+    plan: {
+      night: typeof r.plan?.night === 'string' ? r.plan.night : '',
+      ids: ids(r.plan?.ids),
+      ...(typeof r.plan?.start === 'number' && { start: r.plan.start }),
+      ...((r.plan?.drink === 'beer' || r.plan?.drink === 'cocktails') && { drink: r.plan.drink }),
+    },
     checkIns: Array.isArray(r.checkIns) ? r.checkIns.filter((c) => c && typeof c.spotId === 'string') : [],
     suggested: typeof r.suggested === 'number' ? r.suggested : 0,
     updatedAt: typeof r.updatedAt === 'string' ? r.updatedAt : EMPTY.updatedAt,

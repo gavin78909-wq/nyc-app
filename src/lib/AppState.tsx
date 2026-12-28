@@ -28,6 +28,7 @@ import { LatLng, distanceMeters } from './geo';
 import { LEVEL_LABEL, Level, levelFor } from './levels';
 import { Neighborhood, findNeighborhood, loadNeighborhoods } from './neighborhoods';
 import { dayOf, nightName, nightOf } from './nights';
+import { NightPlan, insertStop, schedule, startFor } from './plan';
 import { Activity, POINTS, pointsFor } from './points';
 import { remindersFor } from './reminders';
 import { accountsEnabled, supabase } from './supabase';
@@ -157,38 +158,47 @@ function useAppState() {
   const tonight = nightOf(now);
   // Last night's plan is over.
   const plan = useMemo(
-    () => (mine.plan.night >= tonight ? mine.plan : { night: tonight, ids: [] }),
+    (): NightPlan => (mine.plan.night >= tonight ? mine.plan : { night: tonight, ids: [] }),
     [mine.plan, tonight],
   );
 
   // Stable functions, so the cards that get them don't redraw every time.
-  const live = useRef({ plan, at, now });
-  live.current = { plan, at, now };
+  const live = useRef({ plan, at, now, when, byId });
+  live.current = { plan, at, now, when, byId };
 
   const toggleSaved = useCallback(
     (id: string) => update((s) => ({ saved: s.saved.includes(id) ? s.saved.filter((x) => x !== id) : [id, ...s.saved] })),
     [update],
   );
 
-  /** A plan is for one night: the one you picked on Discover when you added its first bar. */
+  const setPlan = useCallback((plan: NightPlan) => update(() => ({ plan })), [update]);
+
+  /**
+   * A plan is for one night: the one you picked on Discover when you added its
+   * first bar. After that, each bar goes where it fits the night best.
+   */
   const togglePlan = useCallback(
     (id: string) => {
-      const { plan, at, now } = live.current;
-      const save = (night: string, ids: string[]) => update(() => ({ plan: { night, ids } }));
-      if (plan.ids.includes(id)) return save(plan.night, plan.ids.filter((x) => x !== id));
+      const { plan, at, now, when, byId } = live.current;
+      const place = byId.get(id);
+      if (plan.ids.includes(id)) return setPlan({ ...plan, ids: plan.ids.filter((x) => x !== id) });
+      if (!place) return;
+      const fresh = () => setPlan({ ...startFor(place, at, !!when), ids: [id] });
+      const add = () => setPlan({ ...plan, ids: insertStop(plan, place, byId) });
       const night = nightOf(at);
-      if (plan.ids.length === 0 || night === plan.night) return save(night, [...plan.ids, id]);
+      if (plan.ids.length === 0) return fresh();
+      if (night === plan.night) return add();
       const [was, wanted] = [nightName(plan.night, now), nightName(night, now)];
       Alert.alert(`Your plan is for ${inText(was)}`, `You're looking at ${inText(wanted)}.`, [
-        { text: `Start a new plan for ${inText(wanted)}`, onPress: () => save(night, [id]) },
-        { text: `Add it to ${inText(was)}'s plan`, onPress: () => save(plan.night, [...plan.ids, id]) },
+        { text: `Start a new plan for ${inText(wanted)}`, onPress: fresh },
+        { text: `Add it to ${inText(was)}'s plan`, onPress: add },
         { text: 'Cancel', style: 'cancel' },
       ]);
     },
-    [update],
+    [setPlan],
   );
 
-  const clearPlan = () => update(() => ({ plan: { night: tonight, ids: [] } }));
+  const clearPlan = () => setPlan({ night: tonight, ids: [] });
 
   const suggest = async (s: Suggestion) => {
     await sendSuggestion(s);
@@ -297,7 +307,7 @@ function useAppState() {
       const time = new Date();
       const find = (ids: string[]) => ids.map((id) => byId.get(id)).filter((p) => p !== undefined);
       const timed = (p: Place) => categoryOf(p) !== 'all-day';
-      const planned = find(plan.ids).filter(timed).flatMap((p) => dealOnNight(p, dayOf(plan.night), time) ?? []);
+      const planned = schedule(plan, find(plan.ids)).map((s) => ({ place: s.place, startsAt: s.arrive }));
       // The coming week. Bars that are cheap whenever they're open don't "start".
       const nights = [0, 1, 2, 3, 4, 5, 6].map((n) => {
         const d = dayOf(tonight);
@@ -363,6 +373,7 @@ function useAppState() {
     saved: mine.saved,
     toggleSaved,
     plan,
+    setPlan,
     togglePlan,
     clearPlan,
     suggest,

@@ -14,6 +14,23 @@ export function distanceMeters(a: LatLng, b: LatLng): number {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
+export type TravelMode = 'transit' | 'bike' | 'walk';
+
+/**
+ * Rough door-to-door minutes. NYC streets add about 30% over a straight line.
+ * Walk 4.8 km/h. Citi Bike 13 km/h + 3 min to dock. Subway: walk to the
+ * station, wait, ride at ~25 km/h, walk out. Good enough to compare spots;
+ * the Directions button gives the exact route.
+ */
+export function travelMinutes(from: LatLng, to: LatLng): Record<TravelMode, number> {
+  const km = (distanceMeters(from, to) / 1000) * 1.3;
+  const walk = (km / 4.8) * 60;
+  const bike = (km / 13) * 60 + 3;
+  // Short hops: the subway isn't worth it, so it's just the walk.
+  const transit = Math.min(walk, 8 + 5 + (km / 25) * 60 + 4);
+  return { transit, bike, walk };
+}
+
 /** True if the point is inside the ring (ray casting). */
 export function pointInRing(p: LatLng, ring: LatLng[]): boolean {
   let inside = false;
