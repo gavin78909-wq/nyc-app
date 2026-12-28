@@ -115,24 +115,32 @@ function Age({ onYes }: { onYes: () => void }) {
 
 // ─────────────────────────── Welcome ───────────────────────────
 
+/** Where things are in the welcome picture: its height by its width, and shares of its height. */
+const HERO = { tall: 1948 / 900, pintStarts: 0.29, billEnds: 0.74 };
+
 function Welcome({ onNext }: { onNext: () => void }) {
   const { accountsEnabled, signedIn, places } = useApp();
-  const { height } = useWindowDimensions();
+  const { width } = useWindowDimensions();
+  const { top } = useSafeAreaInsets();
+  const [wordsY, setWordsY] = useState(0);
   const askSignIn = accountsEnabled && !signedIn;
+  // The picture slides up so the bill clears the words, as far as the glass allows.
+  const picture = width * HERO.tall;
+  const up = Math.max(0, Math.min(picture * HERO.billEnds - wordsY, picture * HERO.pintStarts - top - 20));
   return (
     <Page>
       {/* The only pint and $5 bill in the app. The bill is made up (31 CFR 411 limits copies of real ones). */}
-      <View style={[styles.hero, { height: Math.round(height * (askSignIn ? 0.64 : 0.78)) }]}>
+      <View style={[styles.hero, { height: wordsY + 40, opacity: wordsY ? 1 : 0 }]}>
         <Image
           source={require('../../assets/night/hero.webp')}
-          style={styles.heroPicture}
+          style={{ width, height: picture, marginTop: -up }}
           resizeMode="cover"
           accessibilityLabel="A cold pint of beer on a made-up five dollar bill, with the New York skyline at night"
         />
-        <Fade height={Math.round(height * 0.24)} />
+        <Fade height={110} />
       </View>
       <View style={{ flex: 1 }} />
-      <Text style={styles.headline} accessibilityRole="header">
+      <Text style={styles.headline} accessibilityRole="header" onLayout={(e) => setWordsY(e.nativeEvent.layout.y)}>
         ${MAX_BEER} still buys a{'\n'}beer in New York
       </Text>
       <Text style={styles.lead}>
@@ -367,7 +375,6 @@ function Tour({ onDone }: { onDone: () => void }) {
 const styles = StyleSheet.create({
   page: { paddingHorizontal: 24, backgroundColor: C.page },
   hero: { position: 'absolute', top: 0, left: 0, right: 0, overflow: 'hidden' },
-  heroPicture: { width: '100%', height: '100%' },
   bigIcon: { width: 120, height: 120, borderRadius: 27, marginBottom: 22 },
   middle: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   top: { flex: 1, minHeight: 0, marginHorizontal: -24, paddingHorizontal: 24, alignItems: 'center', justifyContent: 'center' },
