@@ -45,7 +45,7 @@ function Frame() {
         </Stack.Protected>
       </Stack>
       <Onboarding />
-      <StatusBar style={stage === 'age' ? 'light' : 'dark'} />
+      <StatusBar style={stage === 'tour' || stage === 'done' ? 'dark' : 'light'} />
     </View>
   );
 }

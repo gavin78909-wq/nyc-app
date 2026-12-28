@@ -5,7 +5,7 @@
 // lead to the phone's own question. So they have one button, and no "not now".
 
 import { ReactNode, useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,11 +14,12 @@ import { Stage, useApp } from '../lib/AppState';
 import { canAskForAlerts } from '../lib/alerts';
 import { MAX_BEER, MAX_COCKTAIL } from '../lib/deals';
 import { PRIVACY_URL, TERMS_URL, open } from '../lib/links';
-import { C, F } from '../theme';
-import { Abe, AbeCircle, Mood } from './Abe';
+import { C, F, floating, lifted } from '../theme';
+import { AbeCircle, Mood } from './Abe';
+import { Bill, Lathe } from './Bill';
 import { Button } from './Button';
 import { DISCOVER_TOP_H } from './DiscoverTop';
-import { Icon, IconName } from './Icon';
+import { PricePin } from './Pins';
 import { Pint } from './Pint';
 import { SignInButtons } from './SignInButtons';
 import { TABS, TAB_BAR_H, TAB_BAR_SIDE, useTabBarSpace } from './TabBar';
@@ -50,13 +51,9 @@ export function Onboarding() {
       return (
         <Ask
           key="location"
-          mood="calm"
+          scene={<MapScene />}
           title="Find the closest deals"
-          lines={[
-            ['pin', 'The cheapest drinks around you come first'],
-            ['clock', 'See how long it takes to walk or ride there'],
-            ['check', 'Only used while the app is open, never in the background'],
-          ]}
+          text="The cheapest drinks around you come first, with how long it takes to walk or ride. Your location is only used while the app is open."
           onContinue={async () => {
             // Only the question: finding you can take a while, and happens behind the next pages.
             await Location.requestForegroundPermissionsAsync().catch(() => {});
@@ -68,13 +65,9 @@ export function Onboarding() {
       return (
         <Ask
           key="alerts"
-          mood="happy"
+          scene={<AlertScene />}
           title="Know before it starts"
-          lines={[
-            ['heart', "A heads up 30 minutes before a saved bar's deal"],
-            ['list', 'A reminder for each bar on your plan'],
-            ['check', 'One a day at most for saved bars, and no ads'],
-          ]}
+          text="A heads up 30 minutes before the bars on your plan, and at most one saved bar a day. No ads."
           onContinue={async () => {
             await changeAlerts(true).catch(() => {});
             setStage('tour');
@@ -123,27 +116,38 @@ function Age({ onYes }: { onYes: () => void }) {
 // ─────────────────────────── Welcome ───────────────────────────
 
 function Welcome({ onNext }: { onNext: () => void }) {
-  const { accountsEnabled, signedIn } = useApp();
+  const { accountsEnabled, signedIn, places } = useApp();
   const { top } = useSafeAreaInsets();
-  const { height } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
+  const [room, setRoom] = useState(0);
+  const askSignIn = accountsEnabled && !signedIn;
   return (
     <Page>
-      {/* Abe gives up his room first on small phones and with large text. */}
-      <View style={[styles.abe, { marginTop: -(top + 12), paddingTop: top + 12 }]}>
-        <Abe height="100%" pint headOnly={height < 700} />
+      <View style={[styles.top, { marginTop: -(top + 12), paddingTop: top + 12 }]}>
+        <Lathe />
+        {/* The bill shrinks to the room left over: small phones, large text. */}
+        <View style={styles.room} onLayout={(e) => setRoom(e.nativeEvent.layout.height)}>
+          {room > 0 && (
+            <View style={{ marginTop: room * 0.14 }}>
+              <Bill width={Math.min(width - 12, room * 1.2)} />
+            </View>
+          )}
+        </View>
       </View>
-      <View style={styles.welcome}>
+      <View style={styles.sheet}>
         <Text style={styles.headline}>${MAX_BEER} still buys a beer{'\n'}in New York</Text>
-        <Lines
-          big
-          lines={[
-            ['pin', `Beer $${MAX_BEER} or less, cocktails $${MAX_COCKTAIL} or less`],
-            ['list', 'Plan a night and send it to friends'],
-            ['star', 'Keep prices right and earn points'],
-          ]}
-        />
+        {/* Small phones need its room for the sign-in buttons. */}
+        {!(askSignIn && height < 700) && (
+          <Receipt
+            rows={[
+              ['Beer', `$${MAX_BEER} or less`],
+              ['Cocktails', `$${MAX_COCKTAIL} or less`],
+              ['Bars on the map', String(places.length)],
+            ]}
+          />
+        )}
       </View>
-      {accountsEnabled && !signedIn ? (
+      {askSignIn ? (
         <>
           <Text style={styles.why}>Sign in to keep your bars on any phone</Text>
           <SignInButtons onDone={onNext} />
@@ -171,16 +175,20 @@ function Welcome({ onNext }: { onNext: () => void }) {
 
 // ─────────────────────────── Location and alerts ───────────────────────────
 
-type AskProps = { mood: Mood; title: string; lines: [IconName, string][]; onContinue: () => Promise<void> };
+type AskProps = { scene: ReactNode; title: string; text: string; onContinue: () => Promise<void> };
 
-function Ask({ mood, title, lines, onContinue }: AskProps) {
+function Ask({ scene, title, text, onContinue }: AskProps) {
   const [busy, setBusy] = useState(false);
+  const { top } = useSafeAreaInsets();
   return (
     <Page>
-      <View style={styles.middle}>
-        <AbeCircle size={150} mood={mood} />
+      <View style={[styles.top, { marginTop: -(top + 12), paddingTop: top + 12 }]}>
+        <Lathe />
+        {scene}
+      </View>
+      <View style={styles.sheet}>
         <Text style={styles.askTitle}>{title}</Text>
-        <Lines lines={lines} />
+        <Text style={styles.askText}>{text}</Text>
       </View>
       <Button
         label="Continue"
@@ -194,15 +202,94 @@ function Ask({ mood, title, lines, onContinue }: AskProps) {
   );
 }
 
-function Lines({ lines, big }: { lines: [IconName, string][]; big?: boolean }) {
+/** What the map looks like, as a card. The prices are only an example. */
+function MapScene() {
+  const pins = [
+    [46, 40, '$5', C.blue, C.white],
+    [150, 22, '$4', C.blue, C.white],
+    [212, 92, '$3', C.orange, C.ink],
+    [66, 132, '$8', C.blue, C.white],
+    [186, 168, '$5', C.blue, C.white],
+  ] as const;
   return (
-    <View style={{ gap: 18, marginTop: big ? 20 : 24 }}>
-      {lines.map(([icon, text]) => (
-        <View key={text} style={styles.line}>
-          <Icon name={icon} size={big ? 26 : 22} color={C.blue} />
-          <Text style={big ? styles.lineBig : styles.lineText}>{text}</Text>
+    <View style={[styles.card, styles.map, lifted]} accessible accessibilityRole="image" accessibilityLabel="An example map with drink prices around you">
+      <View style={styles.mapClip}>
+        <Svg width="100%" height="100%" viewBox="0 0 270 230" preserveAspectRatio="xMidYMid slice">
+          <Path fill="#EEF0E8" d="M0 0H270V230H0Z" />
+          <Path fill="#BFDDF0" d="M236 0H270V230H214Q240 150 226 90Q222 40 236 0Z" />
+          <Path fill="#CFE5C4" d="M88 78L142 92L130 140L76 126Z" />
+          <Path stroke={C.white} strokeWidth={5} d="M-10 20L230 82M-10 62L228 123M-10 104L230 166M-10 146L222 206M-10 188L160 232M34 -10L-26 230M88 -10L28 240M142 -10L80 240M196 -10L134 240M240 20L188 240" />
+          <Path stroke="#F6D79B" strokeWidth={9} d="M-10 -6L262 250" />
+        </Svg>
+      </View>
+      {pins.map(([left, top, label, bg, fg]) => (
+        <View key={`${left}`} style={[styles.pin, floating, { left, top }]}>
+          <PricePin label={label} bg={bg} fg={fg} big={bg === C.orange} />
         </View>
       ))}
+      <View style={[styles.walk, floating]}>
+        <Text style={styles.walkText} allowFontScaling={false}>
+          4 min walk
+        </Text>
+      </View>
+      <View style={[styles.you, floating]} />
+      <View style={[styles.stamp, lifted]}>
+        <AbeCircle size={84} mood="calm" />
+      </View>
+    </View>
+  );
+}
+
+/** Two alerts the way the phone shows them, in the app's own words. */
+function AlertScene() {
+  return (
+    <View style={{ width: '100%', maxWidth: 350 }} accessible accessibilityRole="image" accessibilityLabel="Examples of the alerts: a saved bar, and a bar on your plan">
+      {[
+        ['Your saved bar at 5 PM', 'A bar you saved. Cheap drinks start in 30 minutes.', '4:30 PM', '2.5deg'],
+        ['First stop at 7 PM', "It's on your plan. Cheap drinks start in 30 minutes.", '6:30 PM', '-3deg'],
+      ].map(([title, body, at, rotate], i) => (
+        <View key={at} style={[styles.card, styles.alert, lifted, { transform: [{ rotate }], marginTop: i ? 16 : 0 }]}>
+          <Image source={require('../../assets/icon.png')} style={styles.appIcon} />
+          <View style={{ flex: 1 }}>
+            <View style={styles.alertTop}>
+              <Text style={styles.alertTitle} maxFontSizeMultiplier={1.2}>
+                {title}
+              </Text>
+              <Text style={styles.alertAt} maxFontSizeMultiplier={1.2}>
+                {at}
+              </Text>
+            </View>
+            <Text style={styles.alertBody} maxFontSizeMultiplier={1.2}>
+              {body}
+            </Text>
+          </View>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** A bar tab: torn along the bottom, a little crooked, lying on the page. */
+function Receipt({ rows }: { rows: [string, string][] }) {
+  const [w, setW] = useState(0);
+  const teeth = Math.max(1, Math.round(w / 12));
+  const step = w / teeth;
+  return (
+    <View style={[styles.receipt, lifted]} onLayout={(e) => setW(e.nativeEvent.layout.width)}>
+      {rows.map(([name, value]) => (
+        <View key={name} style={styles.row}>
+          <Text style={styles.rowName}>{name}</Text>
+          <Text style={styles.dots} numberOfLines={1} ellipsizeMode="clip" accessible={false}>
+            {'.'.repeat(80)}
+          </Text>
+          <Text style={styles.rowValue}>{value}</Text>
+        </View>
+      ))}
+      {w > 0 && (
+        <Svg width={w} height={8} style={styles.torn}>
+          <Path fill={C.white} d={`M0 0H${w}${Array.from({ length: teeth }, (_, k) => `L${w - (k + 0.5) * step} 7L${w - (k + 1) * step} 0`).join('')}Z`} />
+        </Svg>
+      )}
     </View>
   );
 }
@@ -214,7 +301,7 @@ function Page({ blue, children }: { blue?: boolean; children: ReactNode }) {
       style={[
         StyleSheet.absoluteFill,
         styles.page,
-        { backgroundColor: blue ? C.blue : C.white, paddingTop: top + 12, paddingBottom: bottom + 16 },
+        { backgroundColor: blue ? C.blue : C.page, paddingTop: top + 12, paddingBottom: bottom + 16 },
       ]}
       accessibilityViewIsModal
     >
@@ -326,8 +413,29 @@ function Tour({ onDone }: { onDone: () => void }) {
 const styles = StyleSheet.create({
   page: { paddingHorizontal: 24 },
   middle: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  abe: { flex: 1, minHeight: 0, marginHorizontal: -24, backgroundColor: C.blue, overflow: 'hidden' },
-  welcome: { paddingTop: 22, paddingBottom: 24 },
+  top: { flex: 1, minHeight: 0, marginHorizontal: -24, paddingHorizontal: 24, backgroundColor: C.blue, alignItems: 'center', justifyContent: 'center' },
+  room: { flex: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
+  sheet: { paddingTop: 22, paddingBottom: 26 },
+  card: { backgroundColor: C.white, borderRadius: 18 },
+  map: { width: 282, height: 242, padding: 6, transform: [{ rotate: '-3deg' }] },
+  mapClip: { flex: 1, borderRadius: 12, overflow: 'hidden' },
+  pin: { position: 'absolute' },
+  walk: { position: 'absolute', left: 146, top: 124, backgroundColor: C.white, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
+  walkText: { fontSize: 12, fontWeight: '700', color: C.ink },
+  you: { position: 'absolute', left: 122, top: 108, width: 20, height: 20, borderRadius: 10, backgroundColor: C.blue, borderWidth: 3, borderColor: C.white },
+  stamp: { position: 'absolute', right: -26, bottom: -22, borderRadius: 46, borderWidth: 4, borderColor: C.white, backgroundColor: C.white },
+  alert: { flexDirection: 'row', gap: 12, padding: 14 },
+  appIcon: { width: 42, height: 42, borderRadius: 10 },
+  alertTop: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
+  alertTitle: { flex: 1, fontSize: 16, fontWeight: '700', color: C.ink },
+  alertAt: { fontSize: 13, color: C.muted },
+  alertBody: { fontSize: 15, lineHeight: 20, color: C.text, marginTop: 2 },
+  receipt: { marginTop: 18, backgroundColor: C.white, paddingHorizontal: 18, paddingTop: 12, paddingBottom: 8, marginBottom: 6, transform: [{ rotate: '-0.8deg' }] },
+  torn: { position: 'absolute', left: 0, bottom: -7 },
+  row: { flexDirection: 'row', alignItems: 'baseline', paddingVertical: 4 },
+  rowName: { fontSize: 17, fontWeight: '600', color: C.ink },
+  dots: { flex: 1, marginHorizontal: 6, color: C.off, fontSize: 14, letterSpacing: 3 },
+  rowValue: { fontFamily: F.bold, fontSize: 23, lineHeight: 26, color: C.ink },
   brand: { fontFamily: F.bold, fontSize: 48, lineHeight: 52, color: C.white, marginTop: 8 },
   tag: { fontSize: 17, lineHeight: 24, color: C.white, textAlign: 'center', marginTop: 8, maxWidth: 290 },
   question: { fontSize: 20, fontWeight: '700', color: C.white, textAlign: 'center' },
@@ -338,18 +446,16 @@ const styles = StyleSheet.create({
   noText: { fontSize: 17, fontWeight: '600', color: C.white },
   responsibly: { fontSize: 13, color: C.white, textAlign: 'center', marginTop: 12 },
   headline: { fontFamily: F.bold, fontSize: 44, lineHeight: 47, color: C.blue },
-  line: { flexDirection: 'row', alignItems: 'center', gap: 16 },
-  lineBig: { flexShrink: 1, fontSize: 17, lineHeight: 23, fontWeight: '600', color: C.ink },
-  lineText: { flexShrink: 1, fontSize: 16, lineHeight: 22, color: C.text },
   why: { fontSize: 15, color: C.muted, textAlign: 'center', marginBottom: 14 },
   guest: { minHeight: 50, alignItems: 'center', justifyContent: 'center', marginVertical: 4 },
   guestText: { fontSize: 16, fontWeight: '600', color: C.text },
   legal: { fontSize: 12, color: C.muted, textAlign: 'center' },
   legalLink: { color: C.blue, fontWeight: '600' },
-  askTitle: { fontFamily: F.bold, fontSize: 38, lineHeight: 42, color: C.ink, textAlign: 'center', marginTop: 20 },
+  askTitle: { fontFamily: F.bold, fontSize: 38, lineHeight: 42, color: C.ink },
+  askText: { fontSize: 17, lineHeight: 24, color: C.text, marginTop: 8 },
   skip: { position: 'absolute', right: 16, backgroundColor: C.white, borderRadius: 18, height: 36, paddingHorizontal: 14, justifyContent: 'center' },
   skipText: { fontSize: 15, fontWeight: '600', color: C.ink },
-  bubble: { position: 'absolute', left: 14, right: 14, backgroundColor: C.white, borderRadius: 20, padding: 20 },
+  bubble: { position: 'absolute', left: 14, right: 14, backgroundColor: C.white, borderRadius: 20, padding: 20, ...lifted },
   arrow: { position: 'absolute', width: 0, height: 0, borderLeftWidth: 9, borderRightWidth: 9, borderLeftColor: 'transparent', borderRightColor: 'transparent' },
   bubbleTop: { flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 6 },
   bubbleTitle: { fontFamily: F.bold, fontSize: 27, lineHeight: 31, color: C.ink },

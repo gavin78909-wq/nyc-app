@@ -7,7 +7,7 @@ import { AREA_LABEL, Place } from '../data/deals';
 import { formatDuration, formatPrice, formatTime, isCheapDrink, itemScore, itemsOn, soldAt, tierFor } from '../lib/deals';
 import { usePhoto } from '../lib/photos';
 import type { BarRow, Travel } from '../lib/rows';
-import { C, F, floating } from '../theme';
+import { C, F, floating, resting } from '../theme';
 import { Pint } from './Pint';
 import { TONE } from './PriceTag';
 import { RoundButton } from './ui';
@@ -142,7 +142,7 @@ export function startWords(start: Date, at: Date) {
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: C.white, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, borderColor: C.line },
+  card: { backgroundColor: C.white, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, borderColor: C.line, ...resting },
   top: { height: 122, borderTopLeftRadius: 18, borderTopRightRadius: 18, overflow: 'hidden', justifyContent: 'center', paddingLeft: 16 },
   art: { position: 'absolute', right: 52, top: 4 },
   price: { fontFamily: F.bold, fontSize: 68, lineHeight: 68 },

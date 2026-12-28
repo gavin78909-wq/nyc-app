@@ -11,7 +11,7 @@ import { useTabBarSpace } from '../../components/TabBar';
 import { PageHeader, Section, Segments } from '../../components/ui';
 import { useApp } from '../../lib/AppState';
 import { Badge, POINTS, badgesFor } from '../../lib/points';
-import { C, F } from '../../theme';
+import { C, F, resting } from '../../theme';
 
 export default function Rewards() {
   const [tab, setTab] = useState<'points' | 'map'>('points');
@@ -126,6 +126,7 @@ function AbeBadge({ badge: b }: { badge: Badge }) {
 
 const tile = {
   backgroundColor: C.white,
+  ...resting,
   borderRadius: 18,
   borderWidth: StyleSheet.hairlineWidth,
   borderColor: C.line,
