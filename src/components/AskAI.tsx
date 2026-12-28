@@ -120,10 +120,10 @@ export function AskAI({ visible, onClose, credits, blockedReason, onSignIn, onAs
 }
 
 const styles = StyleSheet.create({
-  wrap: { flex: 1, padding: 16, paddingBottom: 30, backgroundColor: C.white },
+  wrap: { flex: 1, padding: 16, paddingBottom: 30, backgroundColor: C.card },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   title: { fontFamily: F.bold, fontSize: 30, color: C.ink },
-  done: { color: C.blue, fontWeight: '700', fontSize: 16 },
+  done: { color: C.link, fontWeight: '700', fontSize: 16 },
   sub: { fontSize: 13, color: C.muted, marginTop: 4 },
   example: { backgroundColor: C.fill, borderRadius: 16, padding: 12 },
   exampleText: { fontSize: 15, color: C.ink },

@@ -16,8 +16,8 @@ export const unstable_settings = { anchor: '(tabs)' };
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(FONT_FILES);
-  // Same blue as the icon and the first screen while the fonts load (a moment).
-  if (!fontsLoaded && !fontError) return <View style={{ flex: 1, backgroundColor: C.blue }} />;
+  // Same dark as every page while the fonts load (a moment).
+  if (!fontsLoaded && !fontError) return <View style={{ flex: 1, backgroundColor: C.page }} />;
   return (
     <AppProvider>
       <Frame />
@@ -32,7 +32,7 @@ function Frame() {
     if (done) return onAlertTapped((id) => router.push(`/bar/${id}`));
   }, [done]);
   // Wait for the saved answer, or a link to a bar would be turned away below.
-  if (stage === 'loading') return <View style={{ flex: 1, backgroundColor: C.blue }} />;
+  if (stage === 'loading') return <View style={{ flex: 1, backgroundColor: C.page }} />;
   return (
     <View style={{ flex: 1 }}>
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.page } }}>
@@ -45,7 +45,7 @@ function Frame() {
         </Stack.Protected>
       </Stack>
       <Onboarding />
-      <StatusBar style={stage === 'tour' || stage === 'done' ? 'dark' : 'light'} />
+      <StatusBar style="light" />
     </View>
   );
 }

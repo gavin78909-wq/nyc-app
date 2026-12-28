@@ -2,7 +2,7 @@
 import sys
 import portrait as p
 
-NAMES = {p.INK: 'C.ink', p.WHITE: 'C.white', p.ORANGE: 'C.orange', p.SHADE: 'SHADE'}
+NAMES = {p.INK: 'INK', p.WHITE: 'C.white', p.ORANGE: 'C.orange', p.SHADE: 'SHADE'}
 
 
 def shapes(parts):
@@ -28,6 +28,7 @@ import { C, lifted } from '../theme';
 type Shape = [fill: string, d: string];
 
 const SHADE = '@SHADE@';
+const INK = '#14202B';
 
 const NECK: Shape[] = [
 @NECK@];
@@ -81,7 +82,7 @@ export function Abe({ height, headOnly, pint, mood = 'calm' }: Props) {
       {draw(HEAD)}
       {!headOnly && draw(COAT)}
       {draw(FACE)}
-      {draw(MOODS[mood].map((d): Shape => [C.ink, d]))}
+      {draw(MOODS[mood].map((d): Shape => [INK, d]))}
       {draw(pint ? PINT_HAT : TOP_HAT)}
     </Svg>
   );
@@ -99,7 +100,7 @@ export function AbeCircle({ size, mood }: { size: number; mood?: Mood }) {
         {draw(HEAD)}
         {draw(COAT)}
         {draw(FACE)}
-        {draw(MOODS[mood ?? 'calm'].map((d): Shape => [C.ink, d]))}
+        {draw(MOODS[mood ?? 'calm'].map((d): Shape => [INK, d]))}
         {draw(TOP_HAT)}
       </Svg>
     </View>

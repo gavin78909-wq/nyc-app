@@ -6,9 +6,9 @@ import { C, F } from '../theme';
 export type PriceTone = 'super' | 'on' | 'off';
 
 export const TONE: Record<PriceTone, { bg: string; fg: string }> = {
-  super: { bg: C.orange, fg: C.ink },
+  super: { bg: C.orange, fg: C.onOrange },
   on: { bg: C.blue, fg: C.white },
-  off: { bg: C.fill, fg: C.muted },
+  off: { bg: C.raised, fg: C.ink },
 };
 
 export function PriceTag({ price, tone }: { price: string; tone: PriceTone }) {

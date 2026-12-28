@@ -2,25 +2,23 @@
 // where the info came from, and what else is close.
 
 import { ReactNode, useMemo, useState } from 'react';
-import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
+import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import MapView, { Marker } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 
 import { AbeCircle } from '../../components/Abe';
 import { BarCard, startWords, travelWords } from '../../components/BarCard';
 import { Button } from '../../components/Button';
+import { Fade } from '../../components/Fade';
 import { Icon } from '../../components/Icon';
-import { Pint } from '../../components/Pint';
 import { BIG_PIN_UP, BOTTOM, PricePin } from '../../components/Pins';
-import { TONE } from '../../components/PriceTag';
 import { VerifyCard } from '../../components/VerifyCard';
+import { NIGHT_MAP } from '../../components/nightMap';
 import { Card, RoundButton, Section } from '../../components/ui';
-import { USE_GOOGLE_MAPS_ON_IOS } from '../../config';
 import { AREA_LABEL, DealItem, Place } from '../../data/deals';
 import { useApp } from '../../lib/AppState';
 import {
-  CATEGORY_LABEL,
   abesFor,
   activeDeal,
   categoryOf,
@@ -67,6 +65,7 @@ function BarPage({ place }: { place: Place }) {
   const app = useApp();
   const { at, me } = app;
   const insets = useSafeAreaInsets();
+  const { width, height } = useWindowDimensions();
   // iPhone shows this as a card below the status bar, so it needs no room for it.
   const top = Platform.OS === 'ios' ? 14 : insets.top + 8;
 
@@ -121,7 +120,8 @@ function BarPage({ place }: { place: Place }) {
 
   const abes = row && abesFor(row.best);
   const isSuper = !!row && tierFor(row.best) === 'steal';
-  const tone = running ? TONE[isSuper ? 'super' : 'on'] : { bg: C.ink, fg: C.white };
+  // The photos are square. Without one, the page starts with the bar's name.
+  const heroH = photo ? Math.min(width, Math.round(height * 0.5)) : top + 56;
 
   return (
     <View style={{ flex: 1, backgroundColor: C.page }}>
@@ -130,62 +130,45 @@ function BarPage({ place }: { place: Place }) {
         keyboardShouldPersistTaps="handled"
         automaticallyAdjustKeyboardInsets
         scrollEventThrottle={32}
-        onScroll={(e) => setScrolled(e.nativeEvent.contentOffset.y > HERO_H - 90)}
+        onScroll={(e) => setScrolled(e.nativeEvent.contentOffset.y > heroH - 70)}
       >
-        <View style={[styles.hero, { height: HERO_H + top, paddingTop: top + 16, backgroundColor: tone.bg }]}>
-          {photo ? (
+        <View style={{ height: heroH }}>
+          {photo && (
             <>
-              <Image source={{ uri: photo.uri }} style={StyleSheet.absoluteFill} resizeMode="cover" />
-              {!!photo.author && (
-                <Text
-                  style={styles.credit}
-                  numberOfLines={1}
-                  onPress={photo.authorUri ? () => open(photo.authorUri!) : undefined}
-                >
-                  Photo: {photo.author}, Google
-                </Text>
-              )}
+              <Image source={photo.hero} style={styles.hero} resizeMode="cover" accessibilityLabel={`${place.name} from the street or inside`} />
+              <Fade top height={top + 80} strength={0.6} />
+              <Fade height={Math.round(heroH * 0.42)} />
             </>
-          ) : (
-            row && (
-              <>
-                <View style={styles.art}>
-                  <Pint
-                    size={210}
-                    level={row.left}
-                    beer={running && isSuper ? C.white : C.orange}
-                    foam={running && isSuper ? C.ink : C.white}
-                    glass={running && isSuper ? 'rgba(20,32,43,0.55)' : undefined}
-                  />
-                </View>
-                <Text style={[styles.heroPrice, { color: tone.fg }]} maxFontSizeMultiplier={1.1}>
-                  {formatPrice(row.best)}
-                </Text>
-                <Text style={[styles.heroDrink, { color: tone.fg }]} numberOfLines={2} maxFontSizeMultiplier={1.2}>
-                  {row.best.label}
-                </Text>
-              </>
-            )
           )}
         </View>
 
-        <View style={styles.sheet}>
+        <View style={[styles.sheet, !!photo && { marginTop: -46 }]}>
           <Text style={styles.name} accessibilityRole="header">
             {place.name}
           </Text>
           <Text style={styles.meta}>
-            {[AREA_LABEL[place.area], CATEGORY_LABEL[cat], row && travelWords(row)].filter(Boolean).join(' · ')}
+            {[place.address.split(',')[0], AREA_LABEL[place.area], row && travelWords(row)].filter(Boolean).join(', ')}
           </Text>
-          <Text style={[styles.status, { color: running ? C.blue : C.text }]}>{status}</Text>
-
-          {abes && (
-            <View style={styles.abes} accessible>
-              <AbeCircle size={54} />
+          {row && (
+            <View style={styles.lead}>
+              {!!formatPrice(row.best) && (
+                <Text style={styles.leadPrice} maxFontSizeMultiplier={1.1}>
+                  {formatPrice(row.best)}
+                </Text>
+              )}
               <View style={{ flex: 1 }}>
-                <Text style={styles.abesTitle}>{abes.title}</Text>
-                <Text style={styles.abesText}>{abes.text}</Text>
+                {isSuper && <Text style={styles.leadSuper}>Super deal</Text>}
+                <Text style={styles.leadDrink} numberOfLines={3} maxFontSizeMultiplier={1.3}>
+                  {row.best.label}
+                </Text>
               </View>
             </View>
+          )}
+          <Text style={[styles.status, { color: running ? C.link : C.text }]}>{status}</Text>
+          {abes && (
+            <Text style={styles.abes}>
+              {abes.title}. {abes.text}
+            </Text>
           )}
 
           <Section right={`Checked ${shortDate(place.lastChecked)}`}>{cat === 'all-day' ? 'Prices' : 'Happy hour'}</Section>
@@ -211,7 +194,7 @@ function BarPage({ place }: { place: Place }) {
                       {d.toDateString() === at.toDateString() ? 'Today' : 'On now'}
                     </Text>
                   ) : (
-                    <View style={[styles.dayDot, { backgroundColor: !on ? 'transparent' : picked ? C.white : C.blue }]} />
+                    <View style={[styles.dayDot, { backgroundColor: !on ? 'transparent' : picked ? C.white : C.link }]} />
                   )}
                 </Pressable>
               );
@@ -257,9 +240,9 @@ function BarPage({ place }: { place: Place }) {
             )}
             <Pressable style={styles.source} onPress={() => open(place.sourceUrl)} accessibilityRole="link">
               <Text style={styles.sourceText}>
-                From <Text style={{ color: C.blue, fontWeight: '600' }}>{place.sourceName}</Text>
+                From <Text style={{ color: C.link, fontWeight: '600' }}>{place.sourceName}</Text>
               </Text>
-              <Icon name="link" size={17} color={C.blue} />
+              <Icon name="link" size={17} color={C.link} />
             </Pressable>
           </Card>
 
@@ -280,15 +263,14 @@ function BarPage({ place }: { place: Place }) {
               <MapView
                 style={StyleSheet.absoluteFill}
                 initialRegion={{ latitude: place.latitude, longitude: place.longitude, latitudeDelta: 0.008, longitudeDelta: 0.008 }}
-                provider={USE_GOOGLE_MAPS_ON_IOS ? PROVIDER_GOOGLE : undefined}
-                mapType={Platform.OS === 'ios' && !USE_GOOGLE_MAPS_ON_IOS ? 'mutedStandard' : 'standard'}
+                {...NIGHT_MAP}
                 scrollEnabled={false}
                 zoomEnabled={false}
                 rotateEnabled={false}
                 pitchEnabled={false}
               >
                 <Marker coordinate={place} anchor={BOTTOM} centerOffset={BIG_PIN_UP}>
-                  <PricePin label={row ? pinLabel(row.best) : place.name} bg={C.ink} fg={C.white} big />
+                  <PricePin label={row ? pinLabel(row.best) : place.name} bg={C.white} fg={C.onOrange} big />
                 </Marker>
               </MapView>
             </View>
@@ -309,10 +291,29 @@ function BarPage({ place }: { place: Place }) {
               </View>
             )}
           </Card>
+          <Button
+            label="Check in when you get here"
+            icon="pin"
+            kind="secondary"
+            disabled={checking}
+            onPress={async () => {
+              setChecking(true);
+              setMessage({ ok: false, text: 'Checking where you are…' });
+              setMessage(await app.checkIn(place));
+              setChecking(false);
+            }}
+            style={{ marginTop: 12 }}
+          />
           <View style={styles.rides}>
             <Button label="Uber" kind="secondary" onPress={() => ride('uber', place)} style={{ flex: 1 }} />
             <Button label="Lyft" kind="secondary" onPress={() => ride('lyft', place)} style={{ flex: 1 }} />
           </View>
+
+          {!!photo?.creditLong && (
+            <Text style={styles.credit} onPress={photo.creditUrl ? () => open(photo.creditUrl!) : undefined} accessibilityRole={photo.creditUrl ? 'link' : undefined}>
+              {photo.creditLong}
+            </Text>
+          )}
 
           {nearby.length > 0 && (
             <>
@@ -355,17 +356,9 @@ function BarPage({ place }: { place: Place }) {
           icon="heart"
           name={saved ? 'Saved. Tap to remove' : 'Save'}
           onPress={() => app.toggleSaved(place.id)}
-          color={saved ? C.blue : C.ink}
-          fill={saved ? C.blue : undefined}
+          color={saved ? C.link : C.ink}
+          fill={saved ? C.link : undefined}
           selected={saved}
-        />
-        <RoundButton
-          icon={planned ? 'check' : 'plus'}
-          name={planned ? 'On your plan. Tap to remove' : 'Add to your plan'}
-          onPress={() => app.togglePlan(place.id)}
-          color={planned ? C.white : C.ink}
-          bg={planned ? C.ink : C.white}
-          selected={planned}
         />
       </View>
 
@@ -386,16 +379,10 @@ function BarPage({ place }: { place: Place }) {
             style={{ flex: 1.5 }}
           />
           <Button
-            label="Check in"
-            icon="pin"
+            label={planned ? 'On plan' : 'Add to plan'}
+            icon={planned ? 'check' : 'plus'}
             kind="secondary"
-            disabled={checking}
-            onPress={async () => {
-              setChecking(true);
-              setMessage({ ok: false, text: 'Checking where you are…' });
-              setMessage(await app.checkIn(place));
-              setChecking(false);
-            }}
+            onPress={() => app.togglePlan(place.id)}
             style={{ flex: 1 }}
           />
         </View>
@@ -403,8 +390,6 @@ function BarPage({ place }: { place: Place }) {
     </View>
   );
 }
-
-const HERO_H = 256;
 
 /** "17:30" on that day. */
 function timeOn(day: Date, hhmm: string) {
@@ -465,7 +450,7 @@ function MenuLine({ item, big, sup }: { item: DealItem; big?: boolean; sup?: boo
 function InfoLine({ icon, last, children }: { icon: 'pin' | 'clock'; last?: boolean; children: ReactNode }) {
   return (
     <View style={styles.infoLine}>
-      <Icon name={icon} size={21} color={C.blue} />
+      <Icon name={icon} size={21} color={C.link} />
       <View style={[styles.infoBody, last && { borderBottomWidth: 0 }]}>{children}</View>
     </View>
   );
@@ -486,58 +471,30 @@ function Mode({ name, min, onPress }: { name: string; min: number; onPress: () =
 }
 
 const styles = StyleSheet.create({
-  abes: {
-    ...resting,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 14,
-    backgroundColor: C.white,
-    borderRadius: 18,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    marginTop: 16,
-  },
-  abesTitle: { fontFamily: F.bold, fontSize: 23, lineHeight: 27, color: C.ink },
-  abesText: { fontSize: 14, lineHeight: 19, color: C.text },
+  abes: { fontSize: 14, lineHeight: 19, color: C.muted, marginTop: 4 },
   gone: { flex: 1, justifyContent: 'center', padding: 24, gap: 16, backgroundColor: C.page },
   goneText: { fontSize: 18, textAlign: 'center', color: C.ink },
-  hero: { justifyContent: 'center', paddingLeft: 20, overflow: 'hidden' },
-  art: { position: 'absolute', right: -6, bottom: 6 },
-  heroPrice: { fontFamily: F.bold, fontSize: 104, lineHeight: 104 },
-  heroDrink: { fontSize: 19, fontWeight: '600', maxWidth: '50%' },
-  credit: {
-    position: 'absolute',
-    right: 0,
-    bottom: 22,
-    maxWidth: '75%',
-    fontSize: 11,
-    color: C.white,
-    backgroundColor: 'rgba(20,32,43,0.6)',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-  },
-  sheet: {
-    marginTop: -22,
-    backgroundColor: C.page,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    paddingHorizontal: 18,
-    paddingTop: 20,
-  },
-  name: { fontFamily: F.bold, fontSize: 36, lineHeight: 40, color: C.ink },
+  hero: { width: '100%', height: '100%' },
+  lead: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 14 },
+  leadPrice: { fontFamily: F.bold, fontSize: 68, lineHeight: 70, color: C.ink },
+  leadSuper: { fontSize: 15, fontWeight: '700', color: C.orangeText },
+  leadDrink: { fontSize: 17, lineHeight: 22, fontWeight: '600', color: C.ink },
+  credit: { fontSize: 13, lineHeight: 18, color: C.muted, marginTop: 16 },
+  sheet: { paddingHorizontal: 18 },
+  name: { fontFamily: F.bold, fontSize: 40, lineHeight: 42, color: C.ink },
   meta: { fontSize: 16, lineHeight: 21, color: C.muted, marginTop: 3 },
-  status: { fontSize: 16, fontWeight: '700', marginTop: 5 },
-  week: { flexDirection: 'row', backgroundColor: C.white, borderRadius: 16, padding: 4, borderWidth: StyleSheet.hairlineWidth, borderColor: C.line, ...resting },
+  status: { fontSize: 16, fontWeight: '700', marginTop: 10 },
+  week: { flexDirection: 'row', backgroundColor: C.card, borderRadius: 16, padding: 4, borderWidth: StyleSheet.hairlineWidth, borderColor: C.line, ...resting },
   day: { flex: 1, height: 52, borderRadius: 12, alignItems: 'center', justifyContent: 'center', gap: 4 },
   dayPicked: { backgroundColor: C.blue },
   dayText: { fontSize: 14, fontWeight: '600', color: C.ink },
-  today: { fontSize: 10, lineHeight: 12, fontWeight: '700', color: C.blue },
+  today: { fontSize: 10, lineHeight: 12, fontWeight: '700', color: C.link },
   dayDot: { width: 5, height: 5, borderRadius: 3, marginVertical: 3.5 },
   noDeal: { fontSize: 16, color: C.muted, padding: 16 },
   window: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingTop: 14 },
   hours: { fontSize: 19, fontWeight: '700', color: C.ink },
   live: { backgroundColor: C.blueSoft, borderRadius: 7, paddingHorizontal: 9, paddingVertical: 4 },
-  liveText: { fontSize: 13, fontWeight: '700', color: C.blue },
+  liveText: { fontSize: 13, fontWeight: '700', color: C.link },
   menu: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 12 },
   menuLine: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 5 },
   priceBig: { fontFamily: F.bold, fontSize: 27, lineHeight: 31, color: C.ink, minWidth: 46 },
@@ -545,7 +502,7 @@ const styles = StyleSheet.create({
   price: { fontFamily: F.semi, fontSize: 20, lineHeight: 24, color: C.muted, minWidth: 46 },
   item: { flex: 1, fontSize: 15, color: C.muted },
   super: { backgroundColor: C.orange, borderRadius: 7, paddingHorizontal: 8, paddingVertical: 3 },
-  superText: { fontSize: 12, fontWeight: '700', color: C.ink },
+  superText: { fontSize: 12, fontWeight: '700', color: C.onOrange },
   fine: { fontSize: 14, lineHeight: 20, color: C.muted, marginTop: 8 },
   source: {
     flexDirection: 'row',
@@ -571,9 +528,9 @@ const styles = StyleSheet.create({
   modeName: { fontSize: 13, color: C.muted, marginTop: 1 },
   rides: { flexDirection: 'row', gap: 10, marginTop: 12 },
   bar: { position: 'absolute', top: 0, left: 0, right: 0, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingBottom: 10 },
-  barSolid: { backgroundColor: C.white, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.line },
+  barSolid: { backgroundColor: C.page, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.line },
   barTitle: { flex: 1, fontFamily: F.bold, fontSize: 23, color: C.ink },
-  footer: { backgroundColor: C.white, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.line, paddingHorizontal: 16, paddingTop: 10 },
+  footer: { backgroundColor: C.card, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.line, paddingHorizontal: 16, paddingTop: 10 },
   message: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 10 },
   messageText: { flex: 1, fontSize: 14, lineHeight: 19, color: C.ink, fontWeight: '600' },
   actions: { flexDirection: 'row', gap: 10 },

@@ -28,7 +28,7 @@ Scan the QR code with your iPhone Camera (it opens Expo Go). If Expo asks you to
 ### Try it
 
 1. Answer the 21+ question, then go through location, alerts and the short tour.
-2. Tap a price pin, or pull up the list. Orange = Super deal, blue = on now, white dot = later.
+2. Tap a price pin, or pull up the list. Orange = Super deal, blue = on now, grey dot = later.
 3. Tap the day or time at the top and pick, say, Friday 7 PM.
 4. Tap **+** on a few bars, then open **Plan** and share it.
 5. On a bar's page, answer "Is this still right?" to earn points.
@@ -159,6 +159,8 @@ npx supabase secrets set APPLE_TEAM_ID=... APPLE_KEY_ID=... APPLE_PRIVATE_KEY="$
 ```
 
 ### 4. Photos of the bars
+
+Ten bars already have a photo in the app, from Wikimedia Commons (`src/data/barPhotos.ts`). The rest come from Google once this is set up.
 
 Optional. Without it, every card shows the price instead.
 

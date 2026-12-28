@@ -1,10 +1,11 @@
 // Your map: the neighborhoods you've filled in by checking in at bars.
 
 import { memo, useRef } from 'react';
-import { FlatList, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import MapView, { Polygon, PROVIDER_GOOGLE, Region } from 'react-native-maps';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import MapView, { Polygon, Region } from 'react-native-maps';
 import { AbeCircle } from './Abe';
-import { NYC_REGION, USE_GOOGLE_MAPS_ON_IOS } from '../config';
+import { NIGHT_MAP } from './nightMap';
+import { NYC_REGION } from '../config';
 import { useApp } from '../lib/AppState';
 import { LEVEL_FILL, LEVEL_LABEL, LEVEL_STROKE, Level, levelFor, toNextLevel } from '../lib/levels';
 import type { Neighborhood } from '../lib/neighborhoods';
@@ -30,10 +31,7 @@ export function MyMap({ bottomSpace }: { bottomSpace: number }) {
         ref={map}
         style={styles.map}
         initialRegion={START}
-        mapType={Platform.OS === 'ios' && !USE_GOOGLE_MAPS_ON_IOS ? 'mutedStandard' : 'standard'}
-        provider={USE_GOOGLE_MAPS_ON_IOS ? PROVIDER_GOOGLE : undefined}
-        showsPointsOfInterests={false}
-        toolbarEnabled={false}
+        {...NIGHT_MAP}
       >
         {neighborhoods.map((n) => (
           <NeighborhoodShape key={n.code} neighborhood={n} level={levels.get(n.code) ?? 'unvisited'} />
@@ -137,9 +135,9 @@ const Swatch = ({ level }: { level: Level }) => (
 
 const styles = StyleSheet.create({
   map: { height: '46%' },
-  list: { flex: 1, backgroundColor: C.white },
+  list: { flex: 1, backgroundColor: C.page },
   stats: { flexDirection: 'row', gap: 12 },
-  statValue: { fontFamily: F.bold, fontSize: 40, lineHeight: 44, color: C.blue },
+  statValue: { fontFamily: F.bold, fontSize: 40, lineHeight: 44, color: C.ink },
   statLabel: { fontSize: 13, color: C.muted },
   key: { flexDirection: 'row', flexWrap: 'wrap', gap: 14, marginTop: 12, marginBottom: 6 },
   keyItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },

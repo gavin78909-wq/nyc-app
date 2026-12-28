@@ -23,10 +23,11 @@ export function PricePin({ label, bg, fg, big }: { label: string; bg: string; fg
   );
 }
 
-/** Small dot with a bigger area to tap. */
-export function Dot({ color, ring, size }: { color: string; ring: string; size: number }) {
+/** Small dot with a bigger area to tap. A bar that's on glows, like a lit window. */
+export function Dot({ color, ring, size, glow }: { color: string; ring: string; size: number; glow?: boolean }) {
   return (
     <View style={styles.dotHit}>
+      {glow && <View style={[styles.glow, { backgroundColor: color }]} />}
       <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: color, borderWidth: 1.5, borderColor: ring }} />
     </View>
   );
@@ -34,7 +35,7 @@ export function Dot({ color, ring, size }: { color: string; ring: string; size: 
 
 const styles = StyleSheet.create({
   wrap: { alignItems: 'center' },
-  pin: { minWidth: 32, alignItems: 'center', paddingHorizontal: 6, borderRadius: 7, borderWidth: 1.5, borderColor: C.white },
+  pin: { minWidth: 32, alignItems: 'center', paddingHorizontal: 6, borderRadius: 7, borderWidth: 1.5, borderColor: C.page },
   big: { paddingHorizontal: 10, paddingVertical: 2, borderRadius: 9 },
   text: { fontFamily: F.bold, fontSize: 17, lineHeight: 21 },
   tail: {
@@ -47,5 +48,6 @@ const styles = StyleSheet.create({
     borderRightColor: 'transparent',
     marginTop: -1.5,
   },
+  glow: { position: 'absolute', width: 22, height: 22, borderRadius: 11, opacity: 0.28 },
   dotHit: { width: 24, height: 24, alignItems: 'center', justifyContent: 'center' },
 });

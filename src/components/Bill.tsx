@@ -73,7 +73,7 @@ export function Bill({ width }: { width: number }) {
           ]}
         >
           <Image source={NOTE} style={note} />
-          <View style={[StyleSheet.absoluteFill, { backgroundColor: C.ink, opacity: 0.16 }]} />
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: '#14202B', opacity: 0.16 }]} />
         </Animated.View>
       ))}
       <Animated.View

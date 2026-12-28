@@ -12,7 +12,7 @@ type Props = {
 };
 
 export function Button({ label, onPress, kind = 'primary', icon, disabled, style }: Props) {
-  const color = kind === 'primary' ? C.white : C.blue;
+  const color = kind === 'primary' ? C.white : C.link;
   return (
     <Pressable
       onPress={onPress}
@@ -48,6 +48,6 @@ const styles = StyleSheet.create({
   primary: { backgroundColor: C.blue, borderBottomWidth: 3, borderBottomColor: C.blueDark },
   primaryDown: { backgroundColor: C.blueDark, borderBottomColor: C.blueDark },
   secondary: { backgroundColor: C.blueSoft },
-  secondaryDown: { backgroundColor: '#D3E4F2' },
+  secondaryDown: { backgroundColor: C.raised },
   text: { fontSize: 16, fontWeight: '600' },
 });
