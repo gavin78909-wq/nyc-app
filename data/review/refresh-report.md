@@ -1,11 +1,11 @@
-# Daily deal check, 2026-12-26
+# Daily deal check, 2026-12-27
 
-Checked 677 of 677 places. 634 got a new "last checked" date.
+Checked 677 of 677 places. 633 got a new "last checked" date.
 
 | Status | Places |
 | --- | --- |
-| ok | 634 |
-| changed | 16 |
+| ok | 633 |
+| changed | 17 |
 | unreachable | 19 |
 | gone | 8 |
 
@@ -26,7 +26,7 @@ Reported closed, by app users or in the news, or the happy hour ended. Hidden fr
 - **Cornerstone Tavern** (`cornerstone-tavern-mideast`): Closed for good on Dec 20, 2026 (Our Town, What Now New York) [source](https://happy-hour.nyc/manhattan/midtown-east-happy-hour)
 - **The Brew Inn** (`brew-inn-gp`): Closed in October 2026 (Brooklyn Magazine) [source](https://happy-hour.nyc/bars-restaurants/the-brew-inn)
 
-## Changed (16)
+## Changed (17)
 
 Source page loaded but our prices/times were not all found. Check the page and edit data/deals.json if the deal changed.
 
@@ -40,6 +40,7 @@ Source page loaded but our prices/times were not all found. Check the page and e
 - **Jimmy's Corner** (`jimmys-corner-ts`): Not found on source: 11:30 AM, 2 AM, 4 AM and 2 more [source](https://secretnyc.co/best-dive-bars-in-nyc/)
 - **McSorley's Old Ale House** (`mcsorleys-ev`): Not found on source: Light or dark ale, per small mug (served in pairs: 2 for $8) $4, 11 AM, noon [source](https://secretnyc.co/best-dive-bars-in-nyc/)
 - **Mr. Biggs Bar & Grill** (`mr-biggs-hk`): Name not found on source page [source](https://tastingtable.com/1814596/best-affordable-cheap-bars-nyc)
+- **Tabaré** (`tabare-wburg`): Not found on source: Beers $4, House cocktails $7, Glass of wine $6 [source](https://happy-hour.nyc/bars-restaurants/tabare-williamsburg)
 - **Nerina** (`nerina-gp`): Not found on source: Greek beers (Voreia lager, pale ale, more) $5, Cocktails $10, Wines by the glass $10 and 1 more [source](https://nerinanyc.com/menus/happy-hour/)
 - **Lot 45** (`lot-45-bwk`): Name not found on source page [source](https://happy-hour.nyc/bars-restaurants/lot-45)
 - **Bar Fogo at Fogo de Chao** (`fogo-de-chao-dtbk`): Name not found on source page [source](https://fogodechao.com/location/brooklyn)
