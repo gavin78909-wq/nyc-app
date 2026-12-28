@@ -118,7 +118,11 @@ test('a bar added without a pin gets one, next to its address', () => {
 test('next door is used only after a yes, and pins set by hand stay', () => {
   const miss = [{ how: 'none', reason: 'not that number', nextDoor: { address: '4738 BROADWAY', latitude: 40.86487, longitude: -73.92815 } }];
   assert.equal(planMoves([bar()], miss).held.length, 1);
-  assert.equal(planMoves([bar()], miss, {}, new Set(['a'])).points.a.how, 'next door');
+  const yes = planMoves([bar()], miss, {}, new Set(['a']));
+  assert.equal(yes.points.a.how, 'next door');
+  const later = planMoves(yes.places, miss, yes.points); // the yes is remembered
+  assert.deepEqual([later.kept.length, later.held.length], [1, 0]);
+  assert.equal(planMoves([bar({ address: '9 Broadway, New York, NY 10004' })], miss, yes.points).held.length, 1);
 
   const byHand = { a: { ...saved.a, how: 'by hand', why: 'front doors' } };
   assert.equal(planMoves([bar()], [found(40.86, -73.92)], byHand).kept.length, 1);

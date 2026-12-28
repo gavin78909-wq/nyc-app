@@ -6,17 +6,17 @@ The pins were guessed from the street address when bars were added in batches. N
 
 ## What changed
 
-- 656 of 677 places moved to their real front door. The middle one moved 62 m.
-- 177 of them moved more than 100 m.
+- 669 of 677 places moved. The middle one moved 63 m.
+- 188 of them moved more than 100 m.
 - 8 were already right. One is the Met museum, which is set by hand because the building is four blocks long.
-- 13 were not moved. They need a yes from you (below).
+- 13 of the 669 waited for a yes from Gavin, who gave it on Dec 28, 2026 (below).
 - Names, prices, hours, areas and hidden bars are the same as before.
 
-## Need a look
+## The 13 that needed a yes
 
-These 10 would move over 400 m, so the script waits for a person. All 10 look right to move.
+These 10 moved over 400 m, so the script waited for a person.
 
-| Bar | Address | Would move | Second source |
+| Bar | Address | Moved | Second source |
 | --- | --- | --- | --- |
 | La'Mode BK | 1401 Bedford Ave, Brooklyn | 639 m | OpenTable lists this address |
 | Peek Inn | 38 Driggs Ave, Brooklyn | 604 m | OpenStreetMap, 2 m from the new spot |
@@ -29,26 +29,22 @@ These 10 would move over 400 m, so the script waits for a person. All 10 look ri
 | Casanova | 338 McGuinness Blvd, Brooklyn | 439 m | OpenStreetMap, 3 m |
 | The Seneca | 582 Seneca Ave, Ridgewood | 414 m | OpenStreetMap, 5 m |
 
-The city doesn't list these 3 house numbers. The best we can do is a few doors away.
+The city doesn't list these 3 house numbers. Their pins are a few doors away.
 
-| Bar | Address | Closest number | Would move |
+| Bar | Address | Pin is at number | Moved |
 | --- | --- | --- | --- |
 | Orion Bar | 157 Suydam St, Brooklyn | 159 | 132 m |
 | Two Hands | 262 Kent Ave, Brooklyn | 266 | 53 m |
 | The Shell Seafood Kitchen & Bar | 635 Amsterdam Ave, Manhattan | 641 | 49 m |
 
-To move all 13:
-
-```bash
-npm run locations -- --accept lamode-bk-crownheights,peek-inn,bar-freda-rdg,brooklyn-bagel-heyward-williamsburg,witching-hour-bwk,locksmith-bar-wh,la-cantina-heights-wh,salsa-greenpoint,casanova-gp,the-seneca-rdg,orion-bar-bwk,two-hands-wburg,the-shell-seafood-uws
-```
+Still to check: are Bar Freda and Salsa Greenpoint open?
 
 ## How it was checked
 
 - 413 of the bars are also on OpenStreetMap, close to their address. OpenStreetMap was only used to compare. Nothing from it was saved.
-- Standing at the bar, check-in (150 m) would work for 405 of those 413. Before, it was 356. Seven of the other 8 are in the list above. The last is Westville Chelsea: OpenStreetMap has it 260 m away, but OpenTable and AAA agree with our address.
+- Standing at the bar, check-in (150 m) would work for 412 of those 413. Before, it was 356. The last is Westville Chelsea: OpenStreetMap has it 260 m away, but OpenTable and AAA agree with our address.
 - 26 were read one by one: 8 or 9 each in Manhattan, Brooklyn and Queens. Tryon Public House was 319 m off and is now 4 m. Super Burrito was 68 m off and is now 5 m.
-- 38 bars now count toward a different neighborhood when you check in, because their old pin was over the line.
+- 39 bars now count toward a different neighborhood when you check in, because their old pin was over the line.
 
 ## Where the locations come from
 
@@ -57,3 +53,5 @@ New York City's AddressPoint list: https://data.cityofnewyork.us/d/uf93-f8nk. It
 Seven numbers were missing there and came from the city's GeoSearch (https://geosearch.planninglabs.nyc). It reads the city's property address list. Its site has no terms page.
 
 Nothing was saved from Google or Apple.
+
+The first 656 moves, bar by bar, are in `data/review/locations-report.md` in commit 7e37a3c. The report is rewritten on every run.

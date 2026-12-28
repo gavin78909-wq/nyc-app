@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T19:06:51.825Z",
+  "updatedAt": "2026-12-28T19:10:58.719Z",
   "places": [
     {
       "id": "hole-in-the-wall-wburg",
@@ -1447,8 +1447,8 @@
       "name": "Peek Inn",
       "area": "greenpoint",
       "address": "38 Driggs Ave, Brooklyn, NY 11222",
-      "latitude": 40.7231,
-      "longitude": -73.9476,
+      "latitude": 40.72354,
+      "longitude": -73.94046,
       "windows": [
         {
           "days": [1, 2, 3, 4, 5],
@@ -3468,8 +3468,8 @@
       "category": "happy-hour",
       "area": "williamsburg",
       "address": "262 Kent Ave, Brooklyn, NY 11249",
-      "latitude": 40.7155,
-      "longitude": -73.9662,
+      "latitude": 40.71596,
+      "longitude": -73.96638,
       "windows": [
         {
           "days": [0, 3, 4, 5, 6],
@@ -4111,8 +4111,8 @@
       "category": "happy-hour",
       "area": "greenpoint",
       "address": "40 Clifford Pl, Brooklyn, NY 11222",
-      "latitude": 40.7271,
-      "longitude": -73.9497,
+      "latitude": 40.72651,
+      "longitude": -73.95524,
       "windows": [
         {
           "days": [0, 1, 2, 3, 4, 5, 6],
@@ -5346,8 +5346,8 @@
       "category": "cheap-eats",
       "area": "williamsburg",
       "address": "7 Heyward St, Brooklyn, NY 11249",
-      "latitude": 40.7036,
-      "longitude": -73.9637,
+      "latitude": 40.69942,
+      "longitude": -73.95991,
       "windows": [
         {
           "days": [0, 1, 2, 3, 4],
@@ -16803,8 +16803,8 @@
       "category": "happy-hour",
       "area": "greenpoint",
       "address": "338 McGuinness Blvd, Brooklyn, NY 11222",
-      "latitude": 40.7305,
-      "longitude": -73.95,
+      "latitude": 40.73413,
+      "longitude": -73.95206,
       "windows": [
         {
           "days": [1, 2, 3, 4, 5],
@@ -18962,8 +18962,8 @@
       "category": "happy-hour",
       "area": "bushwick",
       "address": "1312 Decatur St, Brooklyn, NY 11207",
-      "latitude": 40.693,
-      "longitude": -73.911,
+      "latitude": 40.69112,
+      "longitude": -73.90509,
       "windows": [
         {
           "days": [0, 1, 2, 3, 4, 5, 6],
@@ -19424,8 +19424,8 @@
       "category": "happy-hour",
       "area": "bushwick",
       "address": "157 Suydam St, Brooklyn, NY 11221",
-      "latitude": 40.6993,
-      "longitude": -73.925,
+      "latitude": 40.69939,
+      "longitude": -73.92656,
       "windows": [
         {
           "days": [0, 2, 3, 4],
@@ -19792,8 +19792,8 @@
       "category": "happy-hour",
       "area": "ridgewood",
       "address": "582 Seneca Ave, Ridgewood, NY 11385",
-      "latitude": 40.7016,
-      "longitude": -73.907,
+      "latitude": 40.70429,
+      "longitude": -73.9104,
       "windows": [
         {
           "days": [1, 2, 3, 4, 5],
@@ -19942,8 +19942,8 @@
       "category": "happy-hour",
       "area": "ridgewood",
       "address": "801 Seneca Ave, Ridgewood, NY 11385",
-      "latitude": 40.7055,
-      "longitude": -73.901,
+      "latitude": 40.70151,
+      "longitude": -73.90527,
       "windows": [
         {
           "days": [1, 2, 3, 4, 5],
@@ -28176,8 +28176,8 @@
       "category": "happy-hour",
       "area": "washington-heights",
       "address": "4460 Broadway, New York, NY 10040",
-      "latitude": 40.8605,
-      "longitude": -73.929,
+      "latitude": 40.85677,
+      "longitude": -73.9324,
       "windows": [
         {
           "days": [1, 2, 3, 4],
@@ -28251,8 +28251,8 @@
       "category": "happy-hour",
       "area": "washington-heights",
       "address": "4463 Broadway, New York, NY 10040",
-      "latitude": 40.8608,
-      "longitude": -73.9286,
+      "latitude": 40.85734,
+      "longitude": -73.93254,
       "windows": [
         {
           "days": [1, 2, 3, 4, 5],
@@ -29612,8 +29612,8 @@
       "category": "happy-hour",
       "area": "upper-west-side",
       "address": "635 Amsterdam Ave, New York, NY 10025",
-      "latitude": 40.7905,
-      "longitude": -73.9726,
+      "latitude": 40.79092,
+      "longitude": -73.97244,
       "windows": [
         {
           "days": [0, 1, 2, 3, 4, 5, 6],
@@ -31955,8 +31955,8 @@
       "category": "happy-hour",
       "area": "crown-heights",
       "address": "1401 Bedford Ave, Brooklyn, NY 11216",
-      "latitude": 40.6696,
-      "longitude": -73.9551,
+      "latitude": 40.67518,
+      "longitude": -73.95327,
       "windows": [
         {
           "days": [2, 3, 4],

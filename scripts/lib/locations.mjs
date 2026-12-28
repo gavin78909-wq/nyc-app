@@ -39,7 +39,8 @@ export function planMoves(places, results, saved = {}, accept = new Set()) {
     }
 
     const r = results[i];
-    const yes = accept.has(id);
+    // A yes to next door lasts until the address changes.
+    const yes = accept.has(id) || (before?.how === 'next door' && before.address === address);
     const spot = r.point ?? (yes ? r.nextDoor : undefined);
     const how = r.point ? r.how : 'next door';
     const meters = spot && hasPin(place) ? Math.round(metersBetween(place, spot)) : undefined;
