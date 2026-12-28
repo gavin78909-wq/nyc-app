@@ -11,7 +11,7 @@ import { BarPicture } from '../../components/BarPicture';
 import { Button } from '../../components/Button';
 import { CENTER } from '../../components/Pins';
 import { useTabBarSpace } from '../../components/TabBar';
-import { NIGHT_MAP } from '../../components/nightMap';
+import { MAP_PROPS, ON_MAP, lookAt } from '../../components/mapLook';
 import { Empty, PageHeader, RoundButton, Segments } from '../../components/ui';
 import { AREA_LABEL, Place } from '../../data/deals';
 import { useApp } from '../../lib/AppState';
@@ -122,6 +122,7 @@ function hopWords(from: Place, to: Place) {
 
 /** The night on a map: numbered stops, joined in order. */
 function Route({ stops }: { stops: Place[] }) {
+  const look = lookAt(useApp().now);
   const lat = stops.map((p) => p.latitude);
   const lon = stops.map((p) => p.longitude);
   const [s, n, w, e] = [Math.min(...lat), Math.max(...lat), Math.min(...lon), Math.max(...lon)];
@@ -138,7 +139,7 @@ function Route({ stops }: { stops: Place[] }) {
         key={stops.map((p) => p.id).join()}
         style={StyleSheet.absoluteFill}
         initialRegion={region}
-        {...NIGHT_MAP}
+        {...MAP_PROPS[look]}
         scrollEnabled={false}
         zoomEnabled={false}
         rotateEnabled={false}
@@ -147,7 +148,7 @@ function Route({ stops }: { stops: Place[] }) {
         {stops.length > 1 && (
           <Polyline
             coordinates={stops.map(({ latitude, longitude }) => ({ latitude, longitude }))}
-            strokeColor={C.white}
+            strokeColor={ON_MAP[look].route}
             strokeWidth={2}
             lineDashPattern={[2, 6]}
           />

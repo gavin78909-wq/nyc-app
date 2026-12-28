@@ -220,7 +220,7 @@ function MapScene() {
       </View>
       {pins.map(([left, top, label, bg, fg]) => (
         <View key={`${left}`} style={[styles.pin, floating, { left, top }]}>
-          <PricePin label={label} bg={bg} fg={fg} big={bg === C.orange} />
+          <PricePin label={label} bg={bg} fg={fg} edge={C.page} big={bg === C.orange} />
         </View>
       ))}
       <View style={[styles.walk, floating]}>
