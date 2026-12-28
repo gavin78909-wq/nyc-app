@@ -6,7 +6,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 
 import { WRONG_REASONS, WrongReason } from '../lib/credits';
 import { POINTS } from '../lib/points';
 import { accountsEnabled } from '../lib/supabase';
-import { C } from '../theme';
+import { C, resting } from '../theme';
 import { AbeCircle } from './Abe';
 import { Button } from './Button';
 import { Icon } from './Icon';
@@ -151,6 +151,7 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 18,
     backgroundColor: C.white,
+    ...resting,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: C.line,
   },

@@ -41,7 +41,7 @@ export const FONT_FILES = {
   [F.bold]: require('../assets/fonts/BarlowCondensed-Bold.ttf'),
 };
 
-/** The one shadow, for things that float over the map. */
+/** For things that float over the map. */
 export const floating = Platform.select({
   android: { elevation: 4 },
   default: {
@@ -51,3 +51,17 @@ export const floating = Platform.select({
     shadowOffset: { width: 0, height: 2 },
   },
 });
+
+/** A deeper shadow, for paper: the bill, receipts and cards on the first pages. */
+export const lifted = Platform.select({
+  android: { elevation: 10 },
+  default: {
+    shadowColor: '#14202B',
+    shadowOpacity: 0.28,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 10 },
+  },
+});
+
+/** Cards on a page: just enough to sit above it. */
+export const resting = { boxShadow: '0 1px 2px rgba(20, 32, 43, 0.07), 0 6px 16px rgba(20, 32, 43, 0.09)' } as const;

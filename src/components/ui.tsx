@@ -3,7 +3,7 @@
 import { ReactNode } from 'react';
 import { Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { C, F, floating } from '../theme';
+import { C, F, floating, resting } from '../theme';
 import { Icon, IconName } from './Icon';
 
 /** Title band at the top of Plan, Rewards and Profile. */
@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
   segmentOn: { borderBottomColor: C.blue },
   segmentText: { fontSize: 16, fontWeight: '600', color: C.muted },
   round: { alignItems: 'center', justifyContent: 'center', ...floating },
-  card: { backgroundColor: C.white, borderRadius: 18, overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth, borderColor: C.line },
+  card: { backgroundColor: C.white, borderRadius: 18, overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth, borderColor: C.line, ...resting },
   section: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 26, marginBottom: 10 },
   sectionText: { fontFamily: F.bold, fontSize: 24, lineHeight: 28, color: C.ink },
   sectionRight: { fontSize: 13, color: C.muted },
