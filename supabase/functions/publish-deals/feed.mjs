@@ -25,3 +25,10 @@ export function nextFeed(main, live, now = new Date()) {
   }
   return { changed: true, body: JSON.stringify(feed), places: n, updatedAt: feed.updatedAt };
 }
+
+/** The commit main points at, from GitHub's list of branches (the reply to a git fetch). */
+export function mainCommit(refs) {
+  const sha = /([0-9a-f]{40}) refs\/heads\/main\n/.exec(refs)?.[1];
+  if (!sha) throw new Error('could not find main on GitHub');
+  return sha;
+}

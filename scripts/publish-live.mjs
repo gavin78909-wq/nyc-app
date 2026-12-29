@@ -6,7 +6,8 @@ import fs from 'node:fs';
 
 const { env } = JSON.parse(fs.readFileSync(new URL('../eas.json', import.meta.url), 'utf8')).build.production;
 const BASE = env.EXPO_PUBLIC_SUPABASE_URL;
-const want = JSON.stringify(JSON.parse(fs.readFileSync(new URL('../data/deals.json', import.meta.url), 'utf8')).places);
+const mine = JSON.parse(fs.readFileSync(new URL('../data/deals.json', import.meta.url), 'utf8'));
+const want = JSON.stringify(mine.places);
 
 // GitHub can serve the old file for about 5 minutes after a merge.
 for (let i = 0; i < 9; i++) {
@@ -19,8 +20,14 @@ for (let i = 0; i < 9; i++) {
     }
     console.log(res.status, await res.text());
     const live = await fetch(`${BASE}/storage/v1/object/public/feeds/deals.json?t=${Date.now()}`);
-    if (live.ok && JSON.stringify((await live.json()).places) === want) {
+    const feed = live.ok ? await live.json() : undefined;
+    if (feed && JSON.stringify(feed.places) === want) {
       console.log('Phones now get these deals.');
+      process.exit(0);
+    }
+    // Two merges close together: the later one is already out.
+    if (feed && Date.parse(feed.updatedAt) > Date.parse(mine.updatedAt)) {
+      console.log('Phones already get newer deals than these.');
       process.exit(0);
     }
   } catch (e) {

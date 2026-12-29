@@ -10,9 +10,9 @@
 // Needs the "feeds" bucket (supabase/migrations/0002_deals_feed.sql).
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { nextFeed } from './feed.mjs';
+import { mainCommit, nextFeed } from './feed.mjs';
 
-const SOURCE = 'https://raw.githubusercontent.com/gavin78909-wq/nyc-app/main/data/deals.json';
+const REPO = 'gavin78909-wq/nyc-app';
 
 // Supabase puts these here. The older name stops working in early 2027.
 const keys = Deno.env.get('SUPABASE_SECRET_KEYS');
@@ -21,7 +21,11 @@ const SECRET_KEY = keys ? JSON.parse(keys).default : Deno.env.get('SUPABASE_SERV
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return Response.json({ error: 'POST only' }, { status: 405 });
   try {
-    const res = await fetch(SOURCE);
+    // Ask for the exact commit: GitHub can serve an old copy of "main" for about 5 minutes.
+    const refs = await fetch(`https://github.com/${REPO}.git/info/refs?service=git-upload-pack`);
+    if (!refs.ok) throw new Error(`GitHub refs ${refs.status}`);
+    const commit = mainCommit(await refs.text());
+    const res = await fetch(`https://raw.githubusercontent.com/${REPO}/${commit}/data/deals.json`);
     if (!res.ok) throw new Error(`GitHub ${res.status}`);
     const main = await res.text();
 
