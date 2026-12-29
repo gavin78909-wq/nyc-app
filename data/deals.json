@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T16:39:50Z",
+  "updatedAt": "2026-12-29T16:41:27.411Z",
   "places": [
     {
       "id": "hole-in-the-wall-wburg",
@@ -1479,7 +1479,8 @@
       "freshness": {
         "status": "ok",
         "checkedAt": "2026-12-28T20:40:16Z"
-      }
+      },
+      "googlePlaceId": "ChIJO6OPZHBZwokRfsDSpYpkRRI"
     },
     {
       "id": "the-sefton",
@@ -4147,7 +4148,8 @@
       "freshness": {
         "status": "ok",
         "checkedAt": "2026-12-28T20:40:16Z"
-      }
+      },
+      "googlePlaceId": "ChIJkcJnHEpZwokRROXlc5I4ypQ"
     },
     {
       "id": "falansai",
@@ -5382,7 +5384,8 @@
         "status": "unreachable",
         "checkedAt": "2026-12-28T20:40:16Z",
         "note": "Source page didn't load"
-      }
+      },
+      "googlePlaceId": "ChIJp8PEe8JbwokRoj3MDjtq1-U"
     },
     {
       "id": "modern-bread-bagel-ues",
@@ -15782,7 +15785,8 @@
       "freshness": {
         "status": "ok",
         "checkedAt": "2026-12-28T20:40:16Z"
-      }
+      },
+      "googlePlaceId": "ChIJ8SboWOFbwokRiE1YzSAO4Qc"
     },
     {
       "id": "leo-wburg",
@@ -16832,7 +16836,8 @@
       "freshness": {
         "status": "ok",
         "checkedAt": "2026-12-28T20:40:16Z"
-      }
+      },
+      "googlePlaceId": "ChIJ58ZLPTlZwokR8xX47wFKjug"
     },
     {
       "id": "threes-brewing-gp",
@@ -19006,7 +19011,8 @@
       "freshness": {
         "status": "ok",
         "checkedAt": "2026-12-28T20:40:16Z"
-      }
+      },
+      "googlePlaceId": "ChIJv8gOfoldwokRV_GezFwAyDA"
     },
     {
       "id": "the-little-whiskey-bwk",
@@ -19827,7 +19833,8 @@
       "freshness": {
         "status": "ok",
         "checkedAt": "2026-12-28T20:40:16Z"
-      }
+      },
+      "googlePlaceId": "ChIJESqltthdwokRpRsWDfkJMGU"
     },
     {
       "id": "hellbender-rdg",
@@ -28239,7 +28246,8 @@
       "freshness": {
         "status": "ok",
         "checkedAt": "2026-12-28T20:40:16Z"
-      }
+      },
+      "googlePlaceId": "ChIJMzf8MQP0wokRNamMGq1OanA"
     },
     {
       "id": "locksmith-bar-wh",
@@ -28320,7 +28328,8 @@
       "freshness": {
         "status": "ok",
         "checkedAt": "2026-12-28T20:40:16Z"
-      }
+      },
+      "googlePlaceId": "ChIJ8eptJAP0wokRedQqUtMxdYM"
     },
     {
       "id": "fort-washington-public-house-wh",
@@ -31981,7 +31990,8 @@
       "freshness": {
         "status": "ok",
         "checkedAt": "2026-12-28T20:40:16Z"
-      }
+      },
+      "googlePlaceId": "ChIJ4VWOsJ1bwokRJjOdmZAAYK0"
     },
     {
       "id": "essence-bar-grill-crownheights",
