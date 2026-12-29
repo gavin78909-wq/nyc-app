@@ -197,6 +197,8 @@ Deals live in one file, [`data/deals.json`](data/deals.json). Every morning a fr
 
 **To change a deal yourself:** edit `data/deals.json` on GitHub (pencil icon), keep the `sourceUrl`, and commit to `main`. The job publishes it within a few minutes. If one drink has shorter hours than the bar's happy hour, give that item its own `"start"` and `"end"` (24-hour, like `"18:00"`). If a bar closed, set its `freshness` to `{ "status": "gone", "checkedAt": "...", "note": "where you read it" }`. It's hidden from the app and stays hidden.
 
+**Adding a bar, or changing an address?** Leave out `latitude` and `longitude` and run `npm run locations` in the `nyc-app` folder. It looks the address up in New York City's own free list and fills them in. If it isn't sure about one, it leaves it alone and tells you why. `npm test` fails when a pin is more than 50 m from its address. Don't copy pins from Google or Apple Maps: their terms limit saving them.
+
 Until the job has keys it only checks pages and opens the report. To switch on the live feed and app users' answers, follow [docs/deal-refresh.md](docs/deal-refresh.md) (about 10 minutes: run one SQL file and add 2 or 3 GitHub secrets).
 
 ---
@@ -209,7 +211,7 @@ Until the job has keys it only checks pages and opens the report. To switch on t
 2. Reads each place's own website and menu pages (skipping sites whose robots.txt says no).
 3. Has Claude pull out days, times, items and prices, with a word-for-word quote from the page, and checks the quote is really there.
 
-It never changes the app by itself. It writes `scripts/output/candidates-DATE.json` for you to review. Copy good ones into `data/deals.json` with their `sourceUrl`.
+It never changes the app by itself. It writes `scripts/output/candidates-DATE.json` for you to review. Copy good ones into `data/deals.json` with their `sourceUrl`, then run `npm run locations`.
 
 Setup: in Google Cloud, turn on **Places API (New)** and make an API key (restrict it to Places API; set a budget alert). Put it and your Claude key in `.env` as `GOOGLE_PLACES_API_KEY` and `ANTHROPIC_API_KEY`, then:
 
@@ -236,7 +238,9 @@ npm run collect -- --area greenpoint                         # the real thing
 | `src/lib/ask.ts` | Sends Ask AI questions to the server function. |
 | `src/components/` | Onboarding, bar cards, pins, bottom sheet, filters, time picker, price check, Ask AI. |
 | `supabase/` | Database setup (SQL) and the server functions: `ask-deals`, `bar-photo`, `delete-account`. |
+| `data/address-points.json` | Where the city says each bar's address is. Written by `npm run locations`; the tests compare every pin with it. |
 | `scripts/collect-deals.mjs` | The deal collector. |
+| `scripts/fix-locations.mjs` | Puts every pin at its street address (`npm run locations`). |
 | `scripts/refresh-deals.mjs` | The daily deal check (see "Keeping deals fresh automatically"). Tests: `npm test`. |
 | `src/data/spots.ts`, `src/lib/neighborhoods.ts`, `src/lib/levels.ts` | The neighborhood map from the starter app. |
 
@@ -254,7 +258,7 @@ npm run collect -- --area greenpoint                         # the real thing
 
 ### About the data
 
-Researched 10 Dec 2026 from [happy-hour.nyc](https://happy-hour.nyc) area pages (re-checked against bars' own menus in Oct to Nov 2026), [The Infatuation](https://www.theinfatuation.com/new-york/guides/the-best-brooklyn-happy-hours) and [Time Out](https://www.timeout.com/newyork/bars/the-best-happy-hours-in-nyc). Pins are placed from street addresses and can be off by about a block; the collector replaces them with exact Places coordinates. Spots whose source is over 90 days old, or that the daily check flags, show "Needs a check" so verifiers go there first.
+Researched 10 Dec 2026 from [happy-hour.nyc](https://happy-hour.nyc) area pages (re-checked against bars' own menus in Oct to Nov 2026), [The Infatuation](https://www.theinfatuation.com/new-york/guides/the-best-brooklyn-happy-hours) and [Time Out](https://www.timeout.com/newyork/bars/the-best-happy-hours-in-nyc). Pins come from New York City's own address list (`npm run locations`). Spots whose source is over 90 days old, or that the daily check flags, show "Needs a check" so verifiers go there first.
 
 Travel times are estimates (walk 4.8 km/h, Citi Bike 13 km/h, subway with walking and waiting). The Directions button gives the exact route.
 

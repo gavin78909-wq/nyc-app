@@ -6,7 +6,7 @@ Premise: beer $5 or less, cocktails (and well/house mixed drinks) $10 or less. 1
 
 - Every happy-hour.nyc area page for Manhattan, plus DUMBO and Long Island City, read on 2026-12-20. `lastChecked` is the page's "last updated" date, or 2026-12-20 when the page shows none.
 - Bars with cheap *regular* prices (category `all-day`) from Time Out (Feb 2026), Secret NYC (Feb 2025), Tasting Table (Mar 2025), Mashed (Nov 2025) and OpenTable.
-- Pins are estimated from street addresses (no geocoder reachable). The collector (`npm run collect`) replaces them with exact Google Places coordinates when it runs.
+- Pins were estimated from street addresses at first. On 2026-12-28 `npm run locations` replaced them with the city's own address points.
 - The fetch tool summarized pages rather than quoting them, so item labels are paraphrased. Prices and times were asked for venue by venue.
 
 ## Left out on purpose
