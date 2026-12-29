@@ -4,7 +4,8 @@ import { startTransition, useCallback, useEffect, useMemo, useRef, useState } fr
 import { Keyboard, Linking, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import MapView, { Marker, Region } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
+import { setStatusBarStyle } from 'expo-status-bar';
 
 import { AskAI } from '../../components/AskAI';
 import { BarCard } from '../../components/BarCard';
@@ -20,7 +21,7 @@ import { TONE } from '../../components/PriceTag';
 import { useTabBarSpace } from '../../components/TabBar';
 import { TimePicker } from '../../components/TimePicker';
 import { TimeSlider } from '../../components/TimeSlider';
-import { APPLE_MAPS, NIGHT_MAP } from '../../components/nightMap';
+import { APPLE_MAPS, MAP_PROPS, ON_MAP, lookAt } from '../../components/mapLook';
 import { RoundButton } from '../../components/ui';
 import { DEALS_REGION } from '../../config';
 import { AREA_LABEL, Place } from '../../data/deals';
@@ -145,6 +146,18 @@ export default function Discover() {
     );
   };
 
+  // ── Day or night, at the time on the slider ──
+  const look = lookAt(at);
+  const onMap = ON_MAP[look];
+  // The clock and battery sit on the map here, and on dark pages everywhere else.
+  const darkBar = look === 'day' && (app.stage === 'tour' || app.stage === 'done');
+  useFocusEffect(
+    useCallback(() => {
+      setStatusBarStyle(darkBar ? 'dark' : 'light');
+      return () => setStatusBarStyle('light');
+    }, [darkBar]),
+  );
+
   // ── Pins: a price where there's room, a dot where there isn't ──
   const [region, setRegion] = useState<Region>(DEALS_REGION);
   // Rounded, so panning (which wobbles the zoom a hair) doesn't reshuffle pins.
@@ -161,9 +174,11 @@ export default function Discover() {
     setPinsLive(true);
     const t = setTimeout(() => setPinsLive(false), 800);
     return () => clearTimeout(t);
-  }, [priced, region, pickedId]);
+  }, [priced, region, pickedId, look]);
 
   // Hundreds of pins, so they only redraw when they change.
+  /** Apple Maps recolors its pins. Google Maps needs new ones. */
+  const pinLook = APPLE_MAPS ? '' : look;
   const pickRef = useRef(pick);
   pickRef.current = pick;
   const pins = useMemo(
@@ -171,8 +186,8 @@ export default function Discover() {
       <>
           {later.map(({ place: p }) =>
             p.id === pickedId || !nearView(p, region) ? null : (
-              <Marker key={`later-${p.id}`} coordinate={p} anchor={CENTER} tracksViewChanges={false} zIndex={1} onPress={() => pickRef.current(p)}>
-                <Dot color={C.off} ring={C.page} size={9} />
+              <Marker key={`later-${pinLook}-${p.id}`} coordinate={p} anchor={CENTER} tracksViewChanges={false} zIndex={1} onPress={() => pickRef.current(p)}>
+                <Dot color={onMap.later} ring={onMap.edge} size={9} />
               </Marker>
             ),
           )}
@@ -184,7 +199,7 @@ export default function Discover() {
             return (
               <Marker
                 // A new key when it switches between dot and price, so the map redraws it.
-                key={`${isPriced ? 'price' : 'dot'}-${p.id}`}
+                key={`${isPriced ? 'price' : 'dot'}-${pinLook}-${p.id}`}
                 coordinate={p}
                 anchor={isPriced ? BOTTOM : CENTER}
                 centerOffset={isPriced ? PIN_UP : undefined}
@@ -193,16 +208,16 @@ export default function Discover() {
                 onPress={() => pickRef.current(p)}
               >
                 {isPriced ? (
-                  <PricePin label={formatPrice(best)} bg={tone.bg} fg={tone.fg} />
+                  <PricePin label={formatPrice(best)} bg={tone.bg} fg={tone.fg} edge={onMap.edge} />
                 ) : (
-                  <Dot color={isSuper ? C.orange : C.link} ring={C.page} size={11} glow />
+                  <Dot color={isSuper ? C.orange : onMap.on} ring={onMap.edge} size={11} glow />
                 )}
               </Marker>
             );
           })}
       </>
     ),
-    [on, later, region, priced, pickedId, pinsLive],
+    [on, later, region, priced, pickedId, pinsLive, onMap, pinLook],
   );
 
   // ── The list's sheet ──
@@ -218,7 +233,7 @@ export default function Discover() {
         style={StyleSheet.absoluteFill}
         initialRegion={DEALS_REGION}
         onRegionChangeComplete={setRegion}
-        {...NIGHT_MAP}
+        {...MAP_PROPS[look]}
         // Turning this on asks for your location, so not before onboarding has.
         showsUserLocation={app.stage === 'tour' || app.stage === 'done'}
         onPress={(e) => {
@@ -228,21 +243,21 @@ export default function Discover() {
         {pins}
         {picked && (
           <Marker
-            key={`picked-${picked.place.id}`}
+            key={`picked-${pinLook}-${picked.place.id}`}
             coordinate={picked.place}
             anchor={BOTTOM}
             centerOffset={BIG_PIN_UP}
             tracksViewChanges={pinsLive}
             zIndex={1000}
           >
-            <PricePin label={pinLabel(picked.best)} bg={C.white} fg={C.onOrange} big />
+            <PricePin label={pinLabel(picked.best)} {...onMap.picked} edge={onMap.edge} big />
           </Marker>
         )}
       </MapView>
 
       {/* Quiets the pins behind the status bar and search field. */}
       <View style={[styles.fade, { height: topH + 40 }]} pointerEvents="none">
-        <Fade top height={topH + 40} strength={0.92} />
+        <Fade top height={topH + 40} strength={0.92} color={onMap.edge} />
       </View>
 
       <View style={[styles.top, { paddingTop: insets.top + 8 }]} pointerEvents="box-none">

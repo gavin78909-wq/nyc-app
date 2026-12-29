@@ -4,17 +4,18 @@ import { memo, useRef } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import MapView, { Polygon, Region } from 'react-native-maps';
 import { AbeCircle } from './Abe';
-import { NIGHT_MAP } from './nightMap';
+import { MAP_PROPS, MapLook, lookAt } from './mapLook';
 import { NYC_REGION } from '../config';
 import { useApp } from '../lib/AppState';
-import { LEVEL_FILL, LEVEL_LABEL, LEVEL_STROKE, Level, levelFor, toNextLevel } from '../lib/levels';
+import { LEVEL_FILL, LEVEL_FILL_DAY, LEVEL_LABEL, LEVEL_STROKE, LEVEL_STROKE_DAY, Level, levelFor, toNextLevel } from '../lib/levels';
 import type { Neighborhood } from '../lib/neighborhoods';
 import { C, F } from '../theme';
 
 const START: Region = { ...NYC_REGION, latitude: 40.735, latitudeDelta: 0.2, longitudeDelta: 0.2 };
 
 export function MyMap({ bottomSpace }: { bottomSpace: number }) {
-  const { neighborhoods, neighborhoodsFailed: failed, checkIns, levels } = useApp();
+  const { neighborhoods, neighborhoodsFailed: failed, checkIns, levels, now } = useApp();
+  const look = lookAt(now);
   const map = useRef<MapView>(null);
   const visited = neighborhoods
     .map((n) => ({ n, visits: checkIns.filter((c) => c.neighborhoodCode === n.code) }))
@@ -31,10 +32,10 @@ export function MyMap({ bottomSpace }: { bottomSpace: number }) {
         ref={map}
         style={styles.map}
         initialRegion={START}
-        {...NIGHT_MAP}
+        {...MAP_PROPS[look]}
       >
         {neighborhoods.map((n) => (
-          <NeighborhoodShape key={n.code} neighborhood={n} level={levels.get(n.code) ?? 'unvisited'} />
+          <NeighborhoodShape key={n.code} neighborhood={n} level={levels.get(n.code) ?? 'unvisited'} look={look} />
         ))}
       </MapView>
       <FlatList
@@ -101,7 +102,7 @@ function regionOf(n: Neighborhood): Region {
 }
 
 const NeighborhoodShape = memo(
-  function NeighborhoodShape({ neighborhood, level }: { neighborhood: Neighborhood; level: Level }) {
+  function NeighborhoodShape({ neighborhood, level, look }: { neighborhood: Neighborhood; level: Level; look: MapLook }) {
     return (
       <>
         {neighborhood.shapes.map((shape, i) => (
@@ -109,15 +110,15 @@ const NeighborhoodShape = memo(
             key={i}
             coordinates={shape.outer}
             holes={shape.holes.length ? shape.holes : undefined}
-            fillColor={LEVEL_FILL[level]}
-            strokeColor={LEVEL_STROKE[level]}
+            fillColor={look === 'day' ? LEVEL_FILL_DAY[level] : LEVEL_FILL[level]}
+            strokeColor={look === 'day' ? LEVEL_STROKE_DAY[level] : LEVEL_STROKE[level]}
             strokeWidth={level === 'unvisited' ? 1 : 2}
           />
         ))}
       </>
     );
   },
-  (a, b) => a.neighborhood === b.neighborhood && a.level === b.level,
+  (a, b) => a.neighborhood === b.neighborhood && a.level === b.level && a.look === b.look,
 );
 
 function Stat({ value, label }: { value: string; label: string }) {

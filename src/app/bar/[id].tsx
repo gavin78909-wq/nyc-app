@@ -14,7 +14,7 @@ import { Fade } from '../../components/Fade';
 import { Icon } from '../../components/Icon';
 import { BIG_PIN_UP, BOTTOM, PricePin } from '../../components/Pins';
 import { VerifyCard } from '../../components/VerifyCard';
-import { NIGHT_MAP } from '../../components/nightMap';
+import { MAP_PROPS, ON_MAP, lookAt } from '../../components/mapLook';
 import { Card, RoundButton, Section } from '../../components/ui';
 import { AREA_LABEL, DealItem, Place } from '../../data/deals';
 import { useApp } from '../../lib/AppState';
@@ -64,6 +64,7 @@ const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
 function BarPage({ place }: { place: Place }) {
   const app = useApp();
   const { at, me } = app;
+  const look = lookAt(at);
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   // iPhone shows this as a card below the status bar, so it needs no room for it.
@@ -264,14 +265,14 @@ function BarPage({ place }: { place: Place }) {
               <MapView
                 style={StyleSheet.absoluteFill}
                 initialRegion={{ latitude: place.latitude, longitude: place.longitude, latitudeDelta: 0.008, longitudeDelta: 0.008 }}
-                {...NIGHT_MAP}
+                {...MAP_PROPS[look]}
                 scrollEnabled={false}
                 zoomEnabled={false}
                 rotateEnabled={false}
                 pitchEnabled={false}
               >
                 <Marker coordinate={place} anchor={BOTTOM} centerOffset={BIG_PIN_UP}>
-                  <PricePin label={row ? pinLabel(row.best) : place.name} bg={C.white} fg={C.onOrange} big />
+                  <PricePin label={row ? pinLabel(row.best) : place.name} {...ON_MAP[look].picked} edge={ON_MAP[look].edge} big />
                 </Marker>
               </MapView>
             </View>

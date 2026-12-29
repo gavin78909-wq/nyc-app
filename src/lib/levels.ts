@@ -50,3 +50,13 @@ export const LEVEL_STROKE: Record<Level, string> = {
   regular: '#6BBCF5',
   local: '#FFA347',
 };
+
+/** The same on the day map, where white wouldn't show. */
+export const LEVEL_FILL_DAY: Record<Level, string> = { ...LEVEL_FILL, unvisited: 'rgba(10,16,23,0.04)' };
+
+export const LEVEL_STROKE_DAY: Record<Level, string> = {
+  unvisited: 'rgba(10,16,23,0.24)',
+  spark: 'rgba(0,107,182,0.7)',
+  regular: '#006BB6',
+  local: '#C25F00',
+};
