@@ -49,6 +49,11 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
 
+      # Needs no keys. Does nothing until the publish-deals function is deployed.
+      - name: Update the live feed
+        if: github.event_name == 'push'
+        run: node scripts/publish-live.mjs
+
       - name: Check deals
         if: github.event_name != 'push'
         run: node scripts/refresh-deals.mjs
