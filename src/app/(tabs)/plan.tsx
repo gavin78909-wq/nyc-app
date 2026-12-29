@@ -1,31 +1,34 @@
-// Plan: the bars for one night, in the order their deals start, and the bars
-// you've saved.
+// Plan: build a night out, bar by bar, and find the bars you've saved.
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import MapView, { Marker, Polyline } from 'react-native-maps';
 import { AbeCircle } from '../../components/Abe';
 import { BarCard } from '../../components/BarCard';
-import { BarPicture } from '../../components/BarPicture';
 import { Button } from '../../components/Button';
 import { CENTER } from '../../components/Pins';
+import { PlanBuilder, Setup, barsAt, bestWhere, inWhere } from '../../components/PlanBuilder';
+import { PlanStopRow, hopWords } from '../../components/PlanStopRow';
+import { StopPicker } from '../../components/StopPicker';
 import { useTabBarSpace } from '../../components/TabBar';
+import { TimePicker } from '../../components/TimePicker';
 import { NIGHT_MAP } from '../../components/nightMap';
-import { Empty, PageHeader, RoundButton, Segments } from '../../components/ui';
-import { AREA_LABEL, Place } from '../../data/deals';
+import { Empty, PageHeader, Segments } from '../../components/ui';
+import { Place } from '../../data/deals';
 import { useApp } from '../../lib/AppState';
-import { dealOnNight, formatDuration, formatPrice, formatTime, tierFor, travelMinutes } from '../../lib/deals';
+import { formatDuration, formatTime } from '../../lib/deals';
 import { needsCheck } from '../../lib/feedCore';
 import { sharePlan } from '../../lib/links';
-import { dayOf, nightName } from '../../lib/nights';
+import { dayOf, nightName, nightOf } from '../../lib/nights';
+import { DEFAULT_START, NightPlan, STAY_MIN, betterOrder, buildNight, costOf, defaultTime, optionsAfter, schedule } from '../../lib/plan';
 import { rowFor } from '../../lib/rows';
+import { minutesFor, timeOnDay } from '../../lib/times';
 import { C, F } from '../../theme';
 
 const openBar = (p: Place) => router.push(`/bar/${p.id}`);
 
 export default function Plan() {
-  const { plan, now } = useApp();
   const [tab, setTab] = useState<'plan' | 'saved'>('plan');
   const { space } = useTabBarSpace();
   return (
@@ -33,7 +36,7 @@ export default function Plan() {
       <PageHeader title="Plan">
         <Segments
           options={[
-            { key: 'plan', label: nightName(plan.night, now) },
+            { key: 'plan', label: 'Your night' },
             { key: 'saved', label: 'Saved' },
           ]}
           value={tab}
@@ -48,76 +51,214 @@ export default function Plan() {
 }
 
 function Night() {
-  const { plan, byId, clearPlan, togglePlan, now } = useApp();
-  const places = plan.ids.flatMap((id) => byId.get(id) ?? []);
-  const day = dayOf(plan.night);
-  const stops = places
-    .flatMap((p) => dealOnNight(p, day, now) ?? [])
-    .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime() || a.endsAt.getTime() - b.endsAt.getTime());
-  const others = places.filter((p) => !stops.some((s) => s.place.id === p.id));
-  const name = nightName(plan.night, now);
+  const { plan, setPlan, clearPlan, togglePlan, places, byId, saved, me, now, when } = useApp();
+  const stops = useMemo(() => schedule(plan, plan.ids.flatMap((id) => byId.get(id) ?? [])), [plan, byId]);
 
-  if (places.length === 0) {
+  const order = stops.map((s) => s.place.id);
+
+  // ── What Abe was asked for. Until you choose, it follows Discover's time and where you are ──
+  const [chosen, setChosen] = useState<Partial<Setup>>({});
+  const late = now.getTime() - 30 * 60000;
+  const time = [chosen.time, when].find((t) => t && t.getTime() > late) ?? defaultTime(now);
+  const drink = chosen.drink ?? 'best';
+  const guess = useMemo(
+    () => (plan.ids.length ? 'near' : bestWhere(barsAt(places, new Date(time.getTime()), drink), me)),
+    // `time` is a new date each minute, but only a new time matters.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [plan.ids.length === 0, places, time.getTime(), drink, me],
+  );
+  const setup: Setup = { time, where: chosen.where ?? guess, drink, stops: chosen.stops ?? 3 };
+
+  /** The bars Abe has already shown, and what he was asked for when he did. */
+  const [shown, setShown] = useState<{ setup: Setup; ids: string[]; found: number; same: boolean }>();
+  const [editing, setEditing] = useState(false);
+  const [picking, setPicking] = useState<number>();
+  const [timing, setTiming] = useState(false);
+
+  const taste = { drink: plan.drink ?? 'best', saved, unsure: (p: Place) => needsCheck(p, now) };
+
+  const build = (s: Setup, seen: string[]) => {
+    const at = { night: nightOf(s.time), start: minutesFor(s.time) };
+    const ids = buildNight(at, inWhere(places, s.where, me), places, s.stops, { ...taste, drink: s.drink, seen: new Set(seen) });
+    if (!ids.length) return;
+    setShown({ setup: s, ids: [...seen, ...ids], found: ids.length, same: ids.join() === order.join() });
+    setEditing(false);
+    setPlan({ ...at, ids, drink: s.drink });
+  };
+
+  const startOver = () => {
+    setShown(undefined);
+    setEditing(false);
+    clearPlan();
+  };
+
+  // ── Picking a bar for stop `picking`: a new last one, or instead of the one that's there ──
+  const base: NightPlan = plan.ids.length ? plan : { night: nightOf(time), start: minutesFor(time), ids: [], drink };
+  const picker = picking !== undefined && (
+    <Picking
+      stops={stops}
+      index={picking}
+      base={base}
+      // The first bar can be anywhere, but start with the area you chose.
+      closeTo={plan.ids.length ? [] : inWhere(places, setup.where, me).map((p) => p.id)}
+      onPick={(p) => {
+        setShown((s) => s && { ...s, same: false });
+        setPlan({ ...base, ids: [...order.slice(0, picking), p.id, ...order.slice(picking + 1)] });
+        setPicking(undefined);
+      }}
+      onClose={() => setPicking(undefined)}
+    />
+  );
+
+  if (stops.length === 0) {
     return (
-      <Empty
-        art={<AbeCircle size={190} />}
-        title="Put Abe to work tonight"
-        lines={[
-          ['plus', 'Tap + on a bar to add it'],
-          ['clock', "We'll put them in happy hour order"],
-          ['share', 'Send the list to your friends'],
-        ]}
-      >
-        <Button label="Find bars" onPress={() => router.navigate('/')} style={{ alignSelf: 'stretch' }} />
-      </Empty>
+      <>
+        <PlanBuilder
+          setup={setup}
+          onChange={(s) => setChosen((c) => ({ ...c, ...s }))}
+          places={places}
+          me={me}
+          now={now}
+          onBuild={() => build(setup, [])}
+          onPick={() => setPicking(0)}
+        />
+        {picker}
+      </>
     );
   }
 
+  const day = dayOf(plan.night);
+  const name = nightName(plan.night, now);
+  const last = stops[stops.length - 1];
+  const leave = (i: number) => new Date(stops[i].arrive.getTime() + STAY_MIN * 60000);
+  const cost = costOf(stops);
+  const better = betterOrder(plan, byId);
+  const move = (i: number) => {
+    const ids = [...order];
+    [ids[i - 1], ids[i]] = [ids[i], ids[i - 1]];
+    setPlan({ ...plan, ids });
+  };
+
   return (
     <>
-      {stops.length > 0 && <Route stops={stops.map((s) => s.place)} />}
-      <Text style={styles.title} accessibilityRole="header">
-        {name}, {places.length} {places.length === 1 ? 'bar' : 'bars'}
-      </Text>
+      <Route stops={stops.map((s) => s.place)} />
+      <View style={styles.titleRow}>
+        <Text style={styles.title} accessibilityRole="header">
+          {name}, {stops.length} {stops.length === 1 ? 'bar' : 'bars'}
+        </Text>
+        <Pressable onPress={() => setEditing(!editing)} hitSlop={12} accessibilityRole="button">
+          <Text style={styles.link}>{editing ? 'Done' : 'Edit'}</Text>
+        </Pressable>
+      </View>
       <Text style={styles.date}>
-        {day.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
-        {stops.length > 1 && ', earliest first'}
+        {day.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}, {formatTime(stops[0].arrive)} to about{' '}
+        {formatTime(leave(stops.length - 1))}.{cost > 0 && ` One drink at each is $${Number.isInteger(cost) ? cost : cost.toFixed(2)} before tip.`}
       </Text>
-      {stops.map((s, i) => {
-        const before = stops[i - 1]?.place;
-        return (
-          <View key={s.place.id}>
-            {before && <Text style={styles.hop}>{hopWords(before, s.place)}</Text>}
-            <Stop
-              place={s.place}
-              time={`${formatTime(s.startsAt)} to ${formatTime(s.endsAt)}`}
-              price={formatPrice(s.best)}
-              isSuper={tierFor(s.best) === 'steal'}
-              drink={s.best.label}
-              number={i + 1}
-              over={s.endsAt <= now}
-              onRemove={() => togglePlan(s.place.id)}
-            />
-          </View>
-        );
-      })}
-      {others.map((p) => (
-        <View key={p.id} style={{ marginTop: 14 }}>
-          <Stop place={p} time={`No deal on ${day.toLocaleDateString('en-US', { weekday: 'long' })}s`} onRemove={() => togglePlan(p.id)} />
+      <Pressable onPress={() => setTiming(true)} hitSlop={8} style={styles.when} accessibilityRole="button">
+        <Text style={styles.link}>Change the time</Text>
+      </Pressable>
+
+      {shown && !shown.same && shown.found < shown.setup.stops && shown.found === stops.length && (
+        <Text style={styles.note}>
+          Abe only found {stops.length === 1 ? 'one bar' : `${stops.length} bars`} that fit. An earlier start usually finds more.
+        </Text>
+      )}
+      {shown?.same && <Text style={styles.note}>That's the best Abe can do for then and there. Another time or neighborhood gives him more to work with.</Text>}
+      {better && (
+        <View style={styles.fix}>
+          <Text style={styles.fixText}>A different order fits these deals better.</Text>
+          <Pressable onPress={() => setPlan({ ...plan, ids: better })} hitSlop={12} accessibilityRole="button">
+            <Text style={styles.link}>Fix the order</Text>
+          </Pressable>
+        </View>
+      )}
+
+      {stops.map((s, i) => (
+        <View key={s.place.id}>
+          {s.hop && (
+            <Text style={styles.hop}>
+              {hopWords(s.hop)}
+              {s.wait >= 10 && `, then ${formatDuration(s.wait)} until its deal starts`}
+            </Text>
+          )}
+          <PlanStopRow
+            stop={s}
+            number={i + 1}
+            over={leave(i) <= now}
+            editing={editing}
+            onOpen={() => openBar(s.place)}
+            onSwap={() => setPicking(i)}
+            onRemove={() => togglePlan(s.place.id)}
+            onEarlier={i > 0 ? () => move(i) : undefined}
+          />
         </View>
       ))}
-      <Button label="Share with friends" icon="share" onPress={() => sharePlan(name, stops, others)} style={{ marginTop: 22 }} />
-      <Pressable onPress={clearPlan} style={styles.clear} accessibilityRole="button">
-        <Text style={styles.clearText}>Clear the plan</Text>
-      </Pressable>
+
+      <Button label="Add a bar" icon="plus" kind="secondary" onPress={() => setPicking(stops.length)} style={{ marginTop: 22 }} />
+      <Button label="Share with friends" icon="share" onPress={() => sharePlan(name, stops)} style={{ marginTop: 10 }} />
+      <View style={styles.bottom}>
+        {shown && (
+          <Pressable onPress={() => build(shown.setup, shown.ids)} hitSlop={8} accessibilityRole="button">
+            <Text style={styles.link}>Try different bars</Text>
+          </Pressable>
+        )}
+        <Pressable onPress={startOver} hitSlop={8} accessibilityRole="button">
+          <Text style={[styles.link, { color: C.muted }]}>Start over</Text>
+        </Pressable>
+      </View>
+
+      {picker}
+      {timing && (
+        <TimePicker
+          visible
+          value={timeOnDay(day, plan.start ?? DEFAULT_START)}
+          onChange={(d) => setPlan({ ...plan, night: nightOf(d ?? now), start: minutesFor(d ?? now) })}
+          onClose={() => setTiming(false)}
+          countAt={(d) =>
+            d.getTime() < late ? 0 : schedule({ ...plan, night: nightOf(d), start: minutesFor(d) }, stops.map((s) => s.place)).filter((s) => s.best).length
+          }
+          action={(n) => (n === stops.length ? 'Start then, every deal is on' : `Start then, ${n} of ${stops.length} deals on`)}
+        />
+      )}
     </>
   );
 }
 
-/** "8 min walk", or the train when it's far. */
-function hopWords(from: Place, to: Place) {
-  const t = travelMinutes(from, to);
-  return t.walk <= 20 || t.walk <= t.transit ? `${formatDuration(t.walk)} walk` : `${formatDuration(t.transit)} by transit`;
+type PickingProps = {
+  stops: ReturnType<typeof schedule>;
+  index: number;
+  base: NightPlan;
+  /** Bars to list first. */
+  closeTo: string[];
+  onPick: (p: Place) => void;
+  onClose: () => void;
+};
+
+function Picking({ stops, index, base, closeTo, onPick, onClose }: PickingProps) {
+  const { places, saved, now } = useApp();
+  const before = stops[index - 1];
+  const options = useMemo(() => {
+    const taken = new Set(base.ids);
+    const all = optionsAfter(
+      before,
+      base,
+      places.filter((p) => !taken.has(p.id)),
+      { drink: base.drink ?? 'best', saved, unsure: (p) => needsCheck(p, now) },
+    );
+    const first = new Set(closeTo);
+    return first.size ? [...all.filter((o) => first.has(o.place.id)), ...all.filter((o) => !first.has(o.place.id))] : all;
+    // Worked out once: the list shouldn't move while you're reading it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return (
+    <StopPicker
+      title={stops[index] ? `Instead of ${stops[index].place.name}` : before ? 'Where next?' : 'Where first?'}
+      sub={before ? `Cheap when you'd get there from ${before.place.name}` : `Cheap at ${formatTime(timeOnDay(dayOf(base.night), base.start ?? DEFAULT_START))}, best first`}
+      options={options}
+      onPick={onPick}
+      onClose={onClose}
+    />
+  );
 }
 
 /** The night on a map: numbered stops, joined in order. */
@@ -166,43 +307,6 @@ function Route({ stops }: { stops: Place[] }) {
   );
 }
 
-type StopProps = {
-  place: Place;
-  time: string;
-  price?: string;
-  isSuper?: boolean;
-  drink?: string;
-  number?: number;
-  over?: boolean;
-  onRemove: () => void;
-};
-
-function Stop({ place, time, price = '', isSuper, drink, number, over, onRemove }: StopProps) {
-  const off = !drink || over;
-  return (
-    <View style={styles.stop}>
-      <Pressable
-        style={styles.stopMain}
-        onPress={() => openBar(place)}
-        accessibilityRole="button"
-        accessibilityLabel={`${number ? `Stop ${number}, ` : ''}${place.name}. ${time}. ${price} ${drink ?? ''}`}
-      >
-        <BarPicture id={place.id} price={drink ? price : 'None'} tone={off ? 'off' : isSuper ? 'super' : 'on'} size={84} />
-        <View style={{ flex: 1 }}>
-          <Text style={[styles.time, !drink && { color: C.warnText }]}>{over ? `Ended, was ${time}` : time}</Text>
-          <Text style={styles.name} numberOfLines={2}>
-            {place.name}
-          </Text>
-          <Text style={styles.sub} numberOfLines={2}>
-            {[drink && `${price} ${drink}`.trim(), AREA_LABEL[place.area]].filter(Boolean).join(', ')}
-          </Text>
-        </View>
-      </Pressable>
-      <RoundButton icon="close" name={`Remove ${place.name}`} size={32} bg={C.fill} color={C.muted} onPress={onRemove} />
-    </View>
-  );
-}
-
 function Saved() {
   const { saved, byId, at, me, now, plan, togglePlan } = useApp();
   const rows = saved.flatMap((id) => {
@@ -245,14 +349,14 @@ const styles = StyleSheet.create({
   map: { height: 210, borderRadius: 20, overflow: 'hidden', marginBottom: 18, backgroundColor: C.card },
   pin: { width: 32, height: 32, borderRadius: 16, borderWidth: 2, borderColor: C.white, backgroundColor: C.blue, alignItems: 'center', justifyContent: 'center' },
   pinText: { fontFamily: F.bold, fontSize: 19, lineHeight: 23, color: C.white },
-  title: { fontFamily: F.bold, fontSize: 38, lineHeight: 42, color: C.ink },
-  date: { fontSize: 16, lineHeight: 21, color: C.muted, marginTop: 2, marginBottom: 18 },
-  stop: { flexDirection: 'row', alignItems: 'center' },
-  stopMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 14, paddingRight: 10 },
-  time: { fontSize: 14, fontWeight: '700', color: C.link },
-  name: { fontSize: 18, fontWeight: '700', color: C.ink, marginTop: 1 },
-  sub: { fontSize: 14, lineHeight: 19, color: C.muted, marginTop: 1 },
+  titleRow: { flexDirection: 'row', alignItems: 'baseline', gap: 12 },
+  title: { flex: 1, fontFamily: F.bold, fontSize: 38, lineHeight: 42, color: C.ink },
+  date: { fontSize: 16, lineHeight: 22, color: C.muted, marginTop: 2 },
+  when: { alignSelf: 'flex-start', marginTop: 6, marginBottom: 20 },
+  link: { fontSize: 16, fontWeight: '600', color: C.link },
+  note: { fontSize: 15, lineHeight: 20, color: C.text, marginBottom: 16 },
+  fix: { backgroundColor: C.warnFill, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, gap: 6, marginBottom: 18 },
+  fixText: { fontSize: 15, lineHeight: 20, color: C.warnText },
   hop: { fontSize: 13, color: C.muted, marginLeft: 41, paddingLeft: 14, borderLeftWidth: 2, borderLeftColor: C.raised, paddingVertical: 4, marginVertical: 5 },
-  clear: { alignItems: 'center', paddingVertical: 16 },
-  clearText: { fontSize: 16, fontWeight: '600', color: C.muted },
+  bottom: { flexDirection: 'row', justifyContent: 'center', gap: 32, paddingVertical: 18 },
 });

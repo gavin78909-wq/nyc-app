@@ -15,9 +15,13 @@ type Props = {
   onClose: () => void;
   /** How many bars have a deal on at that time. */
   countAt: (d: Date) => number;
+  /** What the button says for that many. */
+  action?: (count: number) => string;
 };
 
-export function TimePicker({ visible, value, onChange, onClose, countAt }: Props) {
+const show = (n: number) => `Show ${n} ${n === 1 ? 'bar' : 'bars'}`;
+
+export function TimePicker({ visible, value, onChange, onClose, countAt, action = show }: Props) {
   // Before 4 AM it's still last night, so the list starts there.
   const lateNight = new Date().getHours() < 4;
   const days = nextDays(7, lateNight ? -1 : 0);
@@ -97,7 +101,7 @@ export function TimePicker({ visible, value, onChange, onClose, countAt }: Props
         </ScrollView>
 
         <Button
-          label={count === 0 ? 'Nothing on then' : `Show ${count} ${count === 1 ? 'bar' : 'bars'}`}
+          label={count === 0 ? 'Nothing on then' : action(count)}
           disabled={count === 0}
           onPress={() => {
             onChange(picked);

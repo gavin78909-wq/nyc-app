@@ -76,7 +76,8 @@ export function FilterSheet({ value, onChange, onClose, count }: Props) {
 
 type ChoiceProps<T extends string> = { options: readonly { key: T; label: string }[]; value: T; onChange: (k: T) => void };
 
-function Choice<T extends string>({ options, value, onChange }: ChoiceProps<T>) {
+/** A few options side by side. */
+export function Choice<T extends string>({ options, value, onChange }: ChoiceProps<T>) {
   return (
     <View style={styles.choices}>
       {options.map((o) => {

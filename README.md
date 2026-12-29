@@ -4,7 +4,7 @@ The app is called **Five Dollar Pint**: beer for $5 or less and cocktails for $1
 or less in New York, on one map. Every deal links to where it was found and says when it was last checked.
 
 - **Discover:** the map and list of what's on now, or on the day and time you pick.
-- **Plan:** a night out, bar by bar, that you can send to friends. Saved bars live here too.
+- **Plan:** say when, where and what you're drinking, and Abe lines up a night: bars a short walk apart, each with its deal still on when you get there. Swap, move or add bars, then send it to friends. Saved bars live here too.
 - **Rewards:** points for keeping prices right, and the neighborhood map you fill in by checking in.
 - **Profile:** sign in with Apple or Google, alerts, and settings.
 
@@ -30,7 +30,7 @@ Scan the QR code with your iPhone Camera (it opens Expo Go). If Expo asks you to
 1. Answer the 21+ question, then go through location, alerts and the short tour.
 2. Tap a price pin, or pull up the list. Orange = Super deal, blue = on now, grey dot = later.
 3. Tap the day or time at the top and pick, say, Friday 7 PM.
-4. Tap **+** on a few bars, then open **Plan** and share it.
+4. Open **Plan**, tap **Build my night**, swap a bar and share it. Bars you add with **+** on Discover land there too.
 5. On a bar's page, answer "Is this still right?" to earn points.
 6. Sign-in buttons show up once you add the keys below. Profile has "Replay the tour".
 

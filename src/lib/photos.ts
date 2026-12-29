@@ -66,19 +66,54 @@ async function load(placeId: string): Promise<Photo | undefined> {
   };
 }
 
-/** The photo, once it's here. Pass `want: false` to not ask Google for one yet. */
-export function usePhoto(place: Place, want = true): Photo | undefined {
+/** What came back, so a card that scrolls off and returns has its photo from the first frame. */
+const known = new Map<string, Photo | undefined>();
+
+function ask(id: string): Promise<Photo | undefined> {
+  let asked = loaded.get(id);
+  if (!asked) {
+    asked = load(id)
+      .catch(() => undefined)
+      .then((p) => {
+        // Not after a network hiccup, which is tried again.
+        if (loaded.has(id)) known.set(id, p);
+        return p;
+      });
+    loaded.set(id, asked);
+  }
+  return asked;
+}
+
+/**
+ * The photo, once it's here. `loading` means one may still come, so leave room for it.
+ * Pass `want: false` to not ask Google for one yet.
+ */
+export function usePhoto(place: Place, want = true): { photo?: Photo; loading: boolean } {
   const kept = keptPhoto(place.id);
   const id = kept ? undefined : place.googlePlaceId;
-  const [photo, setPhoto] = useState<{ id: string; photo?: Photo }>();
+  const [answer, setAnswer] = useState<{ id: string; photo?: Photo }>();
   useEffect(() => {
-    if (!id || !want) return;
+    if (!id || !want || known.has(id)) return;
     let stop = false;
-    if (!loaded.has(id)) loaded.set(id, load(id).catch(() => undefined));
-    loaded.get(id)!.then((p) => !stop && setPhoto({ id, photo: p }));
+    ask(id).then((photo) => !stop && setAnswer({ id, photo }));
     return () => {
       stop = true;
     };
   }, [id, want]);
-  return kept ?? (photo && photo.id === id ? photo.photo : undefined);
+  if (kept) return { photo: kept, loading: false };
+  if (!id) return { loading: false };
+  if (known.has(id)) return { photo: known.get(id), loading: false };
+  if (answer?.id === id) return { photo: answer.photo, loading: false };
+  return { loading: !off };
+}
+
+const roomFor = new Map<string, boolean>();
+
+/**
+ * Whether a bar's card has a place for a photo. Decided the first time the card
+ * shows and then kept, so cards never change height while you scroll.
+ */
+export function keepsPhotoRoom(placeId: string, mayHavePhoto: boolean): boolean {
+  if (!roomFor.has(placeId)) roomFor.set(placeId, mayHavePhoto);
+  return roomFor.get(placeId)!;
 }
