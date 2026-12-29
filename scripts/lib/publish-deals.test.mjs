@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { nextFeed } from '../../supabase/functions/publish-deals/feed.mjs';
+import { mainCommit, nextFeed } from '../../supabase/functions/publish-deals/feed.mjs';
 
 const NOW = new Date('2026-12-30T12:00:00Z');
 const feed = (updatedAt, ...ids) => JSON.stringify({ version: 1, updatedAt, places: ids.map((id) => ({ id })) });
@@ -27,4 +27,10 @@ test('a broken or half-empty file never replaces a good feed', () => {
   assert.throws(() => nextFeed('{', live, NOW));
   assert.throws(() => nextFeed(feed('2026-12-30T00:00:00Z'), live, NOW));
   assert.throws(() => nextFeed(feed('2026-12-30T00:00:00Z', 'a'), live, NOW), /not publishing/);
+});
+
+test('finds the commit main is on, not another branch', () => {
+  const [a, b] = ['a'.repeat(40), 'b'.repeat(40)];
+  assert.equal(mainCommit(`003d${a} refs/heads/fix/main\n003d${b} refs/heads/main\n0000`), b);
+  assert.throws(() => mainCommit(`003d${a} refs/heads/main-2\n`));
 });
