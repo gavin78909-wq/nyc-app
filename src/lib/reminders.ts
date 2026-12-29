@@ -1,5 +1,5 @@
 // Which alerts to set, worked out on the phone (nothing is sent to a server):
-//   - every bar on your plan, half an hour before its deal starts
+//   - every bar on your plan, half an hour before you're due there
 //   - at most one saved bar a day for the coming week
 
 import { nightOf } from './nights.ts';
@@ -20,7 +20,7 @@ export function remindersFor(plan: Start[], saved: Start[], now: Date): Reminder
     out.push({ id: s.id, at, title: `${s.name} at ${time(s.startsAt)}`, body });
     taken.add(nightOf(s.startsAt));
   };
-  for (const s of plan) add(s, "It's on your plan. Cheap drinks start in 30 minutes.");
+  for (const s of plan) add(s, "It's on your plan, 30 minutes from now.");
   const soonest = [...saved].sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime());
   for (const s of soonest) {
     if (taken.has(nightOf(s.startsAt))) continue;

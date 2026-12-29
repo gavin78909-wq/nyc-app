@@ -242,7 +242,7 @@ function AlertScene() {
     <View style={{ width: '100%', maxWidth: 350 }} accessible accessibilityRole="image" accessibilityLabel="Examples of the alerts: a saved bar, and a bar on your plan">
       {[
         ['Your saved bar at 5 PM', 'A bar you saved. Cheap drinks start in 30 minutes.', '4:30 PM', '2.5deg'],
-        ['First stop at 7 PM', "It's on your plan. Cheap drinks start in 30 minutes.", '6:30 PM', '-3deg'],
+        ['First stop at 7 PM', "It's on your plan, 30 minutes from now.", '6:30 PM', '-3deg'],
       ].map(([title, body, at, rotate], i) => (
         <View key={at} style={[styles.card, styles.alert, lifted, { transform: [{ rotate }], marginTop: i ? 16 : 0 }]}>
           <Image source={require('../../assets/icon.png')} style={styles.appIcon} />
@@ -300,7 +300,7 @@ const STEPS = [
     route: '/plan',
     tab: 1,
     title: 'Line up your night',
-    text: 'Bars you add with + land here in happy hour order. Send the plan to your friends.',
+    text: "Pick a time and a neighborhood, and I'll line up the bars. Change any stop, then send it to your friends.",
   },
   {
     route: '/rewards',

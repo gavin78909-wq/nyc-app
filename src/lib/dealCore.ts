@@ -349,11 +349,8 @@ export type NightDeal = { place: Place; startsAt: Date; endsAt: Date; best: Deal
 /** A night runs from 6 AM to 6 AM, so a 2 AM deal belongs to the night before. */
 const NIGHT_START_MIN = 6 * 60;
 
-/**
- * The deal a place has on that night (`day` is any time that day), if any.
- * With more than one, it's the first that isn't over by `now`.
- */
-export function dealOnNight(place: Place, day: Date, now: Date): NightDeal | undefined {
+/** The deals a place has on that night (`day` is any time that day), earliest first. */
+export function dealsOnNight(place: Place, day: Date): NightDeal[] {
   const deals: NightDeal[] = [];
   for (const offset of [0, 1]) {
     const date = new Date(day.getFullYear(), day.getMonth(), day.getDate() + offset);
@@ -373,7 +370,12 @@ export function dealOnNight(place: Place, day: Date, now: Date): NightDeal | und
       }
     }
   }
-  deals.sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime());
+  return deals.sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime());
+}
+
+/** That night's deal, if any. With more than one, it's the first that isn't over by `now`. */
+export function dealOnNight(place: Place, day: Date, now: Date): NightDeal | undefined {
+  const deals = dealsOnNight(place, day);
   return deals.find((d) => d.endsAt > now) ?? deals.at(-1);
 }
 
