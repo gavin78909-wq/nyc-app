@@ -67,6 +67,24 @@ GitHub repo → **Settings** → **Actions** → **General** → at the bottom, 
 "Workflow permissions", tick **Allow GitHub Actions to create and approve pull
 requests** → **Save**.
 
+## The live feed without keys on GitHub
+
+The simplest way to turn on the live feed. A small Supabase function,
+`publish-deals`, copies `data/deals.json` from `main` to the feed after each
+merge. GitHub needs no Supabase key, and only merged deals go out.
+
+- **Turn on:** deploy it once with
+  `npx supabase functions deploy publish-deals --no-verify-jwt`, then call it once:
+  `node scripts/publish-live.mjs`. Bucket step 1 above has to be done first.
+- **Turn off:** delete the function, and delete `deals.json` from the `feeds`
+  bucket. Phones that already downloaded it keep their last copy until a newer
+  one arrives, so to undo a bad price, fix it on `main` instead.
+- **If the feed is down:** the app shows the last deals it downloaded, or the
+  ones that came with the app. No error shows. The bottom of the list says how
+  old the prices are.
+- **Not included:** app users' answers still need the secrets in step 2.
+- **It reads the public GitHub page**, so it stops updating if the repo goes private.
+
 ## Running it by hand
 
 GitHub repo → **Actions** tab → **Daily deal check** (left side) → **Run

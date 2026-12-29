@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T19:10:58.719Z",
+  "updatedAt": "2026-12-29T16:39:37Z",
   "places": [
     {
       "id": "hole-in-the-wall-wburg",
@@ -1850,19 +1850,9 @@
       "longitude": -73.95258,
       "windows": [
         {
-          "days": [2, 3, 4, 5, 6],
+          "days": [2, 3, 4, 5, 6, 0],
           "start": "17:00",
           "end": "19:00"
-        },
-        {
-          "days": [2, 3, 4],
-          "start": "22:00",
-          "end": "02:00"
-        },
-        {
-          "days": [0],
-          "start": "16:00",
-          "end": "02:00"
         }
       ],
       "items": [
@@ -1872,9 +1862,19 @@
           "price": 5
         },
         {
+          "label": "Hot dog",
+          "kind": "food",
+          "price": 5
+        },
+        {
           "label": "Tap beer",
           "kind": "beer",
           "price": 7
+        },
+        {
+          "label": "Spiked seltzer",
+          "kind": "beer",
+          "price": 8
         },
         {
           "label": "Wine",
@@ -1885,15 +1885,19 @@
           "label": "Beer and a shot",
           "kind": "combo",
           "price": 10
+        },
+        {
+          "label": "Well cocktail",
+          "kind": "cocktail",
+          "price": 11
         }
       ],
-      "sourceName": "happy-hour.nyc: Upper East Side",
-      "sourceUrl": "https://happy-hour.nyc/manhattan/upper-east-side-happy-hour",
-      "lastChecked": "2026-11-15",
+      "sourceName": "Ethyl's (own site): happy hour",
+      "sourceUrl": "https://www.ethylsalcohol.com/menu/happy-hour/",
+      "lastChecked": "2026-12-29",
       "freshness": {
-        "status": "changed",
-        "checkedAt": "2026-12-27T16:51:13Z",
-        "note": "Name not found on source page"
+        "status": "ok",
+        "checkedAt": "2026-12-29T06:33:29Z"
       }
     },
     {
@@ -4906,9 +4910,9 @@
       "sourceUrl": "https://www.kaianyc.com/",
       "lastChecked": "2026-12-23",
       "freshness": {
-        "status": "changed",
-        "checkedAt": "2026-12-27T16:51:13Z",
-        "note": "Name not found on source page"
+        "status": "gone",
+        "checkedAt": "2026-12-29T06:33:29Z",
+        "note": "Closing on Dec 31, 2026 (Kaia's own site, What Now New York)"
       }
     },
     {
@@ -4960,12 +4964,11 @@
       ],
       "sourceName": "Boqueria (own site): UES",
       "sourceUrl": "https://boqueriarestaurant.com/location/nyc/ues/",
-      "lastChecked": "2026-12-23",
+      "lastChecked": "2026-12-29",
       "googlePlaceId": "ChIJYwAAe79YwokRAzRYCHUFTJY",
       "freshness": {
-        "status": "changed",
-        "checkedAt": "2026-12-27T16:51:13Z",
-        "note": "Not found on source: Pan con tomate (per piece) $2, Croquetas de jamon or patatas bravas $6, Classic or dirty mini martini $8 and 2 more"
+        "status": "ok",
+        "checkedAt": "2026-12-29T06:33:29Z"
       }
     },
     {
@@ -5032,12 +5035,11 @@
       ],
       "sourceName": "Flex Mussels (own site): happy hour, 3rd Ave",
       "sourceUrl": "https://flexmussels.com/happy-hour-3rdave",
-      "lastChecked": "2026-12-23",
+      "lastChecked": "2026-12-29",
       "googlePlaceId": "ChIJt901K7xYwokRDN0HETz2x3s",
       "freshness": {
-        "status": "changed",
-        "checkedAt": "2026-12-27T16:51:13Z",
-        "note": "Not found on source: Fish taco $6, Narragansett $6, Flex fries $7 and 2 more"
+        "status": "ok",
+        "checkedAt": "2026-12-29T06:33:29Z"
       }
     },
     {
@@ -5141,9 +5143,9 @@
       "sourceUrl": "https://eastsidefeed.com/sponsored/the-ues-happy-hour-youve-been-missing/",
       "lastChecked": "2026-12-23",
       "freshness": {
-        "status": "changed",
-        "checkedAt": "2026-12-27T16:51:13Z",
-        "note": "Name not found on source page"
+        "status": "gone",
+        "checkedAt": "2026-12-29T06:33:29Z",
+        "note": "Upper East Side location closed in December 2026 (Upper East Site, Chili Chili)"
       }
     },
     {
@@ -14309,30 +14311,24 @@
       ],
       "items": [
         {
-          "label": "Beer",
+          "label": "Beer, can or bottle (from)",
           "kind": "beer",
           "price": 4
         },
         {
-          "label": "Beer and shot combo",
+          "label": "Rudy's Blonde and a Jim Beam shot",
           "kind": "combo",
-          "price": 5
-        },
-        {
-          "label": "Wine by the glass (from)",
-          "kind": "wine",
           "price": 6
         }
       ],
-      "note": "Regular prices; free hot dog with each drink. Hours from atly.com/location/Rudy's-Bar-Grill.md.",
-      "sourceName": "Tasting Table: 13 favorite affordable places to drink in NYC",
-      "sourceUrl": "https://tastingtable.com/1814596/best-affordable-cheap-bars-nyc",
-      "lastChecked": "2026-12-23",
+      "note": "Regular prices, cash only; free hot dog with each drink. Hours from happy-hour.nyc's Rudy's page, checked Dec 2026.",
+      "sourceName": "Roam Recs: best cheap bars in NYC (prices checked Oct 2026)",
+      "sourceUrl": "https://roamrecs.com/guide/best-cheap-bars-nyc",
+      "lastChecked": "2026-12-29",
       "googlePlaceId": "ChIJOxerSlJYwokRPmpdLA4CpWI",
       "freshness": {
-        "status": "changed",
-        "checkedAt": "2026-12-27T16:51:13Z",
-        "note": "Not found on source: 8 AM, 4 AM, noon"
+        "status": "ok",
+        "checkedAt": "2026-12-29T06:33:29Z"
       }
     },
     {
@@ -14367,20 +14363,19 @@
       ],
       "items": [
         {
-          "label": "Beer, pint (from)",
+          "label": "Beer (about $3 to $4)",
           "kind": "beer",
           "price": 4
         }
       ],
-      "note": "Regular price. Hours from Time Out's best dive bars in NYC (Feb 2026).",
-      "sourceName": "Secret NYC: 10 best dive bars in NYC",
-      "sourceUrl": "https://secretnyc.co/best-dive-bars-in-nyc/",
-      "lastChecked": "2026-12-23",
+      "note": "Regular price. Hours from Time Out's best dive bars in NYC (Feb 2026). The bar is fighting an eviction, so check it's open before a special trip.",
+      "sourceName": "Roam Recs: best cheap bars in NYC (prices checked Oct 2026)",
+      "sourceUrl": "https://roamrecs.com/guide/best-cheap-bars-nyc",
+      "lastChecked": "2026-12-29",
       "googlePlaceId": "ChIJqz-3FVVYwokRo_z9ZJDCM3g",
       "freshness": {
-        "status": "changed",
-        "checkedAt": "2026-12-27T16:51:13Z",
-        "note": "Not found on source: 11:30 AM, 2 AM, 4 AM and 2 more"
+        "status": "ok",
+        "checkedAt": "2026-12-29T06:33:29Z"
       }
     },
     {
@@ -14603,17 +14598,21 @@
           "label": "Light or dark ale, per small mug (served in pairs: 2 for $8)",
           "kind": "beer",
           "price": 4
+        },
+        {
+          "label": "One small mug on its own",
+          "kind": "beer",
+          "price": 5
         }
       ],
-      "note": "Ales come two small mugs for $8; cash only. Hours from wanderlog.com/place/details/86939.",
-      "sourceName": "Secret NYC: 10 best dive bars in NYC",
-      "sourceUrl": "https://secretnyc.co/best-dive-bars-in-nyc/",
-      "lastChecked": "2026-12-23",
+      "note": "Ales come two small mugs for $8; cash only.",
+      "sourceName": "happy-hour.nyc: cheap bars in NYC",
+      "sourceUrl": "https://happy-hour.nyc/deals/cheap-bars-nyc",
+      "lastChecked": "2026-12-29",
       "googlePlaceId": "ChIJGdCSd5tZwokRfYvMyzO7qtE",
       "freshness": {
-        "status": "changed",
-        "checkedAt": "2026-12-27T16:51:13Z",
-        "note": "Not found on source: Light or dark ale, per small mug (served in pairs: 2 for $8) $4, 11 AM, noon"
+        "status": "ok",
+        "checkedAt": "2026-12-29T06:33:29Z"
       }
     },
     {
@@ -15126,28 +15125,27 @@
         {
           "label": "Beers",
           "kind": "beer",
-          "price": 4
+          "price": 5
         },
         {
           "label": "House cocktails",
           "kind": "cocktail",
-          "price": 7
+          "price": 11
         },
         {
           "label": "Glass of wine",
           "kind": "wine",
-          "price": 6
+          "price": 10
         }
       ],
-      "note": "Details verified June 2026",
+      "note": "Cash or Amex only.",
       "sourceName": "happy-hour.nyc: Tabare",
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/tabare-williamsburg",
-      "lastChecked": "2026-12-26",
+      "lastChecked": "2026-12-29",
       "googlePlaceId": "ChIJ_Xt15F9ZwokRUWuI3cz_VHM",
       "freshness": {
-        "status": "changed",
-        "checkedAt": "2026-12-27T16:51:13Z",
-        "note": "Not found on source: Beers $4, House cocktails $7, Glass of wine $6"
+        "status": "ok",
+        "checkedAt": "2026-12-29T06:33:29Z"
       }
     },
     {
@@ -16528,12 +16526,11 @@
       "note": "Bar only",
       "sourceName": "Nerina: Happy Hour menu",
       "sourceUrl": "https://nerinanyc.com/menus/happy-hour/",
-      "lastChecked": "2026-12-23",
+      "lastChecked": "2026-12-29",
       "googlePlaceId": "ChIJtzHzeUFZwokRVrZjWJ3tlwY",
       "freshness": {
-        "status": "changed",
-        "checkedAt": "2026-12-27T16:51:13Z",
-        "note": "Not found on source: Greek beers (Voreia lager, pale ale, more) $5, Cocktails $10, Wines by the glass $10 and 1 more"
+        "status": "ok",
+        "checkedAt": "2026-12-29T06:33:29Z"
       }
     },
     {
@@ -19413,9 +19410,9 @@
       "sourceUrl": "https://happy-hour.nyc/bars-restaurants/lot-45",
       "lastChecked": "2026-12-23",
       "freshness": {
-        "status": "changed",
-        "checkedAt": "2026-12-27T16:51:13Z",
-        "note": "Name not found on source page"
+        "status": "gone",
+        "checkedAt": "2026-12-29T06:33:29Z",
+        "note": "Now open only Fri and Sat, 10pm to 4am, so the Tue to Fri happy hour can't be running (Lot45's own site)"
       }
     },
     {
@@ -21060,11 +21057,10 @@
       "note": "Bar only, all day Mon-Thu; window is the restaurant's posted lunch-to-dinner hours. City Point.",
       "sourceName": "Fogo de Chao Brooklyn",
       "sourceUrl": "https://fogodechao.com/location/brooklyn",
-      "lastChecked": "2026-12-23",
+      "lastChecked": "2026-12-29",
       "freshness": {
-        "status": "changed",
-        "checkedAt": "2026-12-27T16:51:13Z",
-        "note": "Name not found on source page"
+        "status": "ok",
+        "checkedAt": "2026-12-29T06:33:29Z"
       }
     },
     {
@@ -28949,15 +28945,14 @@
           "price": 6
         }
       ],
-      "note": "Prices listed as 'from $6'. Checked Nov 2026.",
-      "sourceName": "happy-hour.nyc: Inti",
-      "sourceUrl": "https://happy-hour.nyc/bars-restaurants/inti-peruvian-restaurant",
-      "lastChecked": "2026-12-23",
+      "note": "Prices listed as 'from $6'.",
+      "sourceName": "Inti (own site): cocktails and happy hour",
+      "sourceUrl": "https://inti.nyc/page/cocktails",
+      "lastChecked": "2026-12-29",
       "googlePlaceId": "ChIJ__OiJFpYwokR6a1T6JuLpjI",
       "freshness": {
-        "status": "changed",
-        "checkedAt": "2026-12-27T16:51:13Z",
-        "note": "Name not found on source page"
+        "status": "ok",
+        "checkedAt": "2026-12-29T06:33:29Z"
       }
     },
     {
@@ -30344,20 +30339,24 @@
           "price": 5
         },
         {
-          "label": "Cocktails",
+          "label": "Dark & Stormy",
+          "kind": "cocktail",
+          "price": 10
+        },
+        {
+          "label": "Other cocktails",
           "kind": "cocktail",
           "price": 12
         }
       ],
-      "note": "Regular prices, no happy hour. Prices from the bar's own menu; hours from happy-hour.nyc's Sunny's Bar page (/bars-restaurants/sunnys-bar). No kitchen. Live music most nights.",
+      "note": "Regular prices, no happy hour. Prices and hours from the bar's own site. No kitchen. Live music most nights.",
       "sourceName": "Sunny's Bar",
       "sourceUrl": "https://www.sunnysredhook.com/menus/",
-      "lastChecked": "2026-12-23",
+      "lastChecked": "2026-12-29",
       "googlePlaceId": "ChIJlcb1So9awokRGb-r3HkH0wg",
       "freshness": {
-        "status": "changed",
-        "checkedAt": "2026-12-27T16:51:13Z",
-        "note": "Not found on source: Narragansett cans $5, 3 PM, midnight and 3 more"
+        "status": "ok",
+        "checkedAt": "2026-12-29T06:33:29Z"
       }
     },
     {
