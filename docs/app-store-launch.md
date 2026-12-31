@@ -47,12 +47,13 @@ Location stays on the phone, so it isn't "collected". Check-ins do say which bar
 you were at and when, so the privacy page says that in plain words. The live deals feed
 and bar photos are fetched without any personal details.
 
-## Steps for Gavin (one time, about 15 minutes, from Replit's Shell)
+## Steps for Gavin (one time, about 15 minutes, on the Mac mini)
 
 ```sh
 git pull && npm install
 export EXPO_TOKEN=...            # same token as before
-npx eas-cli@latest build -p ios --profile production --auto-submit
+npx eas-cli@latest build --local -p ios --profile production --output ./app.ipa
+npx eas-cli@latest submit -p ios --profile production --path ./app.ipa
 ```
 
 EAS asks you to sign in with your Apple ID (and the 2FA code). Answer **yes** to

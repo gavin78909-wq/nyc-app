@@ -45,13 +45,22 @@ Run lint and typecheck before declaring any task done.
   - Google, through `supabase/functions/bar-photo`, which stops at a monthly limit. Save place ids only, never Google's photos or photo names.
 - No background location, route recording or street coverage. Location is read only while the app is open (nearest deals, check-ins).
 
-## Building with EAS
+## Builds
 
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
-Docs: https://docs.expo.dev/eas/index.md
+- **Build on Gavin's Mac mini:** `npx eas-cli@latest build --local -p ios --profile production`.
+- **Never start a build on Expo's cloud builders by yourself.** They cost money past the monthly credit. That means `eas build` without `--local`, an EAS workflow, or the Expo connector's `build_run` and `workflow_run`.
+- **Mac offline, or it can't do the build?** Ask Gavin before using a cloud build. A yes covers that one build.
+- **Only checking screens?** Use `npx expo run:ios` on the Mac's simulator.
+- Local builds don't get EAS variables marked "Secret". Set those on the Mac first.
+- `eas submit` and `eas update` are separate from building. Docs: https://docs.expo.dev/build-reference/local-builds/
 
 ## Rules
 
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
+- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --local --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+## Save tokens
+
+- Search first, then read only the files and lines you need.
+- For a big change, write a short plan before any code.
