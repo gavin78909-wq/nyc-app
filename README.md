@@ -110,11 +110,11 @@ You only need a key when you make a **real build** of the app (a development bui
    `.env` is listed in `.gitignore`, so the key never gets uploaded to GitHub.
 4. That's it for Android: Android builds use Google Maps automatically once the key is there.
 5. iPhone builds keep using Apple Maps unless you also set `USE_GOOGLE_MAPS_ON_IOS = true` in `src/config.ts`. (Keep it `false` while testing in Expo Go, because Expo Go on iPhone can't show Google Maps.)
-6. Make a new build (for example `npx eas-cli@latest build --profile development`). A key only takes effect in a new build.
+6. Make a new build (for example `npx eas-cli@latest build --local --profile development` on the Mac). A key only takes effect in a new build.
 
 Where the key is wired in: [`app.config.js`](app.config.js) reads `GOOGLE_MAPS_API_KEY` and passes it to the `react-native-maps` plugin.
 
-**Building on EAS (Expo's cloud):** `.env` stays on your computer, so EAS can't see it. Add the key as an EAS environment variable named `GOOGLE_MAPS_API_KEY` on your project page at expo.dev (Project → Environment variables), and EAS uses it during the build.
+**Building with EAS, on the Mac or in Expo's cloud:** EAS leaves out files in `.gitignore`, so it can't see `.env`. (Cloud builds can cost money, so ask Gavin first.) Add the key as an EAS environment variable named `GOOGLE_MAPS_API_KEY` on your project page at expo.dev (Project → Environment variables), and EAS uses it during the build.
 
 ---
 
