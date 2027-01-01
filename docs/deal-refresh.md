@@ -114,6 +114,9 @@ upload `data/deals.json`), `--max-ai 5` (at most 5 Claude calls; default 15).
 
 ## Good to know
 
+- If GitHub fails while opening the pull request, the run tries again for about
+  4 minutes. If it still can't, the run fails and its page says why. The
+  results are safe on the `bot/deal-refresh` branch.
 - Many deals share one guide page (like happy-hour.nyc's Williamsburg page).
   Each page is downloaded once per run, with a pause between pages, and pages
   whose robots.txt says no are skipped (they show as unreachable).
