@@ -62,9 +62,17 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
 
+      # The next step puts data/ back as it was, so the backup needs its own copy.
+      - name: Keep a copy of today's report
+        if: ${{ !cancelled() && github.event_name != 'push' && hashFiles('data/review/refresh-report.md') != '' }}
+        run: cp data/review/refresh-report.md "$RUNNER_TEMP/deal-report.md"
+
       # Opens a pull request only if something in data/ changed. If one is
-      # already open, it is updated instead of opening another.
+      # already open, it is updated instead of opening another. If this fails,
+      # the backup step below decides whether the run fails.
       - name: Open or update the pull request
+        id: pr
+        continue-on-error: true
         if: ${{ !cancelled() && github.event_name != 'push' && hashFiles('data/review/refresh-report.md') != '' }}
         uses: peter-evans/create-pull-request@v7
         with:
@@ -74,3 +82,12 @@ jobs:
           commit-message: 'Daily deal check'
           title: 'Daily deal check'
           body-path: data/review/refresh-report.md
+
+      # GitHub sometimes fails for a moment (Dec 31, 2026). The results are
+      # already on the branch by then, so only the pull request is tried again.
+      # Don't run the step above twice: the second time it sees no changes.
+      - name: Try the pull request again
+        if: ${{ !cancelled() && steps.pr.outcome == 'failure' }}
+        run: node scripts/open-deal-pr.mjs "$RUNNER_TEMP/deal-report.md"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
