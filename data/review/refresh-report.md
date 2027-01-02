@@ -1,11 +1,11 @@
-# Daily deal check, 2026-12-30
+# Daily deal check, 2027-01-02
 
-Checked 677 of 677 places. 633 got a new "last checked" date.
+Checked 677 of 677 places. 625 got a new "last checked" date.
 
 | Status | Places |
 | --- | --- |
-| ok | 633 |
-| changed | 13 |
+| ok | 625 |
+| changed | 21 |
 | unreachable | 20 |
 | gone | 11 |
 
@@ -29,22 +29,30 @@ Reported closed, by app users or in the news, or the happy hour ended. Hidden fr
 - **The Brew Inn** (`brew-inn-gp`): Closed in October 2026 (Brooklyn Magazine) [source](https://happy-hour.nyc/bars-restaurants/the-brew-inn)
 - **Lot 45** (`lot-45-bwk`): Now open only Fri and Sat, 10pm to 4am, so the Tue to Fri happy hour can't be running (Lot45's own site) [source](https://happy-hour.nyc/bars-restaurants/lot-45)
 
-## Changed (13)
+## Changed (21)
 
 Source page loaded but our prices/times were not all found. Check the page and edit data/deals.json if the deal changed.
 
 - **Ethyl's Alcohol & Food** (`ethyls`): Name not found on source page [source](https://www.ethylsalcohol.com/menu/happy-hour/)
+- **Rose's R&R Bar** (`roses-rr-bar`): Not found on source: Red Stripe + rum $8, 4 wings + mini frozen $10 [source](https://happy-hour.nyc/bars-restaurants/rose-s-r-r-bar)
 - **Frijoleros** (`frijoleros`): Not found on source: Tacos $6, 4 PM, noon [source](https://frijolerosbk.com/la-hora-feliz)
+- **Dylan Murphy's** (`dylan-murphys`): Not found on source: Wings (each) $0.50, Appetizers $5 [source](https://happy-hour.nyc/bars-restaurants/dylan-murphys)
 - **Boqueria Upper East Side** (`boqueria-ues`): Not found on source: Pan con tomate (per piece) $2, Croquetas de jamon or patatas bravas $6, Classic or dirty mini martini $8 and 2 more [source](https://boqueriarestaurant.com/location/nyc/ues/)
 - **Flex Mussels** (`flex-mussels-ues`): Not found on source: Fish taco $6, Narragansett $6, Flex fries $7 and 2 more [source](https://flexmussels.com/happy-hour-3rdave)
 - **Hill Country Barbecue Market** (`hill-country-bbq-flatiron`): Not found on source: Beers $7, 4 PM [source](https://happy-hour.nyc/manhattan/flatiron-happy-hour)
+- **The Waylon** (`the-waylon-hk`): Not found on source: Select drafts $7, Well drinks $7, Wine $7 and 1 more [source](https://happy-hour.nyc/manhattan/hells-kitchen-happy-hour)
 - **Rudy's Bar & Grill** (`rudys-bar-grill-hk`): Not found on source: 8 AM, noon [source](https://roamrecs.com/guide/best-cheap-bars-nyc)
 - **Jimmy's Corner** (`jimmys-corner-ts`): Not found on source: 11:30 AM, 12:30 PM, 4 PM [source](https://roamrecs.com/guide/best-cheap-bars-nyc)
 - **Mr. Biggs Bar & Grill** (`mr-biggs-hk`): Name not found on source page [source](https://tastingtable.com/1814596/best-affordable-cheap-bars-nyc)
+- **Cafe Colette** (`cafe-colette-wburg`): Not found on source: Beer $4.50, House cocktails $10.50, Wine by the glass $9.50 and 1 more [source](https://happy-hour.nyc/bars-restaurants/cafe-colette)
 - **Nerina** (`nerina-gp`): Not found on source: Greek beers (Voreia lager, pale ale, more) $5, Cocktails $10, Wines by the glass $10 and 1 more [source](https://nerinanyc.com/menus/happy-hour/)
+- **Kings County Brewers Collective (KCBC)** (`kcbc-bwk`): Not found on source: Cans (Tue 7-9pm) $4, Select pours $6, 9 PM [source](https://happy-hour.nyc/brooklyn/bushwick-happy-hour)
 - **Bar Fogo at Fogo de Chao** (`fogo-de-chao-dtbk`): Name not found on source page [source](https://fogodechao.com/location/brooklyn)
+- **Emporio** (`emporio-nolita`): Not found on source: Peroni drafts $5, House wines $5 [source](https://happy-hour.nyc/bars-restaurants/emporio)
 - **Rocco Steakhouse** (`rocco-steakhouse-mideast`): Not found on source: Cocktails $10, Draft beers $8, House wine $12 and 2 more [source](https://5pm.nyc/midtown/)
 - **Dog & Bone Tavern** (`dog-and-bone-kips`): Name not found on source page [source](https://5pm.nyc/kips-bay/)
+- **Mom's Kitchen and Bar** (`moms-kitchen-bar-hk`): Not found on source: Beer of the Day $5, Jello shots $5, Hard seltzer $7 and 2 more [source](https://happy-hour.nyc/bars-restaurants/mom-s-kitchen-and-bar)
+- **V{IV}** (`viv-hk`): Not found on source: Martinis $10, Margaritas $10, Wine by the glass $10 [source](https://happy-hour.nyc/bars-restaurants/v-iv)
 - **Sunny's Bar** (`sunnys-bar-rh`): Not found on source: Narragansett cans $5, 3 PM, midnight and 3 more [source](https://www.sunnysredhook.com/menus/)
 
 ## Unreachable (20)
